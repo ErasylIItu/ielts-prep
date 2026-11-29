@@ -41,13 +41,13 @@ export async function newEssay({ prompt, source, theme = '', type = '' }) {
 export const elapsedMs = (timer) => timer.elapsed + (timer.startedAt ? Date.now() - timer.startedAt : 0);
 
 export async function suggestTopics({ theme, type, force }) {
-  const data = await ai({ section: 'writing', task: essayTopics({ theme, type }), cacheKey: `topics:${theme}:${type}:${force ? Date.now() : today()}` });
+  const data = await ai({ section: 'writing', task: essayTopics({ theme, type }), cacheKey: `topics:${theme}:${type}:${force ? Date.now() : today()}`, force, share: true, variants: 4 });
   return data.topics;
 }
 
 /** Ask for feedback, save it, log mistakes. */
 export async function assess(essay, { onStatus, force } = {}) {
-  const topics = CATALOG.map((x) => ({ id: x.id, title: x.title }));
+  const topics = CATALOG.map((x) => ({ id: x.id, group: x.group }));
   const words = countWords(essay.text);
   const fb = await ai({
     section: 'writing',

@@ -93,6 +93,7 @@ export async function loadLesson(topic, { force = false, onStatus } = {}) {
     task: grammarLesson(topic),
     cacheKey: `lesson${LESSON_V}:${topic.id}:${hashKey(topic.title)}`,
     force,
+    share: true, variants: 3, // the same lesson serves every learner; "New version" adds up to 3 variants
     onStatus,
   });
   content.v = LESSON_V;

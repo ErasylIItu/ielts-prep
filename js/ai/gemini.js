@@ -7,10 +7,12 @@
 import { get, put } from '../db.js';
 import { aiConnection, settings } from '../settings.js';
 import { validate } from './validate.js';
+import { wordBatch } from '../prompts.js';
 import { t } from '../i18n.js';
 
 const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/';
 const TIMEOUT_MS = 90000;
+const SWITCH_AFTER_MS = 40000; // a model that is slower than this is skipped while others are left
 
 export class AIError extends Error {
   constructor(code, title, message) {
@@ -39,8 +41,49 @@ const E = {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// Tried in this order after the section's model and the fallback from settings.
-const EXTRA_FALLBACKS = ['gemini-flash-lite-latest', 'gemini-3.5-flash'];
+// Tried in this order after the section's model (each model has its own free daily quota).
+const EXTRA_FALLBACKS = ['gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.5-flash'];
+
+const normWord = (w) => String(w || '').trim().toLowerCase().replace(/\s+/g, ' ');
+
+/** Cards the shared server cache already has: { normalisedWord: card }. Empty on any problem. */
+async function lookupCards(words, conn) {
+  try {
+    const headers = { 'Content-Type': 'application/json' };
+    if (conn.code) headers['x-access-code'] = conn.code;
+    const res = await fetch(`${conn.url}/v1/cards/lookup`, { method: 'POST', headers, body: JSON.stringify({ words }) });
+    if (!res.ok) return {};
+    return (await res.json()).cards || {};
+  } catch { return {}; }
+}
+
+/**
+ * Word cards via the shared cache: cached ones come from the server, only missing words go to the AI
+ * (and are stored for everyone). Returns the answer in the task's own shape, or null to use the normal path.
+ */
+async function cardsWithSharedCache({ section, task, conn, onStatus }) {
+  const words = task.cardWords;
+  const cached = await lookupCards(words, conn);
+  const itemSchema = task.single ? task.schema : task.schema.properties.cards.items;
+  const found = words.map((w) => {
+    const c = cached[normWord(w)];
+    return c && !validate(c, itemSchema) ? c : null;
+  });
+  const missing = words.filter((_, i) => !found[i]);
+  let fresh = [];
+  if (missing.length) {
+    const sub = await ai({ section, task: wordBatch(missing), onStatus, noLookup: true });
+    fresh = sub.cards;
+  }
+  const cards = words.map((w, i) => {
+    if (found[i]) return found[i];
+    const j = missing.indexOf(w);
+    return fresh.find((c) => normWord(c.word) === normWord(w)) || fresh[j] || null;
+  });
+  if (cards.some((c) => !c)) return null;
+  const data = task.single ? cards[0] : { cards };
+  return validate(data, task.schema) ? null : data;
+}
 
 /** Parse "retryDelay": "17s" from a Google error body. */
 function retryDelayMs(body) {
@@ -50,7 +93,7 @@ function retryDelayMs(body) {
 }
 
 /** One request. conn = { mode: 'key', key } (direct to Google) or { mode: 'server', url, code } (via the app's AI server). */
-async function callOnce(model, task, conn) {
+async function callOnce(model, task, conn, extraHeaders = {}, timeoutMs = TIMEOUT_MS) {
   const body = {
     // task.parts: extra inline data (e.g. recorded audio) sent after the text prompt
     contents: [{ role: 'user', parts: [{ text: task.user }, ...(task.parts || [])] }],
@@ -63,7 +106,7 @@ async function callOnce(model, task, conn) {
   if (task.system) body.systemInstruction = { parts: [{ text: task.system }] };
 
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   let res;
   try {
     const direct = conn.mode === 'key';
@@ -72,7 +115,10 @@ async function callOnce(model, task, conn) {
       : `${conn.url}/v1beta/models/${encodeURIComponent(model)}:generateContent`;
     const headers = { 'Content-Type': 'application/json' };
     if (direct) headers['x-goog-api-key'] = conn.key;
-    else if (conn.code) headers['x-access-code'] = conn.code;
+    else {
+      if (conn.code) headers['x-access-code'] = conn.code;
+      Object.assign(headers, extraHeaders);
+    }
     res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body), signal: ctrl.signal });
   } catch (err) {
     if (err.name === 'AbortError') throw E.timeout();
@@ -118,7 +164,7 @@ function parseJSON(text) {
  * @param {boolean} [o.force]    ignore cache
  * @param {(msg:string)=>void} [o.onStatus]  progress messages (e.g. rate-limit wait)
  */
-export async function ai({ section, task, cacheKey, force = false, onStatus }) {
+export async function ai({ section, task, cacheKey, force = false, onStatus, share = false, variants = 1, noLookup = false }) {
   const fullKey = cacheKey ? `${section}:${cacheKey}` : null;
   if (fullKey && !force) {
     const hit = await get('ai_cache', fullKey);
@@ -128,16 +174,37 @@ export async function ai({ section, task, cacheKey, force = false, onStatus }) {
   if (!conn) throw E.noKey();
   if (navigator.onLine === false) throw E.offline();
 
+  // Vocabulary cards: take the ones the server already has, ask the AI only for the rest.
+  if (task.cardWords && conn.mode === 'server' && !force && !noLookup) {
+    const data = await cardsWithSharedCache({ section, task, conn, onStatus });
+    if (data) {
+      if (fullKey) await put('ai_cache', { key: fullKey, section, model: 'shared', data, createdAt: Date.now() });
+      return data;
+    }
+  }
+
   const s = settings();
-  // Extra fallbacks: if Google is overloaded on one model, another one usually answers.
-  const models = [...new Set([s.models[section], s.models.fallback, ...EXTRA_FALLBACKS].filter(Boolean))];
+  // Extra fallbacks: every model has its own free quota, and when Google is overloaded on one, another usually answers.
+  const models = [...new Set([s.models[section], ...EXTRA_FALLBACKS, s.models.fallback].filter(Boolean))];
   let modelIdx = 0;
   let parseFails = 0, rateRetries = 0, serverRetries = 0;
+
+  // Shared server cache (see server/worker.js): only answers that are the same for everyone.
+  const shareHeaders = () => {
+    if (conn.mode !== 'server') return {};
+    if (task.cardWords) return { 'x-share': 'cards', 'x-share-words': encodeURIComponent(JSON.stringify(task.cardWords)) };
+    if (!share) return {};
+    const h = { 'x-share': 'gen' };
+    if (variants > 1) h['x-share-variants'] = String(variants);
+    if (parseFails > 0) h['x-share-mode'] = 'replace'; // the stored answer was unusable: make a new one
+    else if (force) h['x-share-mode'] = 'new';     // "new version": add another variant
+    return h;
+  };
 
   for (;;) {
     const model = models[modelIdx];
     try {
-      const text = await callOnce(model, task, conn);
+      const text = await callOnce(model, task, conn, shareHeaders(), modelIdx < models.length - 1 ? SWITCH_AFTER_MS : TIMEOUT_MS);
       let data;
       try {
         data = parseJSON(text);
@@ -153,6 +220,8 @@ export async function ai({ section, task, cacheKey, force = false, onStatus }) {
       if (fullKey) await put('ai_cache', { key: fullKey, section, model, data, createdAt: Date.now() });
       return data;
     } catch (err) {
+      // A slow model (Google overloaded): try the next one instead of waiting up to 90 s.
+      if (err instanceof AIError && err.code === 'timeout' && modelIdx < models.length - 1) { modelIdx++; continue; }
       if (err instanceof AIError) throw err;
       // Classify HTTP errors from callOnce
       const { http, msg, status, json } = err;
@@ -162,14 +231,17 @@ export async function ai({ section, task, cacheKey, force = false, onStatus }) {
       if (conn.mode === 'server' && http === 503 && /configured|api key/i.test(msg)) throw E.serverSetup(msg);
       if (http === 429) {
         const daily = /per ?day|PerDay|daily/i.test(msg);
+        const fromServer = /this device/i.test(msg); // the app server's own per-device limit: another model won't help
+        // Each model has its own quota → switch at once instead of waiting.
+        if (!fromServer && modelIdx < models.length - 1) { modelIdx++; onStatus?.(t('Limit on {a}, trying {b}…', { a: model, b: models[modelIdx] })); continue; }
         const wait = retryDelayMs(json) || 8000 * (rateRetries + 1);
-        if (!daily && rateRetries < 2 && wait <= 35000) {
+        if ((!daily || fromServer) && rateRetries < 2 && wait <= 35000) {
           rateRetries++;
           onStatus?.(t('Rate limit — waiting {s} s…', { s: Math.ceil(wait / 1000) }));
           await sleep(wait);
+          modelIdx = 0; // per-minute limits reset: start again from the main model
           continue;
         }
-        if (modelIdx < models.length - 1) { modelIdx++; onStatus?.(t('Limit on {a}, trying {b}…', { a: model, b: models[modelIdx] })); continue; }
         throw E.rate(daily);
       }
       if (http === 404 || (http === 400 && /model/i.test(msg))) {

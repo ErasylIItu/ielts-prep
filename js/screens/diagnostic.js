@@ -47,7 +47,7 @@ export async function render(root) {
     let data;
     try {
       data = await ai({
-        section: 'grammar', task: diagnostic(picks), force,
+        section: 'grammar', task: diagnostic(picks), force, share: true, variants: 2,
         cacheKey: `diag:${picks.map((t) => t.id).join(',')}`,
         onStatus: (m) => { const s = root.querySelector('[data-status]'); if (s) s.textContent = m; },
       });

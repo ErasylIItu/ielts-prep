@@ -16,3 +16,10 @@ MAX_BODY_BYTES = "12000000"
 name = "RATE_LIMITER"
 namespace_id = "1001"
 simple = { limit = 20, period = 60 }
+
+# Shared answer cache (D1, free tier): the same word card, translation or grammar lesson
+# is generated once and then served to every user without calling Gemini.
+[[d1_databases]]
+binding = "CACHE_DB"
+database_name = "ielts-prep-cache"
+database_id = "162267e9-a533-40b8-b180-9b90162a1c80"

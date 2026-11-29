@@ -79,7 +79,12 @@ export function fillPendingCards({ onProgress, includeKnown = false } = {}) {
       const pending = (await allWords()).filter((w) => w.needsCard && (includeKnown || w.status !== 'known'));
       for (let i = 0; i < pending.length; i += 10) {
         const chunk = pending.slice(i, i + 10);
+        const started = Date.now();
         const data = await ai({ section: 'vocab', task: wordBatch(chunk.map((w) => w.word)), cacheKey: `batch:${hashKey(chunk.map((w) => w.key).join('|'))}` });
+        // Background work must not eat the per-minute AI limit: after a real AI call (slow),
+        // keep at least 15 s between requests. Cards from the shared cache come back fast and need no pause.
+        const took = Date.now() - started;
+        if (took > 1500 && i + 10 < pending.length) await new Promise((r) => setTimeout(r, Math.max(0, 15000 - took)));
         for (const [j, w] of chunk.entries()) {
           const card = data.cards.find((c) => normKey(c.word) === w.key) || data.cards[j];
           if (card) { mergeCard(w, card); await saveWord(w); done++; }

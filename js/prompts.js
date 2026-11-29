@@ -54,6 +54,7 @@ export function wordCard(word) {
     system: `You are a precise bilingual lexicographer for IELTS learners.\n${LEARNER}\n${STYLE}`,
     user: `Create a vocabulary card for the English word or phrase: "${word}".\n${CARD_RULES}`,
     schema: WORD_CARD,
+    cardWords: [word], single: true, // shared per-word card cache
     check: (d) => (d.examples.length < 1 ? 'no examples' : null),
     temperature: 0.3,
   };
@@ -65,6 +66,7 @@ export function wordBatch(words) {
     system: `You are a precise bilingual lexicographer for IELTS learners.\n${LEARNER}\n${STYLE}`,
     user: `Create vocabulary cards for each of these English words/phrases, in the same order:\n${words.map((w, i) => `${i + 1}. ${w}`).join('\n')}\n\n${CARD_RULES}\nReturn exactly ${words.length} cards.`,
     schema: S('OBJECT', { properties: { cards: S('ARRAY', { items: WORD_CARD }) }, required: ['cards'] }),
+    cardWords: words, // shared per-word card cache
     check: (d) => (d.cards.length < 1 ? 'no cards' : null),
     temperature: 0.3,
   };
@@ -136,6 +138,13 @@ function vocabRule(level) {
 - Use A1–B1 words only; everyday and simple study/work topics. Sentences up to about 15 words.
 - Avoid B2/C1 academic vocabulary and idioms. The grammar must be the only new thing.`;
   return `VOCABULARY LEVEL: this is a ${level} topic. Use words up to B2; IELTS-style topics are fine, but avoid rare C1/C2 words.`;
+}
+
+/** Compact topic list for the model: "group: id, id, …" (ids are self-explanatory; about 3× fewer tokens than "id: title" lines). */
+function topicIndex(topics) {
+  const groups = {};
+  for (const x of topics) (groups[x.group || 'other'] ||= []).push(x.id);
+  return Object.entries(groups).map(([g, ids]) => `${g}: ${ids.join(', ')}`).join('\n');
 }
 
 function checkExercises(list) {
@@ -394,8 +403,8 @@ Return:
 - "improvedParagraph": choose the weakest body paragraph. "index" = its 0-based number among the essay paragraphs,
   "original" = that paragraph copied exactly, "improved" = the same ideas rewritten at Band 7+, "changesRu" = 2–3 short notes on what changed.
 
-Grammar topics (id: title):
-${topics.map((x) => `${x.id}: ${x.title}`).join('\n')}`,
+Grammar topic ids by group (pick the best id for "topicId"):
+${topicIndex(topics)}`,
     schema: S('OBJECT', {
       properties: {
         criteria: S('OBJECT', { properties: { tr: BAND, cc: BAND, lr: BAND, gra: BAND }, required: ['tr', 'cc', 'lr', 'gra'] }),
@@ -468,8 +477,8 @@ Listen to the attached recording of the candidate's answer and return:
 - "tipRu": one concrete tip for the next answer (for example: add a reason with "because" and an example).
 - "modelAnswer": ${mode === 'practice' ? `a natural model answer to the same question at about band ${Math.min(9, targetBand + 0.5)}, ${part === 2 ? '170–220 words, covering every point on the card' : part === 3 ? '70–110 words' : '35–60 words'}, sounding like spoken English (contractions, simple linking).` : '"" (empty string).'}
 
-Grammar topics (id: title):
-${topics.map((x) => `${x.id}: ${x.title}`).join('\n')}`,
+Grammar topic ids by group (pick the best id for "topicId"):
+${topicIndex(topics)}`,
     schema: S('OBJECT', {
       properties: {
         transcript: STR,

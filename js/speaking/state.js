@@ -22,7 +22,7 @@ const round05 = (x) => Math.floor(x * 2 + 0.5) / 2;
 /** IELTS overall: mean of the four criteria rounded to the nearest 0.5. */
 export const overall = (c) => round05((c.fc + c.lr + c.gra + c.p) / 4);
 
-const topicList = () => CATALOG.map((x) => ({ id: x.id, title: x.title }));
+const topicList = () => CATALOG.map((x) => ({ id: x.id, group: x.group }));
 
 /**
  * Analyse one recorded answer.
@@ -130,8 +130,8 @@ export async function topicProgress() {
 
 // ---------- Practice helpers (cached) ----------
 
-export const getPlan = (cue, targetBand) => ai({ section: 'speaking', task: speakingPlan({ cue, targetBand }), cacheKey: `plan:${hashKey(cue.task)}:${targetBand}` });
-export const getTopicVocab = (topicTitle, questions) => ai({ section: 'speaking', task: speakingVocab({ topicTitle, questions }), cacheKey: `vocab:${hashKey(topicTitle)}` });
+export const getPlan = (cue, targetBand) => ai({ section: 'speaking', task: speakingPlan({ cue, targetBand }), cacheKey: `plan:${hashKey(cue.task)}:${targetBand}`, share: true });
+export const getTopicVocab = (topicTitle, questions) => ai({ section: 'speaking', task: speakingVocab({ topicTitle, questions }), cacheKey: `vocab:${hashKey(topicTitle)}`, share: true });
 
 // ---------- Save to study ----------
 

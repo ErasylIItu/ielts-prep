@@ -56,3 +56,13 @@ npx wrangler secret put ACCESS_CODE
 
 ## Если адрес сайта другой
 Добавь его в `ALLOWED_ORIGINS` в `wrangler.toml` и снова выполни `npx wrangler deploy`.
+## Общий кэш (экономия запросов)
+Одинаковые для всех ответы ИИ хранятся в бесплатной базе Cloudflare D1 (`ielts-prep-cache`):
+- карточки слов (по одной на слово), перевод слова по нажатию, уроки грамматики (до 3 версий на тему), вопросы к текстам Reading, темы эссе, план и слова для Speaking.
+- Личные ответы (разбор эссе, разбор ответа Speaking, повторение своих ошибок) не сохраняются.
+- В базу попадают только ответы, прошедшие проверку схемы, и записывает туда только сервер.
+
+Создать базу заново: `npx wrangler d1 create ielts-prep-cache`, вписать `database_id` в `wrangler.toml`, затем `npx wrangler d1 execute ielts-prep-cache --remote --file=schema.sql`.
+Статистика попаданий: открыть `https://<адрес сервера>/stats` (answer_hit / card_hit — ответы из базы, *_miss — новые запросы к Gemini).
+Очистить кэш: `npx wrangler d1 execute ielts-prep-cache --remote --command "DELETE FROM answers; DELETE FROM cards;"`.
+

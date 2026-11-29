@@ -30,6 +30,7 @@ export async function createText({ level, topic, site: chosen, onStatus }) {
     section: 'reading',
     task: readingSet({ title: art.title, paragraphs: art.paragraphs, level, siteName: SITES[site].name }),
     cacheKey: `set:${site}:${hashKey(art.title)}:${level}`,
+    share: true, // same article + level → same questions for everyone
     onStatus: (m) => onStatus?.('status', m),
   });
   const rec = {
@@ -88,5 +89,5 @@ export async function readingStats() {
 
 /** Meaning of a tapped word in its sentence (cached). */
 export function lookupWord(word, sentence) {
-  return ai({ section: 'reading', task: wordInContext(word, sentence), cacheKey: `ctx:${word.toLowerCase()}:${hashKey(sentence)}` });
+  return ai({ section: 'reading', task: wordInContext(word, sentence), cacheKey: `ctx:${word.toLowerCase()}:${hashKey(sentence)}`, share: true });
 }
