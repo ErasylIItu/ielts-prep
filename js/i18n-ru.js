@@ -74,6 +74,8 @@ export default {
   'Weak': 'Слабая',
   'OK': 'Норм',
   'Got it': 'Понятно',
+  'Pasting is turned off. Type your essay yourself, as in the exam.': 'Вставка текста отключена. Пиши эссе сам, как на экзамене.',
+  'Pasting text is turned off: type the essay yourself, as in the exam.': 'Вставка текста отключена: пиши эссе сам, как на экзамене.',
   'Tap any English word to see its translation.': 'Нажми на любое английское слово, чтобы увидеть перевод.',
   'Google is busy, trying again…': 'Google перегружен, пробую ещё раз…',
   '{name}, natural voice': '{name}, живой голос',

@@ -58,6 +58,7 @@ function editor(host, essay, { flow, back }) {
     <textarea id="essay-text" class="textarea essay-input mt-m" autocapitalize="sentences" autocomplete="off" spellcheck="false" autocorrect="off"
       placeholder="${t('Start writing here… Separate paragraphs with an empty line.')}">${essay.text}</textarea>
     <p class="hint" data-saved>${essay.text ? t('Saved') : ''}</p>
+    <p class="hint">${ic('key', 14)} ${t('Pasting text is turned off: type the essay yourself, as in the exam.')}</p>
 
     <div class="stack-s mt-m">
       <button class="btn btn--primary btn--block" data-act="assess">${ic('sparkle', 18)} ${t('Get feedback')}</button>
@@ -103,7 +104,31 @@ function editor(host, essay, { flow, back }) {
   drawTimer(); drawWords();
   tick = setInterval(drawTimer, 1000);
 
-  ta.addEventListener('input', () => { startTimer(); drawWords(); scheduleSave(); });
+  // No copy-paste: the essay must be typed, as in the exam (and the AI feedback is only useful then).
+  // Blocks paste, drag-and-drop and big chunks inserted at once (keyboard clipboard suggestions).
+  let lastValue = ta.value, lastWarn = 0;
+  const warnPaste = () => {
+    if (Date.now() - lastWarn > 3000) { lastWarn = Date.now(); toast(t('Pasting is turned off. Type your essay yourself, as in the exam.'), { timeout: 4000 }); }
+  };
+  const blockEvent = (e) => { e.preventDefault(); warnPaste(); };
+  ta.addEventListener('paste', blockEvent);
+  ta.addEventListener('drop', blockEvent);
+  ta.addEventListener('beforeinput', (e) => {
+    const type = e.inputType || '';
+    if (/^insertFrom(Paste|Drop|Yank|PasteAsQuotation)/.test(type) || (type.startsWith('insert') && (e.data || '').length > 30)) blockEvent(e);
+  });
+  ta.addEventListener('input', (e) => {
+    // Safety net for browsers that ignore preventDefault on beforeinput: undo a sudden big insert.
+    if (ta.value.length - lastValue.length > 40 && !/^(insertText|insertCompositionText|insertLineBreak)$/.test(e.inputType || '') ) {
+      const pos = Math.max(0, ta.selectionStart - (ta.value.length - lastValue.length));
+      ta.value = lastValue;
+      ta.setSelectionRange(pos, pos);
+      warnPaste();
+      return;
+    }
+    lastValue = ta.value;
+    startTimer(); drawWords(); scheduleSave();
+  });
   // Save immediately when the app goes to the background (iOS may kill the page).
   const onHide = () => { if (document.visibilityState === 'hidden') { clearTimeout(saveTimer); persist(); } };
   document.addEventListener('visibilitychange', onHide);
