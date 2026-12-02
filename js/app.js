@@ -4,6 +4,8 @@ import { loadSettings, applyTheme, getTheme } from './settings.js';
 import { html, mount, ic, toast, renderError } from './ui/components.js';
 import { syncTopics } from './grammar/state.js';
 import { t, getLang } from './i18n.js';
+import { handleAuthRedirect } from './auth.js';
+import { startSync, onRemoteChanges } from './sync.js';
 
 // Route table: pattern → lazy screen module. Each module exports render(root, params, query).
 const ROUTES = [
@@ -155,6 +157,16 @@ async function boot() {
   }
   requestPersistence();
   registerSW();
+  // Account (optional): back from Google / the email link, then keep this device in sync with the others.
+  const signIn = await handleAuthRedirect();
+  if (signIn === 'signed-in') toast(t('Signed in. Syncing your progress…'));
+  else if (signIn) toast(t('Sign-in failed:') + ' ' + signIn, { type: 'error', timeout: 6000 });
+  onRemoteChanges(() => {
+    // Changes from another device: redraw overview screens only, never a lesson, test or form in progress.
+    const path = (location.hash.slice(1) || '/today').split('?')[0];
+    if (['/today', '/analytics', '/vocab', '/grammar', '/reading', '/writing', '/speaking'].includes(path)) route();
+  });
+  startSync();
   window.addEventListener('hashchange', route);
   window.addEventListener('online', () => toast(t('Back online')));
   window.addEventListener('offline', () => toast(t('You are offline. Saved data still works.')));

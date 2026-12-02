@@ -50,7 +50,7 @@ const normWord = (w) => String(w || '').trim().toLowerCase().replace(/\s+/g, ' '
 // shares one IP, so the server counts requests per device. Not linked to the user in any way.
 const DEVICE_STORAGE = 'ielts.deviceId';
 let deviceId = '';
-function getDeviceId() {
+export function getDeviceId() {
   if (deviceId) return deviceId;
   try { deviceId = localStorage.getItem(DEVICE_STORAGE) || ''; } catch { /* storage blocked */ }
   if (!/^[A-Za-z0-9_-]{8,64}$/.test(deviceId)) {

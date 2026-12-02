@@ -29,6 +29,7 @@ const EN_PLURAL = {
   '{n} mistakes': ['{n} mistake', '{n} mistakes'],
   '{n} items': ['{n} item', '{n} items'],
   '{n} records': ['{n} record', '{n} records'],
+  '{n} changes waiting': ['{n} change waiting', '{n} changes waiting'],
   '{n} weak topics': ['{n} weak topic', '{n} weak topics'],
   '{n} sentences': ['{n} sentence', '{n} sentences'],
   'in {n} days': ['in {n} day', 'in {n} days'],

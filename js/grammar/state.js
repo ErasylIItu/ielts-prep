@@ -24,7 +24,8 @@ export async function syncTopics() {
   CATALOG.forEach((t, i) => {
     if (!have.has(t.id)) missing.push(blankState(t.id, rows.length ? (maxOrder += 10) : (i + 1) * 10));
   });
-  if (missing.length) await putMany('grammar_topics', missing);
+  // Blank rows are not reported to sync: on a new device they must never overwrite progress from the account.
+  if (missing.length) await putMany('grammar_topics', missing, { track: false });
 }
 
 const catalogById = new Map(CATALOG.map((t) => [t.id, t]));

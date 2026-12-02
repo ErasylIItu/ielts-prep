@@ -67,15 +67,38 @@ export function openDB() {
 
 const reqP = (req) => new Promise((res, rej) => { req.onsuccess = () => res(req.result); req.onerror = () => rej(req.error); });
 
-/** Run fn(storeOrStores) inside one transaction; resolves when the transaction completes. */
-export async function tx(names, mode, fn) {
+// ---------- Change tracking (for sync between devices, js/sync.js) ----------
+// Every write made through tx/put/putMany/del is reported as [store, key] once its transaction commits.
+let writeHook = null;
+export function onWrite(fn) { writeHook = fn; }
+
+/** Wraps an object store so that put / add / delete report the key they touched. */
+function tracked(store, changes) {
+  const note = (req, key) => { req.addEventListener('success', () => changes.push([store.name, key ?? req.result])); return req; };
+  return new Proxy(store, {
+    get(target, prop) {
+      if (prop === 'put' || prop === 'add') return (value, key) => note(target[prop](value, ...(key === undefined ? [] : [key])));
+      if (prop === 'delete') return (key) => note(target.delete(key), key);
+      const v = Reflect.get(target, prop);
+      return typeof v === 'function' ? v.bind(target) : v;
+    },
+  });
+}
+
+/**
+ * Run fn(storeOrStores) inside one transaction; resolves when the transaction completes.
+ * { track: false } — do not report the writes (blank starting rows, data that came from sync).
+ */
+export async function tx(names, mode, fn, { track = true } = {}) {
   const db = await openDB();
   const list = Array.isArray(names) ? names : [names];
   const t = db.transaction(list, mode);
-  const stores = list.map((n) => t.objectStore(n));
+  const changes = [];
+  const watch = mode === 'readwrite' && track && writeHook;
+  const stores = list.map((n) => (watch ? tracked(t.objectStore(n), changes) : t.objectStore(n)));
   let result;
   const done = new Promise((res, rej) => {
-    t.oncomplete = () => res(result);
+    t.oncomplete = () => { if (watch && changes.length) { try { writeHook(changes); } catch (e) { console.warn(e); } } res(result); };
     t.onerror = () => rej(t.error);
     t.onabort = () => rej(t.error || new Error('Transaction aborted'));
   });
@@ -95,8 +118,12 @@ export const byIndex = (store, index, query) =>
   tx(store, 'readonly', (s) => reqP(s.index(index).getAll(query)));
 
 /** Put many records in one transaction. */
-export const putMany = (store, values) =>
-  tx(store, 'readwrite', (s) => Promise.all(values.map((v) => reqP(s.put(v)))));
+export const putMany = (store, values, opts) =>
+  tx(store, 'readwrite', (s) => Promise.all(values.map((v) => reqP(s.put(v)))), opts);
+
+/** Writes that must not be reported to sync (used by js/sync.js when it applies changes from the server). */
+export const quietTx = (names, mode, fn) => tx(names, mode, fn, { track: false });
+export { reqP };
 
 /** Short random id. */
 export function uid(prefix = '') {

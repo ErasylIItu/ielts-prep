@@ -5,6 +5,18 @@ import { exportAll, importAll, wipeAll } from '../db.js';
 import { testKey } from '../ai/gemini.js';
 import { syncTopics } from '../grammar/state.js';
 import { t, getLang, setLang, LANGS, locale } from '../i18n.js';
+import { accountsEnabled, signInMethods, currentUser, signInWithGoogle, sendEmailLink, verifyEmailCode, signOut } from '../auth.js';
+import { syncNow, syncStatus, onSyncStatus, markAllChanged } from '../sync.js';
+
+/** One line about the sync state: "Synced 14:05", "Syncing…", "Offline: …". */
+function syncLine(st) {
+  if (st.state === 'syncing') return t('Syncing…');
+  if (st.state === 'offline') return t('Offline. Changes will be sent when the internet is back.');
+  if (st.state === 'error') return t('Sync error:') + ' ' + st.error;
+  if (!st.last) return t('Not synced yet');
+  const when = new Date(st.last).toLocaleString(locale(), { dateStyle: 'short', timeStyle: 'short' });
+  return t('Synced {when}', { when }) + (st.pending ? ' · ' + t('{n} changes waiting', { n: st.pending }) : '');
+}
 
 const MODEL_FIELDS = [
   ['vocab', 'Vocab'], ['grammar', 'Grammar'], ['reading', 'Reading'], ['writing', 'Writing'], ['speaking', 'Speaking'], ['fallback', 'Fallback (used if a model fails)'],
@@ -31,7 +43,10 @@ export async function downloadBackup() {
   return true;
 }
 
+let stopStatus = null;
+
 export async function render(host, params = {}, query = {}) {
+  stopStatus?.(); stopStatus = null;
   // Fresh container on every (re)render so listeners never stack up.
   const root = document.createElement('div');
   host.replaceChildren(root);
@@ -47,10 +62,47 @@ export async function render(host, params = {}, query = {}) {
   const theme = getTheme();
   const lang = getLang();
   const lastBackup = s.lastBackup ? new Date(s.lastBackup).toLocaleString(locale(), { dateStyle: 'medium', timeStyle: 'short' }) : t('never');
+  const user = accountsEnabled() ? currentUser() : null;
+  // Only the sign-in methods switched on in the project (asked once; null when offline).
+  const methods = accountsEnabled() && !user ? await signInMethods() : null;
   const persistText = persisted === null ? t('not supported') : persisted ? t('granted') : t('not granted');
 
   mount(root, html`
     ${header(t('Settings'), { back: '#/today' })}
+
+    ${accountsEnabled() ? html`
+    <h2 class="section-title">${t('Account')}</h2>
+    <div class="card stack" data-account>
+      ${user ? html`
+        <p class="small">${t('Signed in as')} <strong>${user.email || user.id}</strong></p>
+        <p class="small muted" data-sync-line>${syncLine(syncStatus())}</p>
+        <div class="row gap-s wrap">
+          <button class="btn btn--ghost btn--sm" data-act="sync-now">${t('Sync now')}</button>
+          <button class="btn btn--ghost btn--sm" data-act="sign-out">${t('Sign out')}</button>
+        </div>` : html`
+        <p class="small muted">${t('Optional. Sign in to see your words and progress on every device: phone, laptop, tablet. Without an account everything stays on this device, as now.')}</p>
+        ${!methods ? html`<p class="small">${t('No internet connection. You can sign in when it is back.')}</p>` : ''}
+        ${methods?.google ? html`<div class="row gap-s wrap">
+          <button class="btn btn--primary btn--sm" data-act="google">${t('Sign in with Google')}</button>
+        </div>` : ''}
+        ${methods?.email ? html`<details class="settings-more" ${methods.google ? '' : 'open'}>
+          <summary>${t('Sign in by email')}</summary>
+          <div class="stack-s mt-m">
+            <label class="sr-only" for="auth-email">${t('Email')}</label>
+            <input id="auth-email" class="input" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.com">
+            <div class="row gap-s"><button class="btn btn--ghost btn--sm" data-act="email-send">${t('Send sign-in email')}</button></div>
+            <div class="stack-s" data-code-box hidden>
+              <p class="hint">${t('Open the email and tap the link. If the email has a 6-digit code, you can type it here instead.')}</p>
+              <div class="row gap-s">
+                <label class="sr-only" for="auth-code">${t('Code from the email')}</label>
+                <input id="auth-code" class="input grow" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456">
+                <button class="btn btn--ghost btn--sm" data-act="email-code">${t('Sign in')}</button>
+              </div>
+            </div>
+          </div>
+        </details>` : ''}`}
+      <p class="small muted"><a href="privacy.html" target="_blank" rel="noopener">${t('Privacy policy')}</a></p>
+    </div>` : ''}
 
     <h2 class="section-title">${t('Interface language')}</h2>
     <div class="seg" role="group" aria-label="${t('Interface language')}">
@@ -208,6 +260,51 @@ export async function render(host, params = {}, query = {}) {
       return;
     }
     switch (btn.dataset.act) {
+      case 'google':
+        signInWithGoogle();
+        break;
+      case 'email-send': {
+        const email = root.querySelector('#auth-email').value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast(t('Type your email first')); root.querySelector('#auth-email').focus(); return; }
+        btn.disabled = true;
+        try {
+          await sendEmailLink(email);
+          root.querySelector('[data-code-box]').hidden = false;
+          toast(t('Email sent to {email}', { email }));
+        } catch (err) {
+          toast(t('Could not send the email:') + ' ' + err.message, { type: 'error', timeout: 6000 });
+        }
+        btn.disabled = false;
+        break;
+      }
+      case 'email-code': {
+        const email = root.querySelector('#auth-email').value.trim();
+        const code = root.querySelector('#auth-code').value.trim();
+        if (!code) { root.querySelector('#auth-code').focus(); return; }
+        btn.disabled = true;
+        try {
+          await verifyEmailCode(email, code);
+          toast(t('Signed in. Syncing your progress…'));
+          rerender();
+        } catch (err) {
+          toast(t('Sign-in failed:') + ' ' + err.message, { type: 'error', timeout: 6000 });
+          btn.disabled = false;
+        }
+        break;
+      }
+      case 'sync-now':
+        syncNow();
+        break;
+      case 'sign-out': {
+        if (!(await confirmDialog(t('Your progress stays in the account. You can sign in again any time.'), { title: t('Sign out?'), ok: t('Sign out') }))) return;
+        await syncNow(); // send the last changes first
+        const wipe = await confirmDialog(t('Delete your words and progress from this device too? They stay in the account. Choose this on a shared or someone else’s device.'), { title: t('Also delete from this device?'), ok: t('Delete from this device'), cancel: t('Keep on this device'), danger: true });
+        await signOut();
+        if (wipe) { await wipeAll(); await syncTopics(); location.hash = '#/today'; location.reload(); return; }
+        toast(t('Signed out'));
+        rerender();
+        break;
+      }
       case 'toggle-key': {
         const show = keyInput.type === 'password';
         keyInput.type = show ? 'text' : 'password';
@@ -269,6 +366,7 @@ export async function render(host, params = {}, query = {}) {
       case 'wipe':
         if (await confirmDialog(t('All words, progress and history on this device will be deleted. Export a backup first if you need it.'), { title: t('Delete all data?'), ok: t('Delete everything'), danger: true })
           && await confirmDialog(t('This cannot be undone.'), { title: t('Really delete?'), ok: t('Yes, delete'), danger: true })) {
+          await signOut(); // the account keeps its copy: deleting here must not delete it everywhere
           await wipeAll();
           await syncTopics();
           location.hash = '#/today';
@@ -294,6 +392,10 @@ export async function render(host, params = {}, query = {}) {
     await setSetting('newWordsPerDay', n); toast(t('Limit saved'));
   });
 
+  // Live sync line while this screen is open.
+  const line = root.querySelector('[data-sync-line]');
+  stopStatus = line ? onSyncStatus((st) => { line.textContent = syncLine(st); }) : null;
+
   root.querySelector('#import-file').addEventListener('change', async (e) => {
     const file = e.target.files?.[0];
     e.target.value = '';
@@ -304,10 +406,12 @@ export async function render(host, params = {}, query = {}) {
       if (!(await confirmDialog(t('Replace all current data with the backup from {when}?', { when }), { title: t('Import backup'), ok: t('Import'), danger: true }))) return;
       const n = await importAll(json);
       await syncTopics();
+      await markAllChanged(); // signed in: the backup becomes the newest version in the account too
       toast(t('Imported {n} records', { n }));
       setTimeout(() => location.reload(), 600);
     } catch (err) {
       toast(t('Import failed:') + ' ' + err.message, { type: 'error', timeout: 5000 });
     }
   });
+  return () => { stopStatus?.(); stopStatus = null; };
 }
