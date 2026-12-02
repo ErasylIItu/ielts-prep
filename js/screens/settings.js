@@ -18,6 +18,27 @@ function syncLine(st) {
   return t('Synced {when}', { when }) + (st.pending ? ' · ' + t('{n} changes waiting', { n: st.pending }) : '');
 }
 
+// A sign-in email can be sent once a minute (the time is kept, so reopening Settings does not reset it).
+const EMAIL_GAP = 60_000;
+const EMAIL_SENT_KEY = 'ielts.auth.emailSentAt';
+let emailTimer = null;
+function emailWait(btn) {
+  clearInterval(emailTimer);
+  const tick = () => {
+    const left = Math.ceil((Number(localStorage.getItem(EMAIL_SENT_KEY) || 0) + EMAIL_GAP - Date.now()) / 1000);
+    if (!btn.isConnected || left <= 0) {
+      clearInterval(emailTimer);
+      btn.disabled = false;
+      btn.textContent = t('Send sign-in email');
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = t('Send again in {n} s', { n: left });
+  };
+  tick();
+  emailTimer = setInterval(tick, 1000);
+}
+
 const MODEL_FIELDS = [
   ['vocab', 'Vocab'], ['grammar', 'Grammar'], ['reading', 'Reading'], ['writing', 'Writing'], ['speaking', 'Speaking'], ['fallback', 'Fallback (used if a model fails)'],
 ];
@@ -269,12 +290,14 @@ export async function render(host, params = {}, query = {}) {
         btn.disabled = true;
         try {
           await sendEmailLink(email);
+          localStorage.setItem(EMAIL_SENT_KEY, String(Date.now()));
           root.querySelector('[data-code-box]').hidden = false;
           toast(t('Email sent to {email}', { email }));
+          emailWait(btn);
         } catch (err) {
           toast(t('Could not send the email:') + ' ' + err.message, { type: 'error', timeout: 6000 });
+          btn.disabled = false;
         }
-        btn.disabled = false;
         break;
       }
       case 'email-code': {
@@ -394,6 +417,8 @@ export async function render(host, params = {}, query = {}) {
 
   // Live sync line while this screen is open.
   const line = root.querySelector('[data-sync-line]');
+  const sendBtn = root.querySelector('[data-act="email-send"]');
+  if (sendBtn && Date.now() - Number(localStorage.getItem(EMAIL_SENT_KEY) || 0) < EMAIL_GAP) emailWait(sendBtn);
   stopStatus = line ? onSyncStatus((st) => { line.textContent = syncLine(st); }) : null;
 
   root.querySelector('#import-file').addEventListener('change', async (e) => {

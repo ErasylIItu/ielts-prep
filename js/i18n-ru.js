@@ -905,6 +905,7 @@ export default {
   "Also delete from this device?": "Удалить и с этого устройства?",
   "Delete from this device": "Удалить с устройства",
   "Privacy policy": "Политика конфиденциальности",
+  "Send again in {n} s": "Ещё раз через {n} с",
   "No internet connection. You can sign in when it is back.": "Нет интернета. Войти можно, когда он появится.",
   "Keep on this device": "Оставить на устройстве",
 };
