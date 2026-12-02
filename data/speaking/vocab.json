@@ -1,0 +1,1430 @@
+{
+ "Work or study": [
+  {
+   "en": "pursue a degree",
+   "ru": "получать степень"
+  },
+  {
+   "en": "heavy workload",
+   "ru": "большая рабочая нагрузка"
+  },
+  {
+   "en": "career advancement",
+   "ru": "карьерный рост"
+  },
+  {
+   "en": "gain practical experience",
+   "ru": "получить практический опыт"
+  },
+  {
+   "en": "deadlines",
+   "ru": "крайние сроки"
+  },
+  {
+   "en": "collaborative environment",
+   "ru": "совместная рабочая среда"
+  },
+  {
+   "en": "academic performance",
+   "ru": "успеваемость"
+  },
+  {
+   "en": "balancing responsibilities",
+   "ru": "совмещение обязанностей"
+  }
+ ],
+ "Hometown": [
+  {
+   "en": "bustling city",
+   "ru": "шумный город"
+  },
+  {
+   "en": "quiet neighborhood",
+   "ru": "тихий район"
+  },
+  {
+   "en": "historical landmarks",
+   "ru": "исторические достопримечательности"
+  },
+  {
+   "en": "rapid development",
+   "ru": "стремительное развитие"
+  },
+  {
+   "en": "public amenities",
+   "ru": "общественные удобства"
+  },
+  {
+   "en": "green spaces",
+   "ru": "зеленые зоны"
+  },
+  {
+   "en": "commute",
+   "ru": "ежедневная поездка на работу/учебу"
+  },
+  {
+   "en": "hometown pride",
+   "ru": "гордость за родной город"
+  }
+ ],
+ "Home & accommodation": [
+  {
+   "en": "spacious living room",
+   "ru": "просторная гостиная"
+  },
+  {
+   "en": "cozy atmosphere",
+   "ru": "уютная атмосфера"
+  },
+  {
+   "en": "convenient location",
+   "ru": "удобное расположение"
+  },
+  {
+   "en": "natural light",
+   "ru": "естественное освещение"
+  },
+  {
+   "en": "renovation",
+   "ru": "ремонт"
+  },
+  {
+   "en": "residential area",
+   "ru": "жилой район"
+  },
+  {
+   "en": "share an apartment",
+   "ru": "снимать квартиру на двоих"
+  },
+  {
+   "en": "modern appliances",
+   "ru": "современная бытовая техника"
+  }
+ ],
+ "Family": [
+  {
+   "en": "close-knit family",
+   "ru": "сплоченная семья"
+  },
+  {
+   "en": "role model",
+   "ru": "образец для подражания"
+  },
+  {
+   "en": "upbringing",
+   "ru": "воспитание"
+  },
+  {
+   "en": "family gatherings",
+   "ru": "семейные сборы"
+  },
+  {
+   "en": "depend on each other",
+   "ru": "полагаться друг на друга"
+  },
+  {
+   "en": "generation gap",
+   "ru": "конфликт поколений"
+  },
+  {
+   "en": "share values",
+   "ru": "разделять ценности"
+  },
+  {
+   "en": "supportive relatives",
+   "ru": "поддерживающие родственники"
+  }
+ ],
+ "Friends": [
+  {
+   "en": "lifelong friend",
+   "ru": "друг на всю жизнь"
+  },
+  {
+   "en": "keep in touch",
+   "ru": "поддерживать связь"
+  },
+  {
+   "en": "mutual interests",
+   "ru": "общие интересы"
+  },
+  {
+   "en": "share ups and downs",
+   "ru": "дележ радостей и невзгод"
+  },
+  {
+   "en": "social circle",
+   "ru": "круг общения"
+  },
+  {
+   "en": "reliable person",
+   "ru": "надежный человек"
+  },
+  {
+   "en": "hang out",
+   "ru": "проводить время вместе"
+  },
+  {
+   "en": "clear up misunderstandings",
+   "ru": "разрешать недопонимания"
+  }
+ ],
+ "Daily routine": [
+  {
+   "en": "morning person",
+   "ru": "жаворонок"
+  },
+  {
+   "en": "daily schedule",
+   "ru": "распорядок дня"
+  },
+  {
+   "en": "rush hour",
+   "ru": "час пик"
+  },
+  {
+   "en": "unwind",
+   "ru": "расслабиться"
+  },
+  {
+   "en": "hit the ground running",
+   "ru": "быстро и энергично браться за дело"
+  },
+  {
+   "en": "time management",
+   "ru": "тайм-менеджмент"
+  },
+  {
+   "en": "establish a routine",
+   "ru": "установить режим"
+  },
+  {
+   "en": "catch up on tasks",
+   "ru": "наверстывать дела"
+  }
+ ],
+ "Free time & hobbies": [
+  {
+   "en": "leisure activities",
+   "ru": "досуг"
+  },
+  {
+   "en": "passion for photography",
+   "ru": "страсть к фотографии"
+  },
+  {
+   "en": "devote time to",
+   "ru": "уделять время чему-то"
+  },
+  {
+   "en": "refresh the mind",
+   "ru": "освежить мысли"
+  },
+  {
+   "en": "master a skill",
+   "ru": "освоить навык"
+  },
+  {
+   "en": "creative outlet",
+   "ru": "творческая отдушина"
+  },
+  {
+   "en": "join a club",
+   "ru": "вступить в клуб"
+  },
+  {
+   "en": "take up a new hobby",
+   "ru": "начать новое хобби"
+  }
+ ],
+ "Food & cooking": [
+  {
+   "en": "home-cooked meal",
+   "ru": "домашняя еда"
+  },
+  {
+   "en": "balanced diet",
+   "ru": "сбалансированное питание"
+  },
+  {
+   "en": "traditional recipe",
+   "ru": "традиционный рецепт"
+  },
+  {
+   "en": "mouth-watering",
+   "ru": "аппетитный"
+  },
+  {
+   "en": "culinary tradition",
+   "ru": "кулинарная традиция"
+  },
+  {
+   "en": "eat out",
+   "ru": "питаться вне дома"
+  },
+  {
+   "en": "organic ingredients",
+   "ru": "органические ингредиенты"
+  },
+  {
+   "en": "food preference",
+   "ru": "гастрономические предпочтения"
+  }
+ ],
+ "Weather & seasons": [
+  {
+   "en": "unpredictable weather",
+   "ru": "непредсказуемая погода"
+  },
+  {
+   "en": "heavy rainfall",
+   "ru": "обильные осадки"
+  },
+  {
+   "en": "freezing cold",
+   "ru": "леденящий холод"
+  },
+  {
+   "en": "scorching heat",
+   "ru": "палящая жара"
+  },
+  {
+   "en": "affect one's mood",
+   "ru": "влиять на настроение"
+  },
+  {
+   "en": "season transition",
+   "ru": "смена времен года"
+  },
+  {
+   "en": "overcast sky",
+   "ru": "пасмурное небо"
+  },
+  {
+   "en": "enjoy the outdoors",
+   "ru": "наслаждаться природой"
+  }
+ ],
+ "Music": [
+  {
+   "en": "catchy tune",
+   "ru": "запоминающаяся мелодия"
+  },
+  {
+   "en": "uplifting music",
+   "ru": "поднимающая настроение музыка"
+  },
+  {
+   "en": "music genre",
+   "ru": "музыкальный жанр"
+  },
+  {
+   "en": "live performance",
+   "ru": "живое выступление"
+  },
+  {
+   "en": "relaxing background music",
+   "ru": "расслабляющая фоновая музыка"
+  },
+  {
+   "en": "expand musical horizons",
+   "ru": "расширять музыкальный кругозор"
+  },
+  {
+   "en": "sing along",
+   "ru": "подпевать"
+  },
+  {
+   "en": "soothing melody",
+   "ru": "успокаивающая мелодия"
+  }
+ ],
+ "Reading & books": [
+  {
+   "en": "page-turner",
+   "ru": "захватывающая книга"
+  },
+  {
+   "en": "fiction and non-fiction",
+   "ru": "художественная и документальная литература"
+  },
+  {
+   "en": "gain knowledge",
+   "ru": "получать знания"
+  },
+  {
+   "en": "avid reader",
+   "ru": "страстный читатель"
+  },
+  {
+   "en": "plot twist",
+   "ru": "неожиданный поворот сюжета"
+  },
+  {
+   "en": "stimulate imagination",
+   "ru": "стимулировать воображение"
+  },
+  {
+   "en": "distract from stress",
+   "ru": "отвлекаться от стресса"
+  },
+  {
+   "en": "broaden horizons",
+   "ru": "расширять кругозор"
+  }
+ ],
+ "Films & TV": [
+  {
+   "en": "compelling storyline",
+   "ru": "захватывающий сюжет"
+  },
+  {
+   "en": "thought-provoking",
+   "ru": "наводящий на размышления"
+  },
+  {
+   "en": "cinematic experience",
+   "ru": "кинематографический опыт"
+  },
+  {
+   "en": "box-office hit",
+   "ru": "кассовый хит"
+  },
+  {
+   "en": "binge-watch",
+   "ru": "смотреть запоем"
+  },
+  {
+   "en": "star-studded cast",
+   "ru": "звездный актерский состав"
+  },
+  {
+   "en": "predictable plot",
+   "ru": "предсказуемый сюжет"
+  },
+  {
+   "en": "critically acclaimed",
+   "ru": "высоко оцененный критиками"
+  }
+ ],
+ "Sport & exercise": [
+  {
+   "en": "sedentary lifestyle",
+   "ru": "малоподвижный образ жизни"
+  },
+  {
+   "en": "keep fit",
+   "ru": "поддерживать форму"
+  },
+  {
+   "en": "strenuous workout",
+   "ru": "интенсивная тренировка"
+  },
+  {
+   "en": "team spirit",
+   "ru": "командный дух"
+  },
+  {
+   "en": "release stress",
+   "ru": "снять стресс"
+  },
+  {
+   "en": "competitive edge",
+   "ru": "конкурентное преимущество"
+  },
+  {
+   "en": "physical endurance",
+   "ru": "физическая выносливость"
+  },
+  {
+   "en": "lead an active life",
+   "ru": "вести активный образ жизни"
+  }
+ ],
+ "Shopping": [
+  {
+   "en": "compulsive buying",
+   "ru": "импульсивные покупки"
+  },
+  {
+   "en": "consumer society",
+   "ru": "общество потребления"
+  },
+  {
+   "en": "bargain hunt",
+   "ru": "искать выгодные предложения"
+  },
+  {
+   "en": "high-end brands",
+   "ru": "бренды высокого класса"
+  },
+  {
+   "en": "user-friendly interface",
+   "ru": "удобный интерфейс"
+  },
+  {
+   "en": "retail therapy",
+   "ru": "шопинг для поднятия настроения"
+  },
+  {
+   "en": "doorstep delivery",
+   "ru": "доставка до двери"
+  },
+  {
+   "en": "support local businesses",
+   "ru": "поддерживать местный бизнес"
+  }
+ ],
+ "Transport": [
+  {
+   "en": "rush hour",
+   "ru": "час пик"
+  },
+  {
+   "en": "traffic congestion",
+   "ru": "пробка на дорогах"
+  },
+  {
+   "en": "eco-friendly commute",
+   "ru": "экологичная поездка на работу"
+  },
+  {
+   "en": "efficient public transport",
+   "ru": "эффективный общественный транспорт"
+  },
+  {
+   "en": "fare increase",
+   "ru": "повышение платы за проезд"
+  },
+  {
+   "en": "get stuck in traffic",
+   "ru": "застрять в пробке"
+  },
+  {
+   "en": "alternative modes of transport",
+   "ru": "альтернативные виды транспорта"
+  },
+  {
+   "en": "urban mobility",
+   "ru": "городская мобильность"
+  }
+ ],
+ "Phones & apps": [
+  {
+   "en": "addictive",
+   "ru": "вызывающий привыкание"
+  },
+  {
+   "en": "screen time",
+   "ru": "время перед экраном"
+  },
+  {
+   "en": "user-friendly",
+   "ru": "удобный для пользователя"
+  },
+  {
+   "en": "download",
+   "ru": "скачать"
+  },
+  {
+   "en": "notification",
+   "ru": "уведомление"
+  },
+  {
+   "en": "digital distraction",
+   "ru": "цифровое отвлечение"
+  },
+  {
+   "en": "essential tool",
+   "ru": "незаменимый инструмент"
+  },
+  {
+   "en": "interface",
+   "ru": "интерфейс"
+  }
+ ],
+ "Social media": [
+  {
+   "en": "influencer",
+   "ru": "инфлюенсер"
+  },
+  {
+   "en": "newsfeed",
+   "ru": "лента новостей"
+  },
+  {
+   "en": "cyberbullying",
+   "ru": "кибербуллинг"
+  },
+  {
+   "en": "viral content",
+   "ru": "вирусный контент"
+  },
+  {
+   "en": "stay connected",
+   "ru": "оставаться на связи"
+  },
+  {
+   "en": "privacy settings",
+   "ru": "настройки конфиденциальности"
+  },
+  {
+   "en": "scroll through",
+   "ru": "прокручивать"
+  },
+  {
+   "en": "virtual community",
+   "ru": "виртуальное сообщество"
+  }
+ ],
+ "Holidays": [
+  {
+   "en": "destination",
+   "ru": "пункт назначения"
+  },
+  {
+   "en": "getaway",
+   "ru": "краткий отдых"
+  },
+  {
+   "en": "sightseeing",
+   "ru": "осмотр достопримечательностей"
+  },
+  {
+   "en": "off the beaten track",
+   "ru": "вдали от проторенных дорог"
+  },
+  {
+   "en": "breathtaking view",
+   "ru": "захватывающий вид"
+  },
+  {
+   "en": "unwind",
+   "ru": "расслабиться"
+  },
+  {
+   "en": "itinerary",
+   "ru": "маршрут"
+  },
+  {
+   "en": "memorable experience",
+   "ru": "незабываемый опыт"
+  }
+ ],
+ "Clothes & fashion": [
+  {
+   "en": "casual wear",
+   "ru": "повседневная одежда"
+  },
+  {
+   "en": "trendsetter",
+   "ru": "законодатель моды"
+  },
+  {
+   "en": "brand-conscious",
+   "ru": "обращающий внимание на бренды"
+  },
+  {
+   "en": "second-hand",
+   "ru": "подержанный"
+  },
+  {
+   "en": "tailor-made",
+   "ru": "сшитый на заказ"
+  },
+  {
+   "en": "outfit",
+   "ru": "наряд"
+  },
+  {
+   "en": "statement piece",
+   "ru": "выразительный элемент одежды"
+  },
+  {
+   "en": "durable",
+   "ru": "прочный"
+  }
+ ],
+ "Sleep": [
+  {
+   "en": "insomnia",
+   "ru": "бессонница"
+  },
+  {
+   "en": "well-rested",
+   "ru": "хорошо отдохнувший"
+  },
+  {
+   "en": "recharge",
+   "ru": "перезарядиться"
+  },
+  {
+   "en": "sleep deprivation",
+   "ru": "лишение сна"
+  },
+  {
+   "en": "bedtime routine",
+   "ru": "вечерний ритуал"
+  },
+  {
+   "en": "circadian rhythm",
+   "ru": "циркадный ритм"
+  },
+  {
+   "en": "light sleeper",
+   "ru": "чутко спящий"
+  },
+  {
+   "en": "deep sleep",
+   "ru": "глубокий сон"
+  }
+ ],
+ "Neighbours": [
+  {
+   "en": "community spirit",
+   "ru": "чувство общности"
+  },
+  {
+   "en": "close-knit",
+   "ru": "сплоченный"
+  },
+  {
+   "en": "dispute",
+   "ru": "спор"
+  },
+  {
+   "en": "reliable",
+   "ru": "надежный"
+  },
+  {
+   "en": "helpful",
+   "ru": "готовый помочь"
+  },
+  {
+   "en": "considerate",
+   "ru": "внимательный к другим"
+  },
+  {
+   "en": "overcrowded",
+   "ru": "перенаселенный"
+  },
+  {
+   "en": "acquaintance",
+   "ru": "знакомый"
+  }
+ ],
+ "Learning languages": [
+  {
+   "en": "fluent",
+   "ru": "беглый (о языке)"
+  },
+  {
+   "en": "immersion",
+   "ru": "погружение"
+  },
+  {
+   "en": "bilingual",
+   "ru": "двуязычный"
+  },
+  {
+   "en": "mastery",
+   "ru": "владение, мастерство"
+  },
+  {
+   "en": "obstacle",
+   "ru": "препятствие"
+  },
+  {
+   "en": "vocabulary acquisition",
+   "ru": "пополнение словарного запаса"
+  },
+  {
+   "en": "native speaker",
+   "ru": "носитель языка"
+  },
+  {
+   "en": "mispronunciation",
+   "ru": "неправильное произношение"
+  }
+ ],
+ "Famous people and role models": [
+  {
+   "en": "admirable",
+   "ru": "достойный восхищения"
+  },
+  {
+   "en": "role model",
+   "ru": "ролевая модель"
+  },
+  {
+   "en": "public figure",
+   "ru": "общественный деятель"
+  },
+  {
+   "en": "influence",
+   "ru": "влияние"
+  },
+  {
+   "en": "achieve success",
+   "ru": "достичь успеха"
+  },
+  {
+   "en": "philanthropist",
+   "ru": "филантроп"
+  },
+  {
+   "en": "inspire",
+   "ru": "вдохновлять"
+  },
+  {
+   "en": "spotlight",
+   "ru": "центр внимания"
+  }
+ ],
+ "Tourism": [
+  {
+   "en": "ecosystem",
+   "ru": "экосистема"
+  },
+  {
+   "en": "overtourism",
+   "ru": "избыточный туризм"
+  },
+  {
+   "en": "economic boost",
+   "ru": "экономический подъем"
+  },
+  {
+   "en": "cultural heritage",
+   "ru": "культурное наследие"
+  },
+  {
+   "en": "hospitality",
+   "ru": "гостеприимство"
+  },
+  {
+   "en": "local community",
+   "ru": "местное сообщество"
+  },
+  {
+   "en": "landmark",
+   "ru": "достопримечательность"
+  },
+  {
+   "en": "sustainable tourism",
+   "ru": "устойчивый туризм"
+  }
+ ],
+ "Nature and the environment": [
+  {
+   "en": "biodiversity",
+   "ru": "биоразнообразие"
+  },
+  {
+   "en": "conservation",
+   "ru": "охрана природы"
+  },
+  {
+   "en": "carbon footprint",
+   "ru": "углеродный след"
+  },
+  {
+   "en": "eco-friendly",
+   "ru": "экологичный"
+  },
+  {
+   "en": "green space",
+   "ru": "зеленая зона"
+  },
+  {
+   "en": "habitat",
+   "ru": "среда обитания"
+  },
+  {
+   "en": "natural resource",
+   "ru": "природный ресурс"
+  },
+  {
+   "en": "deforestation",
+   "ru": "вырубка лесов"
+  }
+ ],
+ "Traditions and globalisation": [
+  {
+   "en": "cultural identity",
+   "ru": "культурная идентичность"
+  },
+  {
+   "en": "heritage",
+   "ru": "наследие"
+  },
+  {
+   "en": "custom",
+   "ru": "обычай"
+  },
+  {
+   "en": "globalisation",
+   "ru": "глобализация"
+  },
+  {
+   "en": "preservation",
+   "ru": "сохранение"
+  },
+  {
+   "en": "multicultural",
+   "ru": "поликультурный"
+  },
+  {
+   "en": "ancestor",
+   "ru": "предок"
+  },
+  {
+   "en": "modernisation",
+   "ru": "модернизация"
+  }
+ ],
+ "Choices and careers": [
+  {
+   "en": "career path",
+   "ru": "карьерный путь"
+  },
+  {
+   "en": "decision-making process",
+   "ru": "процесс принятия решений"
+  },
+  {
+   "en": "job satisfaction",
+   "ru": "удовлетворенность работой"
+  },
+  {
+   "en": "weigh the pros and cons",
+   "ru": "взвесить все за и против"
+  },
+  {
+   "en": "long-term goal",
+   "ru": "долгосрочная цель"
+  },
+  {
+   "en": "peer pressure",
+   "ru": "давление сверстников"
+  },
+  {
+   "en": "pursue a profession",
+   "ru": "получить профессию"
+  },
+  {
+   "en": "life-altering choice",
+   "ru": "судьбоносный выбор"
+  }
+ ],
+ "Change in society": [
+  {
+   "en": "rapid transformation",
+   "ru": "стремительная трансформация"
+  },
+  {
+   "en": "adapt to new circumstances",
+   "ru": "адаптироваться к новым обстоятельствам"
+  },
+  {
+   "en": "social norms",
+   "ru": "социальные нормы"
+  },
+  {
+   "en": "technological advancement",
+   "ru": "технологический прогресс"
+  },
+  {
+   "en": "resistance to change",
+   "ru": "сопротивление изменениям"
+  },
+  {
+   "en": "lifestyle shift",
+   "ru": "изменение образа жизни"
+  },
+  {
+   "en": "generation gap",
+   "ru": "конфликт поколений"
+  },
+  {
+   "en": "inevitable trend",
+   "ru": "неизбежная тенденция"
+  }
+ ],
+ "Success and motivation": [
+  {
+   "en": "intrinsic motivation",
+   "ru": "внутренняя мотивация"
+  },
+  {
+   "en": "achieve one's full potential",
+   "ru": "реализовать свой потенциал"
+  },
+  {
+   "en": "perseverance and dedication",
+   "ru": "упорство и преданность делу"
+  },
+  {
+   "en": "measure of success",
+   "ru": "мера успеха"
+  },
+  {
+   "en": "set ambitious targets",
+   "ru": "ставить амбициозные цели"
+  },
+  {
+   "en": "overcome obstacles",
+   "ru": "преодолевать препятствия"
+  },
+  {
+   "en": "recognition and reward",
+   "ru": "признание и награда"
+  },
+  {
+   "en": "drive for excellence",
+   "ru": "стремление к совершенству"
+  }
+ ],
+ "Technology and AI": [
+  {
+   "en": "artificial intelligence",
+   "ru": "искусственный интеллект"
+  },
+  {
+   "en": "automate routine tasks",
+   "ru": "автоматизировать рутинные задачи"
+  },
+  {
+   "en": "digital divide",
+   "ru": "цифровое неравенство"
+  },
+  {
+   "en": "cutting-edge technology",
+   "ru": "передовая технология"
+  },
+  {
+   "en": "job displacement",
+   "ru": "сокращение рабочих мест из-за автоматизации"
+  },
+  {
+   "en": "streamline processes",
+   "ru": "оптимизировать процессы"
+  },
+  {
+   "en": "technological literacy",
+   "ru": "технологическая грамотность"
+  },
+  {
+   "en": "dependance on gadgets",
+   "ru": "зависимость от гаджетов"
+  }
+ ],
+ "Education and lifelong learning": [
+  {
+   "en": "lifelong learning",
+   "ru": "непрерывное обучение"
+  },
+  {
+   "en": "acquire new competencies",
+   "ru": "приобретать новые компетенции"
+  },
+  {
+   "en": "critical thinking skills",
+   "ru": "навыки критического мышления"
+  },
+  {
+   "en": "academic qualification",
+   "ru": "академическая квалификация"
+  },
+  {
+   "en": "self-directed study",
+   "ru": "самостоятельное обучение"
+  },
+  {
+   "en": "adaptable workforce",
+   "ru": "адаптивная рабочая сила"
+  },
+  {
+   "en": "broaden one's horizons",
+   "ru": "расширить кругозор"
+  },
+  {
+   "en": "theoretical knowledge",
+   "ru": "теоретические знания"
+  }
+ ],
+ "Media and reading": [
+  {
+   "en": "mass media influence",
+   "ru": "влияние средств массовой информации"
+  },
+  {
+   "en": "foster imagination",
+   "ru": "развивать воображение"
+  },
+  {
+   "en": "sensationalized news",
+   "ru": "сенсационные новости"
+  },
+  {
+   "en": "cognitive development",
+   "ru": "познавательное развитие"
+  },
+  {
+   "en": "escapism through literature",
+   "ru": "бегство от реальности через литературу"
+  },
+  {
+   "en": "visual storytelling",
+   "ru": "визуальное повествование"
+  },
+  {
+   "en": "editorial control",
+   "ru": "редакционный контроль"
+  },
+  {
+   "en": "absorb information",
+   "ru": "усваивать информацию"
+  }
+ ],
+ "Schools and teachers": [
+  {
+   "en": "inspiring educator",
+   "ru": "вдохновляющий педагог"
+  },
+  {
+   "en": "interactive learning environment",
+   "ru": "интерактивная учебная среда"
+  },
+  {
+   "en": "foster critical thinking",
+   "ru": "способствовать развитию критического мышления"
+  },
+  {
+   "en": "high academic standards",
+   "ru": "высокие академические стандарты"
+  },
+  {
+   "en": "mentor students",
+   "ru": "быть наставником для студентов"
+  },
+  {
+   "en": "social status of teachers",
+   "ru": "социальный статус учителей"
+  },
+  {
+   "en": "tailor instruction",
+   "ru": "адаптировать обучение"
+  },
+  {
+   "en": "rote memorization",
+   "ru": "механическое заучивание"
+  }
+ ],
+ "Childhood then and now": [
+  {
+   "en": "formative years",
+   "ru": "годы формирования личности"
+  },
+  {
+   "en": "structured activities",
+   "ru": "организованные занятия"
+  },
+  {
+   "en": "outdoor play",
+   "ru": "игры на свежем воздухе"
+  },
+  {
+   "en": "screen time",
+   "ru": "время перед экраном"
+  },
+  {
+   "en": "carefree childhood",
+   "ru": "беззаботное детство"
+  },
+  {
+   "en": "academic pressure",
+   "ru": "учебная нагрузка"
+  },
+  {
+   "en": "social interaction",
+   "ru": "социальное взаимодействие"
+  },
+  {
+   "en": "nurturing environment",
+   "ru": "благоприятная среда для воспитания"
+  }
+ ],
+ "Volunteering and community": [
+  {
+   "en": "community service",
+   "ru": "общественно полезные работы"
+  },
+  {
+   "en": "altruistic behavior",
+   "ru": "альтруистическое поведение"
+  },
+  {
+   "en": "social cohesion",
+   "ru": "социальная сплоченность"
+  },
+  {
+   "en": "civic duty",
+   "ru": "гражданский долг"
+  },
+  {
+   "en": "make a tangible difference",
+   "ru": "внесок реальный вклад"
+  },
+  {
+   "en": "unpaid work",
+   "ru": "неоплачиваемая работа"
+  },
+  {
+   "en": "vulnerable groups",
+   "ru": "уязвимые группы населения"
+  },
+  {
+   "en": "sense of belonging",
+   "ru": "чувство принадлежности к сообществу"
+  }
+ ],
+ "Cities and architecture": [
+  {
+   "en": "urban sprawl",
+   "ru": "разрастание городов"
+  },
+  {
+   "en": "architectural heritage",
+   "ru": "архитектурное наследие"
+  },
+  {
+   "en": "high population density",
+   "ru": "высокая плотность населения"
+  },
+  {
+   "en": "public infrastructure",
+   "ru": "общественная инфраструктура"
+  },
+  {
+   "en": "congestion and pollution",
+   "ru": "пробки и загрязнение окружающей среды"
+  },
+  {
+   "en": "urban regeneration",
+   "ru": "городская регенерация"
+  },
+  {
+   "en": "cost of living",
+   "ru": "стоимость жизни"
+  },
+  {
+   "en": "green spaces",
+   "ru": "зеленые зоны"
+  }
+ ],
+ "Stress and problem-solving": [
+  {
+   "en": "coping mechanism",
+   "ru": "механизм преодоления стресса"
+  },
+  {
+   "en": "high-pressure environment",
+   "ru": "обстановка высокого давления"
+  },
+  {
+   "en": "work-life balance",
+   "ru": "баланс между работой и личной жизнью"
+  },
+  {
+   "en": "tackle challenges",
+   "ru": "справляться с трудностями"
+  },
+  {
+   "en": "mental well-being",
+   "ru": "психическое благополучие"
+  },
+  {
+   "en": "burnout syndrome",
+   "ru": "синдром выгорания"
+  },
+  {
+   "en": "analytical mindset",
+   "ru": "аналитический склад ума"
+  },
+  {
+   "en": "stress management",
+   "ru": "управление стрессом"
+  }
+ ],
+ "Family and generations": [
+  {
+   "en": "generation gap",
+   "ru": "раскол между поколениями"
+  },
+  {
+   "en": "bridging the gap",
+   "ru": "преодоление разрыва между поколениями"
+  },
+  {
+   "en": "impart wisdom",
+   "ru": "передавать мудрость"
+  },
+  {
+   "en": "familial bond",
+   "ru": "семейная связь"
+  },
+  {
+   "en": "upbringing",
+   "ru": "воспитание"
+  },
+  {
+   "en": "rely on someone's guidance",
+   "ru": "полагаться на чьё-то руководство"
+  },
+  {
+   "en": "perspective on life",
+   "ru": "взгляд на жизнь"
+  },
+  {
+   "en": "cherished tradition",
+   "ru": "заветная традиция"
+  }
+ ],
+ "Consumerism and money": [
+  {
+   "en": "materialistic society",
+   "ru": "материалистическое общество"
+  },
+  {
+   "en": "impulse buying",
+   "ru": "импульсивные покупки"
+  },
+  {
+   "en": "sentimental value",
+   "ru": "сентиментальная ценность"
+  },
+  {
+   "en": "commercialized",
+   "ru": "коммерциализированный"
+  },
+  {
+   "en": "consumer behavior",
+   "ru": "поведение потребителей"
+  },
+  {
+   "en": "brand loyalty",
+   "ru": "приверженность бренду"
+  },
+  {
+   "en": "thoughtful gesture",
+   "ru": "внимательный жест"
+  },
+  {
+   "en": "mass-produced",
+   "ru": "массового производства"
+  }
+ ],
+ "Communication online and offline": [
+  {
+   "en": "face-to-face interaction",
+   "ru": "личное общение"
+  },
+  {
+   "en": "non-verbal cues",
+   "ru": "невербальные сигналы"
+  },
+  {
+   "en": "virtual connection",
+   "ru": "виртуальная связь"
+  },
+  {
+   "en": "active listening",
+   "ru": "активное слушание"
+  },
+  {
+   "en": "misinterpret tone",
+   "ru": "неправильно истолковать тон"
+  },
+  {
+   "en": "social isolation",
+   "ru": "социальная изоляция"
+  },
+  {
+   "en": "keep in touch",
+   "ru": "поддерживать связь"
+  },
+  {
+   "en": "digital distraction",
+   "ru": "цифровое отвлечение"
+  }
+ ],
+ "Work and careers": [
+  {
+   "en": "work-life balance",
+   "ru": "баланс между работой и личной жизнью"
+  },
+  {
+   "en": "career progression",
+   "ru": "карьерный рост"
+  },
+  {
+   "en": "job satisfaction",
+   "ru": "удовлетворенность работой"
+  },
+  {
+   "en": "set achievable goals",
+   "ru": "ставить достижимые цели"
+  },
+  {
+   "en": "lucrative profession",
+   "ru": "прибыльная профессия"
+  },
+  {
+   "en": "professional development",
+   "ru": "профессиональное развитие"
+  },
+  {
+   "en": "heavy workload",
+   "ru": "большая рабочая нагрузка"
+  },
+  {
+   "en": "pursue a passion",
+   "ru": "следовать за своей страстью"
+  }
+ ],
+ "Health and lifestyle": [
+  {
+   "en": "sedentary lifestyle",
+   "ru": "малоподвижный образ жизни"
+  },
+  {
+   "en": "well-being",
+   "ru": "благополучие"
+  },
+  {
+   "en": "nutritious diet",
+   "ru": "питательная диета"
+  },
+  {
+   "en": "preventative measure",
+   "ru": "профилактическая мера"
+  },
+  {
+   "en": "fast-paced life",
+   "ru": "быстрый темп жизни"
+  },
+  {
+   "en": "mental strain",
+   "ru": "умственное напряжение"
+  },
+  {
+   "en": "public health campaign",
+   "ru": "кампания общественного здравоохранения"
+  },
+  {
+   "en": "strike a balance",
+   "ru": "найти баланс"
+  }
+ ]
+}

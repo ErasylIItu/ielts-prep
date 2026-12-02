@@ -1,0 +1,313 @@
+{
+ "theme": "Culture",
+ "sets": {
+  "opinion": [
+   {
+    "prompt": "Some people think that traditional folk arts should be preserved by the government, while others believe culture should evolve naturally without state intervention. To what extent do you agree or disagree?",
+    "summaryRu": "Согласны ли вы с тем, что традиционное искусство должно поддерживаться государством?"
+   },
+   {
+    "prompt": "In the modern world, English is becoming the dominant global language, which some believe will eventually lead to the disappearance of smaller national languages. Do you agree or disagree that losing local languages is an acceptable price for global communication?",
+    "summaryRu": "Является ли исчезновение малых языков приемлемой ценой за глобализацию?"
+   },
+   {
+    "prompt": "Many people believe that visiting historical museums is no longer relevant for the younger generation because all information can be found online. To what extent do you agree or disagree with this view?",
+    "summaryRu": "Согласны ли вы с тем, что исторические музеи больше не нужны молодежи?"
+   },
+   {
+    "prompt": "Some argue that cultural events and music festivals should be heavily subsidized by taxpayers to ensure accessibility for everyone. To what extent do you agree or disagree?",
+    "summaryRu": "Должны ли культурные мероприятия субсидироваться за счет налогов?"
+   },
+   {
+    "prompt": "Globalization often brings Western cultural values and consumer habits to developing nations, which many claim destroys local traditions. Do you agree or disagree that global culture is a threat to national identity?",
+    "summaryRu": "Угрожает ли глобальная культура национальной идентичности развивающихся стран?"
+   },
+   {
+    "prompt": "Some people believe that artists and musicians should focus on creating commercial entertainment rather than experimental work that few people understand. To what extent do you agree or disagree?",
+    "summaryRu": "Должны ли художники создавать коммерческое искусство вместо экспериментального?"
+   },
+   {
+    "prompt": "Public funding for high art, such as opera and ballet, is a waste of money because only a small, wealthy fraction of the population enjoys it. To what extent do you agree or disagree?",
+    "summaryRu": "Является ли государственное финансирование оперы и балета пустой тратой денег?"
+   },
+   {
+    "prompt": "Many cities are modernizing rapidly, tearing down old historical buildings to construct modern offices and apartments. Do you agree or disagree that preserving old architecture is more important than urban development?",
+    "summaryRu": "Важнее ли сохранять старую архитектуру, чем развивать современные города?"
+   },
+   {
+    "prompt": "Some people argue that traditional customs and rituals have no place in a modern, technologically advanced society. To what extent do you agree or disagree?",
+    "summaryRu": "Утратили ли традиционные обычаи свою актуальность в современном обществе?"
+   },
+   {
+    "prompt": "Reading classical literature is often considered essential for personal development, but some believe modern media is just as valuable. Do you agree or disagree?",
+    "summaryRu": "Равноценна ли современная медиапродукция классической литературе?"
+   },
+   {
+    "prompt": "Art education in schools is often viewed as less important than science and mathematics. To what extent do you agree or disagree that art should be a core subject?",
+    "summaryRu": "Должно ли художественное образование быть обязательным в школах?"
+   },
+   {
+    "prompt": "Some people think that professional sports should be considered a vital part of a nation's culture, just like fine arts. To what extent do you agree or disagree?",
+    "summaryRu": "Можно ли считать профессиональный спорт частью национальной культуры?"
+   },
+   {
+    "prompt": "It is often argued that international tourism helps to preserve indigenous cultures by bringing financial support and awareness. Do you agree or disagree?",
+    "summaryRu": "Помогает ли международный туризм сохранению коренных культур?"
+   },
+   {
+    "prompt": "Some believe that national holidays and celebrations have become too commercialized and have lost their original cultural meaning. To what extent do you agree or disagree?",
+    "summaryRu": "Потеряли ли национальные праздники свой первоначальный смысл из-за коммерциализации?"
+   },
+   {
+    "prompt": "Governments should strictly censor art and media that contradict traditional national values. To what extent do you agree or disagree?",
+    "summaryRu": "Должно ли государство цензурировать искусство, противоречащее традиционным ценностям?"
+   }
+  ],
+  "discussion": [
+   {
+    "prompt": "Some people think that national identity is becoming less important because of globalization and interconnectedness. Others believe that people are holding on to their cultural roots more strongly than before. Discuss both views and give your opinion.",
+    "summaryRu": "Утрачивает ли национальная идентичность значение из-за глобализации или люди стали сильнее держаться за корни?"
+   },
+   {
+    "prompt": "While some people believe that contemporary art should reflect modern societal issues, others argue that art should be purely for aesthetic pleasure and beauty. Discuss both views and give your opinion.",
+    "summaryRu": "Должно ли современное искусство отражать проблемы общества или служить только эстетическим целям?"
+   },
+   {
+    "prompt": "Some people argue that government funding should be prioritized for science and technology rather than cultural projects and heritage conservation. Others believe culture is equally important. Discuss both views and give your opinion.",
+    "summaryRu": "Что важнее финансировать: науку и технологии или культурные проекты?"
+   },
+   {
+    "prompt": "Some individuals believe that children should learn about foreign cultures and traditions to become global citizens. Others think it is more important to focus exclusively on their own national culture. Discuss both views and give your opinion.",
+    "summaryRu": "Что важнее изучать детям: зарубежные культуры или исключительно свою национальную культуру?"
+   },
+   {
+    "prompt": "Some people claim that traditional craftsmanship is dying out because machine-made goods are cheaper and more practical. Others believe that handmade artifacts will always retain a special value. Discuss both views and give your opinion.",
+    "summaryRu": "Вытеснят ли фабричные товары традиционные ремесла или ручной труд сохранит ценность?"
+   },
+   {
+    "prompt": "While some argue that museums should be free of charge to encourage public education and cultural access, others believe visitors should pay to help maintain the exhibits. Discuss both views and give your opinion.",
+    "summaryRu": "Должны ли музеи быть бесплатными для посещения?"
+   },
+   {
+    "prompt": "Some people think that language is the most crucial element of a country's culture, while others argue that traditions, food, and social habits are far more important. Discuss both views and give your opinion.",
+    "summaryRu": "Что является главным элементом культуры: язык или традиции и обычаи?"
+   },
+   {
+    "prompt": "Some believe that cultural exchange programs between nations always promote peace and mutual understanding. Others argue they can lead to cultural misunderstandings and conflicts. Discuss both views and give your opinion.",
+    "summaryRu": "Способствуют ли программы культурного обмена миру или вызывают конфликты?"
+   },
+   {
+    "prompt": "Some people argue that historical monuments should be completely restored to their original appearance, while others believe they should show the signs of aging and historical damage. Discuss both views and give your opinion.",
+    "summaryRu": "Нужно ли полностью реставрировать исторические памятники или оставлять следы времени?"
+   },
+   {
+    "prompt": "While some believe that popular culture, such as Hollywood movies and pop music, unites people worldwide, others think it destroys local cultural diversity. Discuss both views and give your opinion.",
+    "summaryRu": "Объединяет ли массовая культура людей по всему миру или уничтожает локальное разнообразие?"
+   },
+   {
+    "prompt": "Some people argue that learning about history is essential for understanding current cultural trends. Others believe we should focus exclusively on the present and future. Discuss both views and give your opinion.",
+    "summaryRu": "Важно ли изучать историю для понимания современных культурных тенденций?"
+   },
+   {
+    "prompt": "Some argue that public art, such as graffiti and sculptures in city streets, beautifies urban areas. Others believe it is often vandalism and ruins the cityscape. Discuss both views and give your opinion.",
+    "summaryRu": "Украшает ли уличное искусство города или является актом вандализма?"
+   },
+   {
+    "prompt": "Some people believe that culinary traditions should never be altered or modernized. Others argue that mixing different culinary styles creates exciting new cultural experiences. Discuss both views and give your opinion.",
+    "summaryRu": "Можно ли изменять традиционные кулинарные рецепты или они должны оставаться неизменными?"
+   },
+   {
+    "prompt": "While some people think that traditional literature should be adapted into modern formats like graphic novels or films to attract youth, others believe this ruins the original work. Discuss both views and give your opinion.",
+    "summaryRu": "Стоит ли адаптировать классическую литературу в современные форматы для молодежи?"
+   },
+   {
+    "prompt": "Some argue that censorship in cinema and literature is necessary to protect public morality, while others believe that artists should have absolute freedom of expression. Discuss both views and give your opinion.",
+    "summaryRu": "Нужна ли цензура в искусстве для защиты морали или художникам нужна абсолютная свобода?"
+   }
+  ],
+  "advantages": [
+   {
+    "prompt": "Many cities are hosting international cultural festivals and mega-events to attract tourists and boost their global reputation. What are the advantages and disadvantages of hosting such events?",
+    "summaryRu": "Каковы плюсы и минусы проведения масштабных культурных мероприятий для городов?"
+   },
+   {
+    "prompt": "With the rise of digital archives, people can now access world-famous paintings, books, and historical artifacts online without visiting physical institutions. What are the advantages and disadvantages of experiencing culture digitally?",
+    "summaryRu": "Каковы преимущества и недостатки цифрового потребления культуры?"
+   },
+   {
+    "prompt": "More and more people are moving to multicultural megacities where diverse cultures interact daily. What are the advantages and disadvantages of living in a multicultural society?",
+    "summaryRu": "Каковы плюсы и минусы жизни в мультикультурном обществе?"
+   },
+   {
+    "prompt": "Schools are increasingly replacing traditional textbook learning about history and culture with interactive virtual reality tours of historical sites. What are the advantages and disadvantages of this trend?",
+    "summaryRu": "Каковы преимущества и недостатки использования виртуальной реальности для изучения культуры?"
+   },
+   {
+    "prompt": "Governments often use national traditions and cultural symbols as a tool for political propaganda and nationalism. What are the advantages and disadvantages of tying culture to politics?",
+    "summaryRu": "Каковы плюсы и минусы использования культуры в политических целях?"
+   },
+   {
+    "prompt": "Many artists now rely on global internet platforms rather than local galleries to showcase and sell their work directly to international audiences. What are the advantages and disadvantages of this shift?",
+    "summaryRu": "Каковы преимущества и недостатки продвижения искусства через глобальные интернет-платформы?"
+   },
+   {
+    "prompt": "Cultural tourism has become a major source of income for many developing countries, bringing both economic benefits and social changes. What are the advantages and disadvantages of cultural tourism?",
+    "summaryRu": "Каковы плюсы и минусы развития культурного туризма?"
+   },
+   {
+    "prompt": "Traditional languages are gradually being replaced by global lingua francas in business and education. What are the advantages and disadvantages of adopting a single global language?",
+    "summaryRu": "Каковы преимущества и недостатки перехода на единый глобальный язык?"
+   },
+   {
+    "prompt": "Many museums and historical sites are being privatized and run by commercial companies rather than the state. What are the advantages and disadvantages of privatizing cultural heritage?",
+    "summaryRu": "Каковы плюсы и минусы приватизации объектов культурного наследия?"
+   },
+   {
+    "prompt": "In many cultures, traditional family structures are breaking down as younger generations adopt individualistic Western lifestyles. What are the advantages and disadvantages of this cultural shift?",
+    "summaryRu": "Каковы преимущества и недостатки перехода к индивидуалистическому образу жизни?"
+   },
+   {
+    "prompt": "Online translation tools allow people to read foreign literature and watch international films without learning the native language. What are the advantages and disadvantages of using translation technology for cultural exchange?",
+    "summaryRu": "Каковы плюсы и минусы использования онлайн-переводчиков для культурного обмена?"
+   },
+   {
+    "prompt": "Celebrities and influencers frequently promote traditional clothing and crafts on social media, making them trendy worldwide. What are the advantages and disadvantages of commercializing traditional aesthetics?",
+    "summaryRu": "Каковы преимущества и недостатки популяризации традиций через соцсети инфлюенсерами?"
+   },
+   {
+    "prompt": "Public funding for independent local theatres and cinemas is being reduced in favor of commercial blockbusters. What are the advantages and disadvantages of prioritizing commercial entertainment over local culture?",
+    "summaryRu": "Каковы плюсы и минусы приоритета коммерческих блокбастеров над местным искусством?"
+   },
+   {
+    "prompt": "More people are choosing to adopt cultural traditions from foreign countries instead of their own ancestral practices. What are the advantages and disadvantages of cultural borrowing?",
+    "summaryRu": "Каковы преимущества и недостатки заимствования чужих культурных традиций?"
+   },
+   {
+    "prompt": "Many historical city centers are being transformed into open-air museums filled with souvenir shops and hotels. What are the advantages and disadvantages of turning heritage zones into tourist hubs?",
+    "summaryRu": "Каковы плюсы и минусы превращения исторических центров в туристические зоны?"
+   }
+  ],
+  "problem": [
+   {
+    "prompt": "In many parts of the world, ancient dialects and minority languages are dying out as younger generations switch to dominant languages. What are the causes of this issue and what measures can be taken to protect endangered languages?",
+    "summaryRu": "Каковы причины исчезновения языков и как их защитить?"
+   },
+   {
+    "prompt": "Historic buildings and archaeological sites in major cities are often damaged or destroyed to make way for modern infrastructure and commercial buildings. What problems does this cause and what solutions can be implemented?",
+    "summaryRu": "Какие проблемы это создает и какие меры могут быть приняты для защиты памятников?"
+   },
+   {
+    "prompt": "Many young people today show little interest in classical music, traditional literature, and historical art forms. What are the causes of this lack of interest and how can they be encouraged to appreciate traditional culture?",
+    "summaryRu": "Почему молодежь теряет интерес к классическому искусству и как это исправить?"
+   },
+   {
+    "prompt": "Traditional local crafts and artisanal skills are disappearing because young people prefer office jobs over manual craftsmanship. What problems arise from this trend and what solutions can be offered to sustain traditional crafts?",
+    "summaryRu": "К каким проблемам приводит исчезновение ремесел и как их поддержать?"
+   },
+   {
+    "prompt": "Cultural heritage sites around the world are suffering from overcrowding and environmental damage caused by uncontrolled mass tourism. What are the causes of this issue and what solutions can be proposed?",
+    "summaryRu": "Каковы причины разрушения памятников от туризма и как решить эту проблему?"
+   },
+   {
+    "prompt": "In some societies, traditional values are clashing with modern ideas, causing generational conflicts within families. What problems does this cultural gap create and how can it be bridged?",
+    "summaryRu": "Какие проблемы создает разрыв поколений из-за культурных различий и как его преодолеть?"
+   },
+   {
+    "prompt": "Many traditional festivals have turned into commercialized shopping events rather than genuine cultural celebrations. What are the causes of this commercialization and what measures can be taken to restore their authenticity?",
+    "summaryRu": "Почему праздники коммерциализируются и как вернуть им подлинность?"
+   },
+   {
+    "prompt": "Local cuisines are being replaced by fast food chains, leading to a decline in culinary traditions and public health issues. What are the causes of this trend and what solutions can be implemented?",
+    "summaryRu": "Каковы причины вытеснения традиционной еды фастфудом и как решить эту проблему?"
+   },
+   {
+    "prompt": "Libraries and physical archives in many countries are underfunded and closing down due to a lack of visitors. What problems does this cause and what measures can be taken to preserve written culture?",
+    "summaryRu": "К чему приводит закрытие библиотек и как спасти письменную культуру?"
+   },
+   {
+    "prompt": "Art theft and illegal trafficking of cultural artifacts from developing countries to foreign museums remain widespread. What are the causes of this illegal trade and what solutions can governments implement?",
+    "summaryRu": "Каковы причины незаконной торговли артефактами и как с ней бороться?"
+   },
+   {
+    "prompt": "Indigenous art forms and rituals are often exploited and distorted for commercial entertainment by mainstream media. What problems does this cultural appropriation cause and how can it be prevented?",
+    "summaryRu": "Какие проблемы вызывает эксплуатация культуры коренных народов и как ее предотвратить?"
+   },
+   {
+    "prompt": "Many people experience severe culture shock and isolation when moving to a foreign country with vastly different social norms. What are the causes of this adaptation difficulty and what solutions can help immigrants integrate?",
+    "summaryRu": "Каковы причины культурного шока и как помочь мигрантам?"
+   },
+   {
+    "prompt": "Traditional storytelling and oral histories are being lost as older generations pass away without recording their memories. What problems does this create and how can oral heritage be preserved?",
+    "summaryRu": "К чему приводит потеря устной истории и как ее сохранить?"
+   },
+   {
+    "prompt": "Museums and cultural institutions often struggle to attract diverse audiences from working-class or immigrant backgrounds. What are the causes of this exclusion and what measures can make culture more accessible?",
+    "summaryRu": "Почему музеи недоступны для некоторых слоев населения и как это исправить?"
+   },
+   {
+    "prompt": "The globalization of media makes it difficult for domestic film and music industries to compete with Hollywood and international giants. What problems does this cause for local culture and what solutions can support domestic creators?",
+    "summaryRu": "Какие проблемы создает доминирование зарубежных медиа и как поддержать местных авторов?"
+   }
+  ],
+  "twopart": [
+   {
+    "prompt": "In many societies, traditional customs are losing their significance as people adopt modern, global lifestyles. Why is this happening, and is this a positive or negative development?",
+    "summaryRu": "Почему теряют значение традиционные обычаи и позитивно ли это?"
+   },
+   {
+    "prompt": "Governments often spend large budgets on maintaining historical monuments and promoting national culture. Why do they do this, and should cultural funding be a top priority for a country?",
+    "summaryRu": "Зачем государства финансируют культуру и должна ли это быть главная задача?"
+   },
+   {
+    "prompt": "Globalization has led to the spread of a uniform global culture, especially among the youth. What are the reasons for this trend, and how does it affect national identity?",
+    "summaryRu": "Каковы причины распространения глобальной культуры и как это влияет на идентичность?"
+   },
+   {
+    "prompt": "Many people choose to move to foreign countries, bringing their own cultural traditions with them. Why do people migrate, and how does cultural diversity impact host societies?",
+    "summaryRu": "Почему люди мигрантируют и как культурное разнообразие влияет на общество?"
+   },
+   {
+    "prompt": "Reading books is becoming less popular as a leisure activity compared to watching videos and playing video games. Why is this decline happening, and what impact does it have on society's cultural literacy?",
+    "summaryRu": "Почему падает популярность чтения и как это влияет на культурную грамотность?"
+   },
+   {
+    "prompt": "Tourism in historical cities has grown enormously in recent years. Why has this industry expanded so rapidly, and how can cities manage the impact of tourists on local residents?",
+    "summaryRu": "Почему растет туризм и как города могут справиться с нагрузкой от туристов?"
+   },
+   {
+    "prompt": "Traditional clothes and attire are rarely worn in everyday life today, being replaced by casual international fashion. Why has this change occurred, and does clothing still reflect cultural identity?",
+    "summaryRu": "Почему люди перестали носить традиционную одежду и отражает ли одежда культуру?"
+   },
+   {
+    "prompt": "Museums are changing their exhibitions to include interactive technology and entertainment to attract visitors. Why are they making these changes, and is it a good way to present history?",
+    "summaryRu": "Зачем музеи внедряют интерактивные технологии и хорошо ли это для истории?"
+   },
+   {
+    "prompt": "Music and art are often used to protest against government policies and social injustice. Why do artists engage in political activism, and what effect does art have on political change?",
+    "summaryRu": "Почему художники занимаются политическим активизмом и каков эффект от их искусства?"
+   },
+   {
+    "prompt": "In the past, people valued craftsmanship and durable handmade goods, but today people prefer cheap, mass-produced items. Why has consumer behavior changed, and what are the consequences for traditional skills?",
+    "summaryRu": "Почему изменилось потребительское поведение и каковы последствия для ремесел?"
+   },
+   {
+    "prompt": "Learning a foreign language often requires understanding the culture and history of that country. Why is culture tied to language learning, and how does this help in international communication?",
+    "summaryRu": "Почему язык связан с культурой и как это помогает в общении?"
+   },
+   {
+    "prompt": "Many historical towns are becoming open-air theme parks for tourists, displacing local communities. Why are these transformations taking place, and what are the effects on local heritage?",
+    "summaryRu": "Почему исторические города превращаются в парки развлечений и каковы последствия?"
+   },
+   {
+    "prompt": "Celebrities and public figures often influence cultural trends and fashion statements worldwide. Why do people follow cultural trends set by famous individuals, and is this influence beneficial?",
+    "summaryRu": "Почему люди следуют культурным трендам от знаменитостей и полезно ли это?"
+   },
+   {
+    "prompt": "Art and culture are increasingly being used as tools for diplomacy and improving international relations. Why do countries use cultural diplomacy, and how effective is it in resolving conflicts?",
+    "summaryRu": "Почему страны используют культурную дипломатию и насколько это эффективно?"
+   }
+  ]
+ },
+ "model": "gemini-3.5-flash-lite",
+ "updated": "2026-12-01T12:17:12.887Z"
+}

@@ -9,13 +9,21 @@ compatibility_date = "2025-06-01"
 ALLOWED_ORIGINS = "https://erasyliitu.github.io,http://localhost:8080,http://localhost:8081,http://127.0.0.1:5500,http://localhost:8095"
 ALLOWED_MODELS = "gemini-"
 RATE_LIMIT_PER_MIN = "20"
+IP_LIMIT_PER_MIN = "300"
 MAX_BODY_BYTES = "12000000"
 
-# Cloudflare's built-in rate limiter (shared across instances): 20 requests / 60 s per IP.
+# Cloudflare's built-in rate limiter (shared across instances): 20 Gemini requests / 60 s per device.
+# The app sends a random device id ("x-device"); a whole classroom shares one IP.
 [[ratelimits]]
 name = "RATE_LIMITER"
 namespace_id = "1001"
 simple = { limit = 20, period = 60 }
+
+# High ceiling per IP (all devices on one network together): 300 Gemini requests / 60 s.
+[[ratelimits]]
+name = "IP_LIMITER"
+namespace_id = "1002"
+simple = { limit = 300, period = 60 }
 
 # Shared answer cache (D1, free tier): the same word card, translation or grammar lesson
 # is generated once and then served to every user without calling Gemini.

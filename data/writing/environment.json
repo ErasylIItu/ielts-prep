@@ -1,0 +1,317 @@
+{
+ "theme": "Environment",
+ "sets": {
+  "opinion": [
+   {
+    "prompt": "Many people believe that individual actions such as recycling and reducing plastic use are too small to make a real difference to global environmental problems, and that only governments can bring about effective change. To what extent do you agree or disagree?",
+    "summaryRu": "Согласны ли вы с тем, что индивидуальные действия бессмысленны в решении экологических проблем без участия государства?"
+   },
+   {
+    "prompt": "Some argue that heavy taxes should be imposed on companies that produce large amounts of carbon emissions, regardless of whether this leads to higher prices for consumers. To what extent do you agree or disagree?",
+    "summaryRu": "Поддерживаете ли вы введение высоких налогов на углеродные выбросы компаний, несмотря на рост цен?"
+   },
+   {
+    "prompt": "It is often suggested that protecting rare animal and plant species is a waste of financial resources that could be better spent on improving human welfare. To what extent do you agree or disagree?",
+    "summaryRu": "Согласны ли вы, что защита редких видов животных является пустой тратой денег в ущерб людям?"
+   },
+   {
+    "prompt": "Some believe that the traditional lifestyle of rural communities is better for the environment and that urban living should be discouraged. To what extent do you agree or disagree?",
+    "summaryRu": "Считаете ли вы, что сельский образ жизни экологичнее городского и от урбанизации нужно отказываться?"
+   },
+   {
+    "prompt": "Environmental education should be made a compulsory subject in all schools, replacing some traditional academic subjects. To what extent do you agree or disagree?",
+    "summaryRu": "Следует ли сделать экологическое образование обязательным предметом в школах за счет других наук?"
+   },
+   {
+    "prompt": "Some people think that nuclear energy is the only viable and clean solution to replace fossil fuels in the near future. To what extent do you agree or disagree?",
+    "summaryRu": "Является ли ядерная энергетика лучшей заменой ископаемому топливу по вашему мнению?"
+   },
+   {
+    "prompt": "Global tourism causes significant damage to natural habitats and should be strictly limited by international laws. To what extent do you agree or disagree?",
+    "summaryRu": "Нужно ли строго ограничить глобальный туризм из-за вреда природным экосистемам?"
+   },
+   {
+    "prompt": "Building more modern public transport systems is more effective for reducing city pollution than planting trees and creating parks in urban areas. To what extent do you agree or disagree?",
+    "summaryRu": "Эффективнее ли развивать общественный транспорт для борьбы с загрязнением, чем сажать деревья?"
+   },
+   {
+    "prompt": "Some argue that genetically modified crops are essential for feeding the global population without destroying more natural land for agriculture. To what extent do you agree or disagree?",
+    "summaryRu": "Спасут ли генетически модифицированные культуры природу от расширения сельскохозяйственных земель?"
+   },
+   {
+    "prompt": "Developed nations should bear the entire financial cost of helping developing countries transition to green energy technologies. To what extent do you agree or disagree?",
+    "summaryRu": "Должны ли развитые страны полностью оплачивать переход развивающихся стран на зеленую энергию?"
+   },
+   {
+    "prompt": "The increasing use of electric cars will not solve our environmental problems because the electricity to charge them is still largely produced from fossil fuels. To what extent do you agree or disagree?",
+    "summaryRu": "Согласны ли вы, что электромобили не решают экологических проблем из-за способов получения энергии?"
+   },
+   {
+    "prompt": "It is acceptable for governments to sacrifice beautiful natural landscapes for the construction of renewable energy facilities such as wind farms. To what extent do you agree or disagree?",
+    "summaryRu": "Допустимо ли жертвовать красивыми пейзажами ради строительства ветряных электростанций?"
+   },
+   {
+    "prompt": "People living in modern cities have completely lost their connection to nature, which leads to a lack of concern for environmental issues. To what extent do you agree or disagree?",
+    "summaryRu": "Приводит ли отрыв горожан от природы к равнодушию к экологическим проблемам?"
+   },
+   {
+    "prompt": "Environmental protection laws are currently too strict and hinder economic growth in developing countries. To what extent do you agree or disagree?",
+    "summaryRu": "Тормозят ли современные законы об экологии экономическое развитие бедных стран?"
+   },
+   {
+    "prompt": "Scientific research into reversing climate change through geoengineering is too dangerous and should be banned. To what extent do you agree or disagree?",
+    "summaryRu": "Следует ли запретить геоинженерию из-за потенциальной опасности для климата?"
+   }
+  ],
+  "discussion": [
+   {
+    "prompt": "Some people think that protecting the environment is primarily the responsibility of individuals, while others believe that large corporations should take the main blame and action. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите чья это главная ответственность: отдельных людей или крупных корпораций."
+   },
+   {
+    "prompt": "Some argue that wild animals should be kept in national parks and protected areas, whereas others believe that zoos are essential for their conservation and public education. Discuss both views and give your own opinion.",
+    "summaryRu": "Обсудите плюсы и минусы содержания диких животных в заповедниках по сравнению с зоопарками."
+   },
+   {
+    "prompt": "While some people believe that economic growth should always come before environmental protection, others argue that we must protect the environment regardless of the economic cost. Discuss both views and give your opinion.",
+    "summaryRu": "Что важнее: экономический рост или защита окружающей среды любой ценой?"
+   },
+   {
+    "prompt": "Some people think that future generations will easily solve climate change using advanced technology, while others believe we must change our lifestyles right now. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите две точки зрения: надежда на технологии будущего против изменения образа жизни сейчас."
+   },
+   {
+    "prompt": "Some believe that cities of the future should expand upwards with high-rise buildings to save land, while others think they should expand outwards with more green spaces. Discuss both views and give your opinion.",
+    "summaryRu": "Какой тип застройки лучше для будущих городов: высотные здания или зеленые пригороды?"
+   },
+   {
+    "prompt": "Some argue that fines and legal penalties are the best way to make people protect the environment, whereas others believe education and moral persuasion are more effective. Discuss both views and give your opinion.",
+    "summaryRu": "Что эффективнее для защиты природы: суровые штрафы или экологическое воспитание?"
+   },
+   {
+    "prompt": "Some people consider alternative energy sources like wind and solar to be completely reliable substitutes for oil and gas, while others point out their limitations. Discuss both views and give your opinion.",
+    "summaryRu": "Являются ли возобновляемые источники энергии надежной заменой ископаемому топливу?"
+   },
+   {
+    "prompt": "Some believe that individuals should be legally required to sort their household waste, while others think recycling should remain a personal choice. Discuss both views and give your opinion.",
+    "summaryRu": "Нужно ли сделать сортировку мусора обязательной по закону или оставить это личным выбором?"
+   },
+   {
+    "prompt": "Some argue that international travel should be discouraged to reduce carbon footprints, while others believe cultural exchange through travel is more important. Discuss both views and give your opinion.",
+    "summaryRu": "Стоит ли ограничивать международные поездки ради снижения выбросов углекислого газа?"
+   },
+   {
+    "prompt": "Some people think that modern agricultural practices using chemicals are necessary to feed everyone, while others advocate for a return to organic farming. Discuss both views and give your opinion.",
+    "summaryRu": "Нужны ли химикаты в сельском хозяйстве или лучше полностью перейти на органическое земледелие?"
+   },
+   {
+    "prompt": "Some believe that governments should spend money on exploring other planets because Earth's resources are running out, whereas others think this money should be spent on fixing Earth's environmental problems. Discuss both views and give your opinion.",
+    "summaryRu": "Куда инвестировать средства: в освоение космоса или спасение экологии Земли?"
+   },
+   {
+    "prompt": "Some argue that wildlife documentaries are enough to connect people with nature, while others believe that direct outdoor experience is irreplaceable. Discuss both views and give your opinion.",
+    "summaryRu": "Заменяют ли фильмы о природе реальный опыт общения с ней?"
+   },
+   {
+    "prompt": "Some people think that water management should be fully privatised to ensure efficiency, while others believe water is a basic human right that should be controlled by the state. Discuss both views and give your opinion.",
+    "summaryRu": "Должна ли система управления водными ресурсами находиться в частных руках или под контролем государства?"
+   },
+   {
+    "prompt": "Some argue that local food production is always better for the environment than importing goods from other countries, while others disagree. Discuss both views and give your opinion.",
+    "summaryRu": "Всегда ли местная еда экологичнее импортной?"
+   },
+   {
+    "prompt": "Some believe that building more roads is the best solution to traffic congestion, whereas others argue that we should invest exclusively in public transport and bicycle lanes. Discuss both views and give your opinion.",
+    "summaryRu": "Строить ли новые дороги или развивать общественный транспорт и велодорожки для борьбы с пробками и смогом?"
+   }
+  ],
+  "advantages": [
+   {
+    "prompt": "Many cities are introducing low-emission zones where drivers of high-pollution vehicles must pay a fee to enter. What are the advantages and disadvantages of this policy?",
+    "summaryRu": "Каковы плюсы и минусы введения зон с низким уровнем выбросов в городах?"
+   },
+   {
+    "prompt": "In some countries, governments offer financial incentives for homeowners to install solar panels on their roofs. Do the advantages of this trend outweigh the disadvantages?",
+    "summaryRu": "Преобладают ли преимущества государственной поддержки установки солнечных панелей над недостатками?"
+   },
+   {
+    "prompt": "More and more companies are allowing their employees to work remotely to reduce office energy consumption and commuting emissions. What are the advantages and disadvantages of this trend?",
+    "summaryRu": "Каковы плюсы и минусы удаленной работы для экологии и общества?"
+   },
+   {
+    "prompt": "The consumption of plant-based meat alternatives is growing rapidly as a substitute for traditional livestock farming. Do the advantages of this development outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли достоинства растительного мяса его недостатки для экологии и здоровья?"
+   },
+   {
+    "prompt": "Some governments are banning single-use plastics such as bags and straws completely. What are the advantages and disadvantages of such bans?",
+    "summaryRu": "Каковы плюсы и минусы полного запрета одноразового пластика?"
+   },
+   {
+    "prompt": "Eco-tourism is becoming a popular alternative to traditional mass tourism in sensitive natural areas. Do the advantages of eco-tourism outweigh the disadvantages for local environments?",
+    "summaryRu": "Полезнее ли экотуризм для природы, чем вреден?"
+   },
+   {
+    "prompt": "Many nations are increasing the use of genetically modified trees that grow faster and absorb more carbon dioxide. What are the advantages and disadvantages of planting modified forests?",
+    "summaryRu": "Каковы плюсы и минусы выращивания генетически модифицированных деревьев?"
+   },
+   {
+    "prompt": "Urban farming, such as growing vegetables on city rooftops and balconies, is becoming increasingly common. Do the advantages of urban agriculture outweigh the disadvantages?",
+    "summaryRu": "Стоят ли преимущества городского фермерства возможных недостатков?"
+   },
+   {
+    "prompt": "Some major cities have made all public transportation completely free of charge to reduce car use. What are the advantages and disadvantages of free public transport?",
+    "summaryRu": "Каковы плюсы и минусы полностью бесплатного общественного транспорта для города?"
+   },
+   {
+    "prompt": "Corporations are increasingly investing in carbon offset programs, such as tree-planting projects, instead of directly reducing their own emissions. Do the advantages of carbon offsetting outweigh the disadvantages?",
+    "summaryRu": "Эффективна ли система компенсации углеродного следа через посадку деревьев?"
+   },
+   {
+    "prompt": "The use of drones and satellite imaging to monitor illegal deforestation and wildlife poaching is expanding. What are the advantages and disadvantages of using advanced technology for conservation?",
+    "summaryRu": "Каковы плюсы и минусы применения дронов и спутников для охраны природы?"
+   },
+   {
+    "prompt": "Some countries are introducing carbon footprint labels on all food products so shoppers can see their environmental impact. Do the advantages of these labels outweigh the disadvantages?",
+    "summaryRu": "Помогают ли экомаркировки на продуктах питания покупателям делать правильный выбор?"
+   },
+   {
+    "prompt": "Governments are increasingly building large dams to generate hydroelectric power, often altering local river ecosystems. What are the advantages and disadvantages of hydroelectric dams?",
+    "summaryRu": "Каковы плюсы и минусы гидроэлектростанций для экологии и экономики?"
+   },
+   {
+    "prompt": "The fashion industry is shifting towards producing clothes from recycled and biodegradable materials. Do the advantages of sustainable fashion outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли плюсы устойчивой моды ее минусы для потребителей?"
+   },
+   {
+    "prompt": "Some schools now take students out of the classroom to participate in local clean-up and conservation projects as part of the curriculum. What are the advantages and disadvantages of this educational approach?",
+    "summaryRu": "Каковы плюсы и минусы участия школьников в практических экологических проектах?"
+   }
+  ],
+  "problem": [
+   {
+    "prompt": "Many rivers and lakes around the world are suffering from severe pollution caused by industrial waste and agricultural runoff. What are the main causes of this problem, and what solutions can be implemented?",
+    "summaryRu": "Каковы причины загрязнения водоемов и как решить эту проблему?"
+   },
+   {
+    "prompt": "In many large cities, air pollution has reached dangerous levels, affecting the health of millions of residents. What are the causes of this issue, and what measures can be taken to combat it?",
+    "summaryRu": "Что вызывает сильное загрязнение воздуха в мегаполисах и как с этим бороться?"
+   },
+   {
+    "prompt": "The amount of household waste generated in urban areas is increasing rapidly every year, putting immense pressure on landfill sites. What problems does this cause, and how can individuals and governments address them?",
+    "summaryRu": "К каким проблемам ведет рост бытовых отходов и как их сократить?"
+   },
+   {
+    "prompt": "Climate change is leading to the melting of polar ice caps and rising sea levels, threatening coastal cities worldwide. What are the main effects of this phenomenon, and what solutions are available?",
+    "summaryRu": "ковы последствия таяния ледников и как защитить прибрежные зоны?"
+   },
+   {
+    "prompt": "Many species of animals and plants are currently facing extinction due to the destruction of their natural habitats. What are the causes of habitat loss, and what can be done to protect endangered wildlife?",
+    "summaryRu": "Почему исчезают места обитания животных и как спасти вымирающие виды?"
+   },
+   {
+    "prompt": "Deforestation in tropical rainforests continues at an alarming rate despite international agreements. What problems does this create for the global ecosystem, and how can it be stopped?",
+    "summaryRu": "Каковы проблемы вырубки тропических лесов и пути их предотвращения?"
+   },
+   {
+    "prompt": "Global water scarcity is becoming a critical issue in many parts of the world, leading to conflicts and agricultural failure. What are the causes of water shortages, and what measures can be taken to conserve water?",
+    "summaryRu": "Каковы причины глобальной нехватки воды и как эффективнее ее сохранять?"
+   },
+   {
+    "prompt": "Light pollution in modern cities is disrupting ecosystems and negatively affecting human health. What problems are associated with excessive artificial light, and how can cities solve this issue?",
+    "summaryRu": "В чем опасность светового загрязнения в городах и как его уменьшить?"
+   },
+   {
+    "prompt": "The excessive use of chemical pesticides in farming has led to a dramatic decline in bee and insect populations. What are the consequences of this trend, and what solutions can be applied in agriculture?",
+    "summaryRu": "К чему приводит сокращение популяции пчел из-за химикатов и как изменить земледелие?"
+   },
+   {
+    "prompt": "Plastic waste accumulating in the world's oceans is creating massive garbage patches and harming marine life. What are the primary sources of ocean plastic, and what effective solutions can be introduced?",
+    "summaryRu": "Откуда берется пластик в океане и как очистить морские воды?"
+   },
+   {
+    "prompt": "Soil degradation and desertification are reducing the amount of arable land available for growing food. What causes soil to lose its fertility, and how can this process be reversed?",
+    "summaryRu": "Почему деградирует почва и как восстановить плодородие земель?"
+   },
+   {
+    "prompt": "Noise pollution from traffic, construction, and industry is becoming a major environmental hazard in urban areas. What are the effects of chronic noise on people, and how can cities become quieter?",
+    "summaryRu": "Как шумовое загрязнение влияет на жизнь людей и как сделать города тише?"
+   },
+   {
+    "prompt": "The rapid expansion of cities is destroying green spaces and wildlife corridors within urban environments. What problems does this lack of nature cause, and how can cities integrate more green areas?",
+    "summaryRu": "К каким проблемам ведет сокращение зеленых зон в городах и как их вернуть?"
+   },
+   {
+    "prompt": "Energy consumption in residential buildings remains extremely high, contributing significantly to global carbon emissions. What are the reasons for this high energy use, and what measures can be implemented to make homes greener?",
+    "summaryRu": "Почему дома потребляют так много энергии и как сделать жилой сектор экологичнее?"
+   },
+   {
+    "prompt": "Overfishing in international waters is depleting fish stocks and threatening the balance of marine ecosystems. What are the consequences of overfishing, and what international solutions can be adopted?",
+    "summaryRu": "Каковы последствия перелова рыбы в океанах и как урегулировать этот вопрос на мировом уровне?"
+   }
+  ],
+  "twopart": [
+   {
+    "prompt": "Many people are now changing their lifestyles to reduce their impact on the environment. Why are people becoming more environmentally conscious, and what is the most effective change an individual can make?",
+    "summaryRu": "Почему люди стали экологичнее и какое изменение в жизни каждого самое эффективное?"
+   },
+   {
+    "prompt": "Governments around the world spend billions of dollars on environmental protection projects. How are these funds typically allocated, and are governments doing enough to address climate change?",
+    "summaryRu": "Куда направляются средства на экологию и достаточно ли усилий делают государства?"
+   },
+   {
+    "prompt": "Many modern products are designed to break down quickly or be easily repaired, but cheap disposable goods are still very popular. Why do consumers continue to buy disposable items, and how can this buying habit be changed?",
+    "summaryRu": "Почему потребители покупают одноразовые товары и как изменить эту привычку?"
+   },
+   {
+    "prompt": "Environmental disasters such as oil spills and chemical leaks often cause irreversible damage to nature. Who should be held responsible for such disasters, and how can future accidents be prevented?",
+    "summaryRu": "Кто должен отвечать за экологические катастрофы и как предотвратить новые аварии?"
+   },
+   {
+    "prompt": "In some countries, extreme weather events like heatwaves and floods are becoming more frequent. How do these events affect local communities, and how can cities adapt to these changes?",
+    "summaryRu": "Как экстремальная погода влияет на общество и как городам адаптироваться к климату?"
+   },
+   {
+    "prompt": "Recycling rates vary greatly from one country to another. Why do some countries recycle much more than others, and what can low-recycling nations learn from them?",
+    "summaryRu": "Почему уровень переработки мусора везде разный и чему учиться у лидеров?"
+   },
+   {
+    "prompt": "Alternative energy sources like solar and wind power are expanding globally. What factors are driving this transition, and what challenges remain for widespread adoption?",
+    "summaryRu": "Что стимулирует переход на зеленую энергию и какие барьеры еще остаются?"
+   },
+   {
+    "prompt": "Many people enjoy visiting remote natural wilderness areas for recreation. How can tourism in these fragile areas be managed sustainably, and who should pay for their preservation?",
+    "summaryRu": "Как сделать туризм в диких местах безопасным для природы и кто должен платить за её сохранение?"
+   },
+   {
+    "prompt": "Public awareness campaigns about climate change are everywhere in the media. How effective are these campaigns, and what alternative methods could be used to encourage action?",
+    "summaryRu": "Насколько эффективна социальная реклама о климате и какие методы лучше?"
+   },
+   {
+    "prompt": "The price of eco-friendly products is often higher than that of conventional goods. Why is this the case, and does this price difference prevent people from making sustainable choices?",
+    "summaryRu": "Почему экотовары стоят дороже и мешает ли это людям делать экологичный выбор?"
+   },
+   {
+    "prompt": "Many cities are introducing pedestrian zones and closing downtown areas to cars. How does this affect local businesses, and what are the wider benefits for urban residents?",
+    "summaryRu": "Как пешеходные зоны влияют на бизнес и в чем их польза для жителей?"
+   },
+   {
+    "prompt": "Scientific predictions about the future of the Earth's climate are often alarming. Why do many people ignore these warnings, and how can scientists communicate their findings better?",
+    "summaryRu": "Почему люди игнорируют тревожные прогнозы ученых и как улучшить информирование?"
+   },
+   {
+    "prompt": "The demand for meat is rising globally, which has a heavy environmental toll. Why is meat consumption increasing, and what role should governments play in reducing it?",
+    "summaryRu": "Почему растет потребление мяса и должны ли власти вмешиваться в этот процесс?"
+   },
+   {
+    "prompt": "Wildfires are destroying vast areas of forest across different continents every year. What role does human activity play in these fires, and how can forests be better protected in the future?",
+    "summaryRu": "Какова роль человека в лесных пожарах и как лучше защитить леса в будущем?"
+   },
+   {
+    "prompt": "Environmental issues are frequently discussed at international summits, but progress is often slow. Why is global cooperation on environmental matters so difficult to achieve, and what can make international agreements more successful?",
+    "summaryRu": "Почему международное сотрудничество по экологии дается с трудом и как сделать соглашения успешнее?"
+   }
+  ]
+ },
+ "model": "gemini-3.5-flash-lite",
+ "updated": "2026-12-01T12:14:56.571Z"
+}

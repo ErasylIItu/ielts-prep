@@ -55,19 +55,49 @@ export function wordCard(word) {
     user: `Create a vocabulary card for the English word or phrase: "${word}".\n${CARD_RULES}`,
     schema: WORD_CARD,
     cardWords: [word], single: true, // shared per-word card cache
-    check: (d) => (d.examples.length < 1 ? 'no examples' : null),
+    check: (d) => cardProblem(d),
     temperature: 0.3,
   };
 }
 
-/** Several words → cards (bulk import, ≤10 per request). */
+// Minimum content of a card. The server stores a shared card only when it meets these (server/worker.js cardComplete).
+// Synonyms: 0, because function words ("the", "of") have none; the prompt still asks for 2–4 when a word has them.
+export const CARD_MIN = { examples: 2, synonyms: 0, collocations: 2 };
+
+/** A card that is missing something the rules ask for: a short description, or null. */
+export function cardProblem(c) {
+  if (!String(c.word || '').trim() || !String(c.ru || '').trim() || !String(c.kz || '').trim()) return 'empty word or translation';
+  if (c.examples.length < CARD_MIN.examples) return `only ${c.examples.length} examples`;
+  if (c.examples.some((e) => !e.en.trim() || !e.ru.trim() || !e.kz.trim())) return 'an example without translation';
+  if (c.collocations.length < CARD_MIN.collocations) return `only ${c.collocations.length} collocations`;
+  return null;
+}
+
+/**
+ * Several words → cards (in the app ≤10 per request; tools/warm-cache.mjs sends 25).
+ * Strict: exactly one card per item, in the same order, each one as complete as the first —
+ * the server stores a card under the requested word only when the order and the word match.
+ */
 export function wordBatch(words) {
+  const n = words.length;
   return {
     system: `You are a precise bilingual lexicographer for IELTS learners.\n${LEARNER}\n${STYLE}`,
-    user: `Create vocabulary cards for each of these English words/phrases, in the same order:\n${words.map((w, i) => `${i + 1}. ${w}`).join('\n')}\n\n${CARD_RULES}\nReturn exactly ${words.length} cards.`,
+    user: `Create vocabulary cards for each of these ${n} English words/phrases:\n${words.map((w, i) => `${i + 1}. ${w}`).join('\n')}\n\n${CARD_RULES}
+
+Strict rules for this list:
+- Return exactly ${n} cards: card 1 for item 1, card 2 for item 2, … card ${n} for item ${n}. Never skip, merge, split or reorder items, and do not add other words.
+- "word" in each card repeats its item exactly as written above (keep the same form and spelling; only fix an obvious typo).
+- Every card must be equally complete and careful. The last card gets the same attention as the first: 2–3 examples (each with ru and kz), 2–4 synonyms (if the word has any) and 3–5 collocations — never shorter cards towards the end of the list.`,
     schema: S('OBJECT', { properties: { cards: S('ARRAY', { items: WORD_CARD }) }, required: ['cards'] }),
     cardWords: words, // shared per-word card cache
-    check: (d) => (d.cards.length < 1 ? 'no cards' : null),
+    check: (d) => {
+      if (d.cards.length !== n) return `expected ${n} cards, got ${d.cards.length}`;
+      for (const [i, c] of d.cards.entries()) {
+        const p = cardProblem(c);
+        if (p) return `card ${i + 1} (${c.word}): ${p}`;
+      }
+      return null;
+    },
     temperature: 0.3,
   };
 }
@@ -273,7 +303,137 @@ export function readingSet({ title, paragraphs, level, siteName }) {
 ${paragraphs.join('\n\n')}
 ---
 
-Tasks:
+${readingTasks(level)}`,
+    schema: READING_SET,
+    check: readingCheck,
+    temperature: 0.5,
+  };
+}
+
+/**
+ * Bank builder (tools/build-reading.mjs): several articles in ONE request, the same tasks for each one.
+ * articles = [{ title, paragraphs, siteName }] → { texts: [readingSet answer, …] } in the same order.
+ */
+export function readingSets({ articles, level }) {
+  const n = articles.length;
+  return {
+    system: `You are an IELTS Academic reading test writer and a careful editor.\n${LEARNER}\n${STYLE}`,
+    user: `Below are ${n} source articles. Make a separate reading test from EACH of them.
+
+${articles.map((a, i) => `ARTICLE ${i + 1} (${a.siteName}): "${a.title}"
+---
+${a.paragraphs.join('\n\n')}
+---`).join('\n\n')}
+
+For EACH article separately (use only the facts of that article):
+${readingTasks(level)}
+
+Return "texts": exactly ${n} objects, text 1 from ARTICLE 1, text 2 from ARTICLE 2${n > 2 ? ', and so on' : ''}.
+Every text is complete and equally careful: the last one gets the same length, the same number of questions and the same quality of explanations as the first.`,
+    schema: S('OBJECT', { properties: { texts: S('ARRAY', { items: READING_SET }) }, required: ['texts'] }),
+    check: (d) => {
+      if (d.texts.length !== n) return `expected ${n} texts, got ${d.texts.length}`;
+      for (const [i, x] of d.texts.entries()) { const p = readingCheck(x) || readingBankProblem(x); if (p) return `text ${i + 1}: ${p}`; }
+      return null;
+    },
+    temperature: 0.5,
+  };
+}
+
+const contentWords = (s) => new Set(normText(s).split(' ').filter((w) => w.length > 3));
+const quoteFound = (quote, para) => { const head = normText(quote).split(' ').slice(0, 6).join(' '); return !!head && normText(para).includes(head); };
+
+/**
+ * Fix proof quotes that are not in the passage (the model often copies them from the source article):
+ * take the sentence of the passage that shares the most words with the quote. Heading quotes stay in
+ * their own paragraph; other questions may move to another paragraph only on a very close match.
+ * Changes `d` in place and returns how many quotes were fixed; quotes with no close sentence stay as they are.
+ */
+export function repairQuotes(d) {
+  const sentences = d.paragraphs.map((p) => (p.match(/[^.!?]+[.!?]+["')\]]*|[^.!?]+$/g) || [p]).map((s) => s.trim()).filter(Boolean));
+  let fixed = 0;
+  for (const q of d.questions) {
+    if (quoteFound(q.quote, d.paragraphs[q.paragraph])) continue;
+    const want = contentWords(q.quote);
+    if (want.size < 2) continue;
+    const score = (s) => { const have = contentWords(s); let n = 0; for (const w of want) if (have.has(w)) n++; return n / want.size; };
+    let best = null;
+    sentences.forEach((list, pi) => list.forEach((s) => {
+      const sc = score(s);
+      const need = pi === q.paragraph ? 0.5 : 0.75;
+      if (q.type === 'heading' && pi !== q.paragraph) return;
+      if (sc >= need && (!best || sc > best.sc)) best = { s, pi, sc };
+    }));
+    if (best) { q.quote = best.s; q.paragraph = best.pi; fixed++; }
+  }
+  return fixed;
+}
+
+const normText = (s) => String(s || '').toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+
+/**
+ * Stricter checks for texts that go into the bank (shown to every student): quotes really come from
+ * the paragraph, gap answers are in the passage, all three TFNG answers and one heading per paragraph.
+ */
+export function readingBankProblem(d) {
+  const paras = d.paragraphs.map(normText);
+  const all = paras.join(' ');
+  const qs = d.questions;
+  const count = (t) => qs.filter((q) => q.type === t).length;
+  if (count('tfng') !== 5 || count('mc') !== 3 || count('gap') !== 3) return `question mix tfng ${count('tfng')}, mc ${count('mc')}, gap ${count('gap')}`;
+  if (count('heading') !== d.paragraphs.length) return `${count('heading')} headings for ${d.paragraphs.length} paragraphs`;
+  for (const a of TFNG) if (!qs.some((q) => q.type === 'tfng' && q.answer === a)) return `no ${a} statement`;
+  for (const [i, q] of qs.entries()) {
+    if (!String(q.explanationRu || '').trim() || !/[а-яё]/i.test(q.explanationRu) || !String(q.explanationKz || '').trim()) return `question ${i + 1}: missing explanation`;
+    if (q.type === 'mc' && q.options.length !== 4) return `question ${i + 1}: ${q.options.length} options`;
+    if (q.type === 'gap') {
+      if (q.answer.trim().split(/\s+/).length > 2) return `question ${i + 1}: gap answer longer than two words`;
+      if (!all.includes(normText(q.answer))) return `question ${i + 1}: gap answer "${q.answer}" is not in the passage`;
+    }
+    const quote = normText(q.quote);
+    // The quote must be in its paragraph (small differences in punctuation are fine): check its first 6 words.
+    const head = quote.split(' ').slice(0, 6).join(' ');
+    if (head && !(paras[q.paragraph] || '').includes(head)) return `question ${i + 1}: quote not found in paragraph ${q.paragraph + 1}`;
+  }
+  return null;
+}
+
+const READING_SET = S('OBJECT', {
+  properties: {
+    cefr: CEFR,
+    title: STR,
+    paragraphs: STR_ARR,
+    questions: S('ARRAY', {
+      items: S('OBJECT', {
+        properties: {
+          type: S('STRING', { enum: ['tfng', 'mc', 'gap', 'heading'] }),
+          question: STR, options: STR_ARR, answer: STR, accepted: STR_ARR,
+          paragraph: S('INTEGER'), quote: STR, explanationRu: STR, explanationKz: STR,
+        },
+        required: ['type', 'question', 'options', 'answer', 'accepted', 'paragraph', 'quote', 'explanationRu', 'explanationKz'],
+      }),
+    }),
+  },
+  required: ['cefr', 'title', 'paragraphs', 'questions'],
+});
+
+function readingCheck(d) {
+  const n = d.paragraphs.length;
+  if (n < 3 || n > 8) return 'wrong number of paragraphs';
+  const words = d.paragraphs.join(' ').split(/\s+/).length;
+  if (words < 200 || words > 1100) return 'passage length out of range';
+  if (d.questions.length < 8) return 'too few questions';
+  for (const [i, q] of d.questions.entries()) {
+    if (q.paragraph < 0 || q.paragraph >= n) return `question ${i}: bad paragraph index`;
+    if (q.type === 'tfng' && !TFNG.includes(q.answer)) return `question ${i}: bad TFNG answer`;
+    if (q.type !== 'gap' && !q.options.includes(q.answer)) return `question ${i}: answer not in options`;
+    if (q.type === 'gap' && (!q.question.includes('___') || !q.answer.trim())) return `question ${i}: bad gap`;
+  }
+  return null;
+}
+
+function readingTasks(level) {
+  return `Tasks:
 1. "cefr": estimate the CEFR level of the ORIGINAL article (A2, B1, B2, C1 or C2).
 2. Rewrite it as a reading passage for a ${level} learner:
    - ${WORDS_BY_LEVEL[level] || '500–700'} words in 4–6 paragraphs ("paragraphs" array, plain text, no letters or headings).
@@ -288,42 +448,9 @@ Tasks:
    For every question:
    - "paragraph": 0-based index of the paragraph where the answer is.
    - "quote": the exact words (5–25 words) copied from that paragraph that prove the answer. For NOT GIVEN, quote the most related sentence.
+     Copy the quote word for word from YOUR rewritten passage ("paragraphs"), never from the source article: the student sees only your passage.
    - "explanationRu" / "explanationKz": 1–2 short sentences why the answer is correct (for NOT GIVEN: what is missing in the text).
-   - "accepted": [] unless type is "gap".`,
-    schema: S('OBJECT', {
-      properties: {
-        cefr: CEFR,
-        title: STR,
-        paragraphs: STR_ARR,
-        questions: S('ARRAY', {
-          items: S('OBJECT', {
-            properties: {
-              type: S('STRING', { enum: ['tfng', 'mc', 'gap', 'heading'] }),
-              question: STR, options: STR_ARR, answer: STR, accepted: STR_ARR,
-              paragraph: S('INTEGER'), quote: STR, explanationRu: STR, explanationKz: STR,
-            },
-            required: ['type', 'question', 'options', 'answer', 'accepted', 'paragraph', 'quote', 'explanationRu', 'explanationKz'],
-          }),
-        }),
-      },
-      required: ['cefr', 'title', 'paragraphs', 'questions'],
-    }),
-    check: (d) => {
-      const n = d.paragraphs.length;
-      if (n < 3 || n > 8) return 'wrong number of paragraphs';
-      const words = d.paragraphs.join(' ').split(/\s+/).length;
-      if (words < 200 || words > 1100) return 'passage length out of range';
-      if (d.questions.length < 8) return 'too few questions';
-      for (const [i, q] of d.questions.entries()) {
-        if (q.paragraph < 0 || q.paragraph >= n) return `question ${i}: bad paragraph index`;
-        if (q.type === 'tfng' && !TFNG.includes(q.answer)) return `question ${i}: bad TFNG answer`;
-        if (q.type !== 'gap' && !q.options.includes(q.answer)) return `question ${i}: answer not in options`;
-        if (q.type === 'gap' && (!q.question.includes('___') || !q.answer.trim())) return `question ${i}: bad gap`;
-      }
-      return null;
-    },
-    temperature: 0.5,
-  };
+   - "accepted": [] unless type is "gap".`;
 }
 
 /** Tapped word in a reading text → short meaning in context. */
@@ -367,6 +494,81 @@ Do not copy published exam questions. "summaryRu": what the question asks, in on
       required: ['topics'],
     }),
     check: (d) => (d.topics.length < 1 ? 'no topics' : null),
+    temperature: 0.9,
+  };
+}
+
+/** How a real Task 2 question of each type ends (used to check the topic bank). */
+const TYPE_ENDINGS = {
+  opinion: /agree or disagree|your (own )?opinion|to what extent/i,
+  discussion: /discuss both (these )?views|both views/i,
+  advantages: /advantages?|disadvantages?|outweigh|positive or (a )?negative/i,
+  problem: /problems?|causes?|solutions?|effects?|measures|solve|reasons?|dangers?|combat|tackle|address|overcome|consequences|impact/i,
+  // Two questions: two question marks, or two parts joined by "and/or" ("Why …, and what …?").
+  twopart: /\?[^?]*\?|\b(and|or)\s+(what|how|why|is|are|should|do|does|can|could|which|who|to what)\b[^?]*\?/i,
+};
+
+/** One essay question that looks broken or too short/long: a description, or null. */
+export function essayTopicProblem(x, type) {
+  const p = String(x.prompt || '').trim();
+  if (p.length < 90 || p.length > 520) return `prompt length ${p.length}`;
+  if (!/[а-яё]/i.test(x.summaryRu || '')) return 'summaryRu is not Russian';
+  if (TYPE_ENDINGS[type] && !TYPE_ENDINGS[type].test(p)) return `does not read like a "${type}" question`;
+  return null;
+}
+
+/**
+ * Topic bank for tools/warm-cache.mjs: `n` questions of EVERY essay type for one theme in one request
+ * (saved to data/writing/<theme>.json; the app shows 3 at a time and asks the AI only after the bank).
+ */
+export function essayTopicBank({ theme, n }) {
+  const types = Object.keys(ESSAY_TYPES);
+  return {
+    system: `You write original IELTS Academic Writing Task 2 questions.\n${LEARNER}`,
+    user: `Theme: ${theme}.
+Write ${n} different, original IELTS Writing Task 2 questions for EACH of these ${types.length} essay types, in this order:
+${types.map((k, i) => `${i + 1}. "${k}": ${ESSAY_TYPES[k]}`).join('\n')}
+
+Return "sets": exactly ${types.length} objects in the order above, each with "type" (the key in quotes) and "topics": exactly ${n} questions.
+Each "prompt" must look like a real exam question: 1–3 sentences of context and the exact task
+(e.g. "To what extent do you agree or disagree?", "Discuss both views and give your own opinion.",
+"Do the advantages outweigh the disadvantages?", "What are the causes of this problem and what measures could be taken?",
+two-part: two direct questions). Do not copy published exam questions.
+"summaryRu": what the question asks, in one short Russian sentence.
+
+Quality rules for the whole list:
+- All ${types.length * n} questions are different: different sub-topics of "${theme}", different situations and wording. No question repeats another in other words.
+- The last question of the last type gets the same care as the first one: full exam wording, never shorter or simpler towards the end.`,
+    schema: S('OBJECT', {
+      properties: {
+        sets: S('ARRAY', {
+          items: S('OBJECT', {
+            properties: {
+              type: S('STRING', { enum: types }),
+              topics: S('ARRAY', { items: S('OBJECT', { properties: { prompt: STR, summaryRu: STR }, required: ['prompt', 'summaryRu'] }) }),
+            },
+            required: ['type', 'topics'],
+          }),
+        }),
+      },
+      required: ['sets'],
+    }),
+    check: (d) => {
+      if (d.sets.length !== types.length) return `expected ${types.length} sets, got ${d.sets.length}`;
+      const seen = new Set();
+      for (const [i, set] of d.sets.entries()) {
+        if (set.type !== types[i]) return `set ${i + 1} is "${set.type}", expected "${types[i]}"`;
+        if (set.topics.length !== n) return `${set.type}: ${set.topics.length} questions, expected ${n}`;
+        for (const [j, x] of set.topics.entries()) {
+          const p = essayTopicProblem(x, set.type);
+          if (p) return `${set.type} #${j + 1}: ${p}`;
+          const key = x.prompt.toLowerCase().replace(/[^a-z]/g, '').slice(0, 70);
+          if (seen.has(key)) return `${set.type} #${j + 1}: repeats another question`;
+          seen.add(key);
+        }
+      }
+      return null;
+    },
     temperature: 0.9,
   };
 }
@@ -450,6 +652,14 @@ const SPEAK_CRIT = S('OBJECT', {
   required: ['fc', 'lr', 'gra', 'p'],
 });
 
+const SPEAK_SYSTEM = `You are an experienced IELTS Speaking examiner and a supportive speaking coach.
+Judge with the public IELTS Speaking band descriptors: Fluency and Coherence, Lexical Resource,
+Grammatical Range and Accuracy, Pronunciation. Be honest; do not inflate bands. Judge only what you hear.
+${LEARNER}\n${STYLE}`;
+
+const speakQuestion = ({ part, question, cue }) => `IELTS Speaking Part ${part}. ${cue ? `Cue card: "${cue.task}" — points: ${cue.points.join('; ')}.` : `Examiner's question: "${question}"`}`;
+const speakMetrics = (m) => `Measured on the device: answer length ${m.durationSec} s, speaking time ${m.speakingSec} s, ${m.pauses} pauses longer than 1.5 s (longest ${m.longestPauseSec} s).`;
+
 /**
  * One spoken answer (audio) → transcript + feedback.
  * The model listens to the recording itself, so it can judge pronunciation, pauses and fillers.
@@ -457,16 +667,57 @@ const SPEAK_CRIT = S('OBJECT', {
  */
 export function speakingAnswer({ part, question, cue, targetBand, metrics, mode, topics }) {
   return {
-    system: `You are an experienced IELTS Speaking examiner and a supportive speaking coach.
-Judge with the public IELTS Speaking band descriptors: Fluency and Coherence, Lexical Resource,
-Grammatical Range and Accuracy, Pronunciation. Be honest; do not inflate bands. Judge only what you hear.
-${LEARNER}\n${STYLE}`,
-    user: `IELTS Speaking Part ${part}. ${cue ? `Cue card: "${cue.task}" — points: ${cue.points.join('; ')}.` : `Examiner's question: "${question}"`}
+    system: SPEAK_SYSTEM,
+    user: `${speakQuestion({ part, question, cue })}
 Candidate's target band: ${targetBand}.
-Measured on the device: answer length ${metrics.durationSec} s, speaking time ${metrics.speakingSec} s, ${metrics.pauses} pauses longer than 1.5 s (longest ${metrics.longestPauseSec} s).
+${speakMetrics(metrics)}
 
 Listen to the attached recording of the candidate's answer and return:
-- "transcript": exactly what the candidate said, word for word, INCLUDING fillers (um, uh, er, like, you know) and repetitions. Do NOT correct grammar. Write "" if there is no speech.
+${speakFields({ part, targetBand, mode })}
+
+Grammar topic ids by group (pick the best id for "topicId"):
+${topicIndex(topics)}`,
+    schema: SPEAK_ANSWER,
+    check: (d) => {
+      for (const k of ['fc', 'lr', 'gra', 'p']) if (d.estimate[k] < 0 || d.estimate[k] > 9) return 'estimate out of range';
+      return null;
+    },
+    temperature: 0.2,
+  };
+}
+
+/**
+ * Several spoken answers of a Speaking test in one request (exam mode: no model answers).
+ * items: [{ part, question, cue, metrics }]. The recordings are attached in the same order,
+ * each after a "Recording #n" label (see js/speaking/state.js analyzeGroup).
+ */
+export function speakingAnswers({ items, targetBand, topics }) {
+  return {
+    system: SPEAK_SYSTEM,
+    user: `Candidate's target band: ${targetBand}.
+Below are ${items.length} answers from one IELTS Speaking test. After this text you will find ${items.length} recordings,
+each one labelled "Recording #n". Judge every recording on its own, only by what you hear in it.
+
+${items.map((it, i) => `#${i + 1} ${speakQuestion(it)}\n${speakMetrics(it.metrics)}`).join('\n\n')}
+
+Return "answers": exactly ${items.length} objects, in the same order (#1 first). For each recording:
+${speakFields({ mode: 'test' })}
+
+Grammar topic ids by group (pick the best id for "topicId"):
+${topicIndex(topics)}`,
+    schema: S('OBJECT', { properties: { answers: S('ARRAY', { items: SPEAK_ANSWER }) }, required: ['answers'] }),
+    check: (d) => {
+      if (d.answers.length !== items.length) return `expected ${items.length} answers, got ${d.answers.length}`;
+      for (const a of d.answers) for (const k of ['fc', 'lr', 'gra', 'p']) if (a.estimate[k] < 0 || a.estimate[k] > 9) return 'estimate out of range';
+      return null;
+    },
+    temperature: 0.2,
+  };
+}
+
+/** What to return for one spoken answer (shared by the single and the group request). */
+function speakFields({ part, targetBand, mode }) {
+  return `- "transcript": exactly what the candidate said, word for word, INCLUDING fillers (um, uh, er, like, you know) and repetitions. Do NOT correct grammar. Write "" if there is no speech.
 - "onTopic": true if the answer addresses the question.
 - "fillers": filler words/sounds used and how many times.
 - "pronunciation": up to 5 words or sounds that were unclear or wrongly stressed: "word", "issueRu" (what was wrong, e.g. stress on the wrong syllable, the "th" sound), "tipRu" (how to say it). Use [] if pronunciation was clear.
@@ -475,32 +726,24 @@ Listen to the attached recording of the candidate's answer and return:
 - "estimate": a rough band for THIS answer only for fc, lr, gra, p (0–9, steps of 0.5).
 - "feedbackRu" / "feedbackKz": 2–3 short sentences: what was good and the single most important thing to improve.
 - "tipRu": one concrete tip for the next answer (for example: add a reason with "because" and an example).
-- "modelAnswer": ${mode === 'practice' ? `a natural model answer to the same question at about band ${Math.min(9, targetBand + 0.5)}, ${part === 2 ? '170–220 words, covering every point on the card' : part === 3 ? '70–110 words' : '35–60 words'}, sounding like spoken English (contractions, simple linking).` : '"" (empty string).'}
-
-Grammar topic ids by group (pick the best id for "topicId"):
-${topicIndex(topics)}`,
-    schema: S('OBJECT', {
-      properties: {
-        transcript: STR,
-        onTopic: S('BOOLEAN'),
-        fillers: S('ARRAY', { items: S('OBJECT', { properties: { word: STR, count: S('INTEGER') }, required: ['word', 'count'] }) }),
-        pronunciation: S('ARRAY', { items: S('OBJECT', { properties: { word: STR, issueRu: STR, tipRu: STR }, required: ['word', 'issueRu', 'tipRu'] }) }),
-        errors: S('ARRAY', { items: S('OBJECT', {
-          properties: { original: STR, correction: STR, explanationRu: STR, explanationKz: STR, category: S('STRING', { enum: ERROR_CATEGORIES }), topicId: STR },
-          required: ['original', 'correction', 'explanationRu', 'explanationKz', 'category', 'topicId'] }) }),
-        upgrades: S('ARRAY', { items: S('OBJECT', { properties: { original: STR, better: STR, level: S('STRING', { enum: ['B2', 'C1'] }), noteRu: STR }, required: ['original', 'better', 'level', 'noteRu'] }) }),
-        estimate: SPEAK_CRIT,
-        feedbackRu: STR, feedbackKz: STR, tipRu: STR, modelAnswer: STR,
-      },
-      required: ['transcript', 'onTopic', 'fillers', 'pronunciation', 'errors', 'upgrades', 'estimate', 'feedbackRu', 'feedbackKz', 'tipRu', 'modelAnswer'],
-    }),
-    check: (d) => {
-      for (const k of ['fc', 'lr', 'gra', 'p']) if (d.estimate[k] < 0 || d.estimate[k] > 9) return 'estimate out of range';
-      return null;
-    },
-    temperature: 0.2,
-  };
+- "modelAnswer": ${mode === 'practice' ? `a natural model answer to the same question at about band ${Math.min(9, targetBand + 0.5)}, ${part === 2 ? '170–220 words, covering every point on the card' : part === 3 ? '70–110 words' : '35–60 words'}, sounding like spoken English (contractions, simple linking).` : '"" (empty string).'}`;
 }
+
+const SPEAK_ANSWER = S('OBJECT', {
+  properties: {
+    transcript: STR,
+    onTopic: S('BOOLEAN'),
+    fillers: S('ARRAY', { items: S('OBJECT', { properties: { word: STR, count: S('INTEGER') }, required: ['word', 'count'] }) }),
+    pronunciation: S('ARRAY', { items: S('OBJECT', { properties: { word: STR, issueRu: STR, tipRu: STR }, required: ['word', 'issueRu', 'tipRu'] }) }),
+    errors: S('ARRAY', { items: S('OBJECT', {
+      properties: { original: STR, correction: STR, explanationRu: STR, explanationKz: STR, category: S('STRING', { enum: ERROR_CATEGORIES }), topicId: STR },
+      required: ['original', 'correction', 'explanationRu', 'explanationKz', 'category', 'topicId'] }) }),
+    upgrades: S('ARRAY', { items: S('OBJECT', { properties: { original: STR, better: STR, level: S('STRING', { enum: ['B2', 'C1'] }), noteRu: STR }, required: ['original', 'better', 'level', 'noteRu'] }) }),
+    estimate: SPEAK_CRIT,
+    feedbackRu: STR, feedbackKz: STR, tipRu: STR, modelAnswer: STR,
+  },
+  required: ['transcript', 'onTopic', 'fillers', 'pronunciation', 'errors', 'upgrades', 'estimate', 'feedbackRu', 'feedbackKz', 'tipRu', 'modelAnswer'],
+});
 
 /** Whole test (text only): transcripts + per-answer notes → final bands for the four criteria. */
 export function speakingReport({ answers, targetBand }) {
@@ -552,6 +795,94 @@ Help the candidate (target band ${targetBand}) prepare in 1 minute:
       },
       required: ['plan', 'vocabulary', 'tipRu'],
     }),
+    temperature: 0.6,
+  };
+}
+
+const VOCAB_ITEM = S('OBJECT', { properties: { en: STR, ru: STR }, required: ['en', 'ru'] });
+const hasRu = (s) => /[а-яё]/i.test(String(s || ''));
+
+/** A list of {en, ru} pairs that is too short, has empty or repeated items: a description, or null. */
+export function vocabProblem(list, min) {
+  if (list.length < min) return `only ${list.length} items`;
+  const seen = new Set();
+  for (const v of list) {
+    if (!String(v.en || '').trim() || !hasRu(v.ru)) return `empty or non-Russian item "${v.en}"`;
+    const k = v.en.trim().toLowerCase();
+    if (seen.has(k)) return `"${v.en}" twice`;
+    seen.add(k);
+  }
+  return null;
+}
+
+/**
+ * Speaking topic words for SEVERAL topics in one request (tools/warm-cache.mjs → data/speaking/vocab.json).
+ * Same content as speakingVocab() for each topic. topics = [{ title, questions }].
+ */
+export function speakingVocabBank(topics) {
+  const n = topics.length;
+  return {
+    system: `You are an IELTS Speaking coach.\n${LEARNER}\n${STYLE}`,
+    user: `Here are ${n} IELTS Speaking topics with example questions:
+${topics.map((tp, i) => `${i + 1}. "${tp.title}": ${tp.questions.slice(0, 3).join(' | ')}`).join('\n')}
+
+For EACH topic give 8 natural words or short phrases (B1+ to C1) a candidate could use when talking about it,
+each with a Russian translation "ru".
+Return "items": exactly ${n} objects in the same order, each with "topic" (the title exactly as written above) and "vocabulary" (8 items).
+Never skip or reorder topics. The last topic gets the same care as the first: 8 useful, topic-specific items, no generic filler words.`,
+    schema: S('OBJECT', {
+      properties: { items: S('ARRAY', { items: S('OBJECT', { properties: { topic: STR, vocabulary: S('ARRAY', { items: VOCAB_ITEM }) }, required: ['topic', 'vocabulary'] }) }) },
+      required: ['items'],
+    }),
+    check: (d) => {
+      if (d.items.length !== n) return `expected ${n} topics, got ${d.items.length}`;
+      for (const [i, it] of d.items.entries()) {
+        if (it.topic.trim().toLowerCase() !== topics[i].title.trim().toLowerCase()) return `topic ${i + 1} is "${it.topic}", expected "${topics[i].title}"`;
+        const p = vocabProblem(it.vocabulary, 7);
+        if (p) return `${it.topic}: ${p}`;
+      }
+      return null;
+    },
+    temperature: 0.5,
+  };
+}
+
+/**
+ * Part 2 plan for ONE cue card at every target band in one request (tools/warm-cache.mjs → data/speaking/plans.json).
+ * Same content as speakingPlan() for each band.
+ */
+export function speakingPlanBank({ cue, bands }) {
+  return {
+    system: `You are an IELTS Speaking coach.\n${LEARNER}\n${STYLE}`,
+    user: `Cue card: "${cue.task}" — points: ${cue.points.join('; ')}.
+Help a candidate prepare in 1 minute. Make one version for EACH target band, in this order: ${bands.join(', ')}.
+For each band:
+- "plan": 4 very short notes in English (2–6 words each), one per point on the card, with a concrete idea they could use.
+- "vocabulary": 6 useful words or phrases for this card, with "ru" translation. Match the band: simpler and safer for lower bands, more precise and idiomatic (C1) for higher bands.
+- "tipRu": one short tip for this card at this band.
+Return "plans": exactly ${bands.length} objects, each with "band" (the number) and the fields above. Every version is complete — the last one gets the same care as the first.`,
+    schema: S('OBJECT', {
+      properties: {
+        plans: S('ARRAY', {
+          items: S('OBJECT', {
+            properties: { band: S('NUMBER'), plan: STR_ARR, vocabulary: S('ARRAY', { items: VOCAB_ITEM }), tipRu: STR },
+            required: ['band', 'plan', 'vocabulary', 'tipRu'],
+          }),
+        }),
+      },
+      required: ['plans'],
+    }),
+    check: (d) => {
+      if (d.plans.length !== bands.length) return `expected ${bands.length} plans, got ${d.plans.length}`;
+      for (const [i, p] of d.plans.entries()) {
+        if (p.band !== bands[i]) return `plan ${i + 1} is band ${p.band}, expected ${bands[i]}`;
+        if (p.plan.length !== 4 || p.plan.some((x) => !x.trim() || x.split(/\s+/).length > 9)) return `band ${p.band}: plan should be 4 short notes`;
+        const v = vocabProblem(p.vocabulary, 6);
+        if (v) return `band ${p.band}: ${v}`;
+        if (!hasRu(p.tipRu)) return `band ${p.band}: tipRu is not Russian`;
+      }
+      return null;
+    },
     temperature: 0.6,
   };
 }

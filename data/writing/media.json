@@ -1,0 +1,313 @@
+{
+ "theme": "Media",
+ "sets": {
+  "opinion": [
+   {
+    "prompt": "With the rise of citizen journalism on social media, professional news reporters are no longer necessary. To what extent do you agree or disagree?",
+    "summaryRu": "Согласны ли вы, что профессиональные журналисты больше не нужны из-за гражданской журналистики в соцсетях?"
+   },
+   {
+    "prompt": "Advertisements targeted at children on television and online should be completely banned because youngsters cannot evaluate them critically. To what extent do you agree or disagree?",
+    "summaryRu": "Следует ли полностью запретить детскую рекламу на ТВ и в интернете, так как дети не могут ее критически оценивать?"
+   },
+   {
+    "prompt": "Public figures such as politicians and celebrities have no right to privacy, and the media should be allowed to publish anything about their personal lives. To what extent do you agree or disagree?",
+    "summaryRu": "Считаете ли вы, что у публичных людей не должно быть права на личную жизнь от СМИ?"
+   },
+   {
+    "prompt": "The increasing reliance on online news sources instead of print media has led to a less informed society. To what extent do you agree or disagree?",
+    "summaryRu": "Привела ли зависимость от интернет-новостей вместо печатных к тому, что общество стало менее информированным?"
+   },
+   {
+    "prompt": "Film and television directors should be held legally responsible if their fictional content encourages violent behaviour among viewers. To what extent do you agree or disagree?",
+    "summaryRu": "Должны ли режиссеры нести юридическую ответственность, если их фильмы подталкивают зрителей к насилию?"
+   },
+   {
+    "prompt": "Printed books and newspapers will completely disappear within the next twenty years because of digital media. To what extent do you agree or disagree?",
+    "summaryRu": "Согласны ли вы, что печатные издания полностью исчезнут в ближайшие двадцать лет из-за цифровых медиа?"
+   },
+   {
+    "prompt": "The primary role of the media is to educate the public rather than to entertain them. To what extent do you agree or disagree?",
+    "summaryRu": "Согласны ли вы, что главная роль СМИ заключается в просвещении общества, а не в развлечении?"
+   },
+   {
+    "prompt": "Journalists should be severely punished for publishing sensitive government information, even if it is in the public interest. To what extent do you agree or disagree?",
+    "summaryRu": "Следует ли строго наказывать журналистов за публикацию секретной информации в интересах общества?"
+   },
+   {
+    "prompt": "Online streaming services and social media have made people socially isolated. To what extent do you agree or disagree?",
+    "summaryRu": "Считаете ли вы, что стриминговые сервисы и соцсети делают людей социально изолированными?"
+   },
+   {
+    "prompt": "The constant coverage of crime and disasters in the media creates unnecessary fear among the general public. To what extent do you agree or disagree?",
+    "summaryRu": "Создает ли постоянное освещение преступлений в СМИ ненужный страх у населения?"
+   },
+   {
+    "prompt": "Governments should have the authority to censor internet content to protect national security and public morality. To what extent do you agree or disagree?",
+    "summaryRu": "Должны ли правительства иметь право цензурировать интернет-контент ради безопасности и морали?"
+   },
+   {
+    "prompt": "The overwhelming presence of beauty standards in digital media has a permanently damaging effect on the self-esteem of teenagers. To what extent do you agree or disagree?",
+    "summaryRu": "Наносит ли навязывание стандартов красоты в медиа непоправимый вред самооценке подростков?"
+   },
+   {
+    "prompt": "Traditional journalism is losing its integrity because media outlets depend too much on corporate advertising revenue. To what extent do you agree or disagree?",
+    "summaryRu": "Теряют ли традиционные СМИ свою объективность из-за зависимости от доходов от рекламы?"
+   },
+   {
+    "prompt": "Documentary films and educational television programmes are far more effective tools for learning than traditional classroom teaching. To what extent do you agree or disagree?",
+    "summaryRu": "Являются ли документальные фильмы и образовательные программы более эффективными для обучения, чем классные занятия?"
+   }
+  ],
+  "discussion": [
+   {
+    "prompt": "Some people believe that violence in movies and video games leads to an increase in real-world crime. Others argue that it simply offers a safe outlet for aggression. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите обе точки зрения о влиянии насилия в медиа на реальную преступность и выразите свое мнение."
+   },
+   {
+    "prompt": "Some argue that mainstream media outlets are biased and controlled by powerful political interests, while others maintain they still provide objective information. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите, являются ли СМИ ангажированными политиками или они все еще предоставляют объективную информацию."
+   },
+   {
+    "prompt": "Some people think that advertising has a mainly negative influence on our shopping habits and values, while others believe it is useful and informative. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите влияние рекламы на покупательские привычки и ценности людей с двух противоположных точек зрения."
+   },
+   {
+    "prompt": "Some believe that social media influencers have a positive impact on youth culture by promoting self-expression, whereas others argue they set unrealistic and harmful standards. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите влияние инфлюенсеров в соцсетях на молодежную культуру с точки зрения позитива и вреда."
+   },
+   {
+    "prompt": "Some people argue that printed newspapers are obsolete and that everyone should access news online, while others think physical newspapers still hold unique value. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите мнения о переходе на онлайн-новости и сохранении ценности бумажных газет."
+   },
+   {
+    "prompt": "Some maintain that reality television shows promote poor social behaviour and are a waste of time, while others view them as harmless entertainment. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите, являются ли реалити-шоу вредным контентом или безвредным развлечением."
+   },
+   {
+    "prompt": "Some people think that international news agencies dominate global media and destroy local cultures, while others believe they help connect the world. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите влияние международных новостных агентств на местную культуру и глобализацию."
+   },
+   {
+    "prompt": "Some argue that children should be completely banned from using social networking sites, whereas others believe these platforms help develop vital digital skills. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите аргументы за и против полного запрета соцсетей для детей."
+   },
+   {
+    "prompt": "Some believe that public figures should accept media scrutiny as part of their status, while others argue that intrusive journalism goes too far. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите границы допустимого вмешательства СМИ в личную жизнь публичных людей."
+   },
+   {
+    "prompt": "Some people argue that sports journalism focuses too much on gossip and controversies rather than athletic achievements. Others believe this content is necessary to keep audiences engaged. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите, должен ли спортивный журнализм фокусироваться на достижениях или на сплетнях ради интереса публики."
+   },
+   {
+    "prompt": "Some maintain that graphic images of disasters and wars shown on television are necessary to raise global awareness, while others argue they are traumatising and unethical. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите этичность и необходимость показа жестоких кадров катастроф и войн по ТВ."
+   },
+   {
+    "prompt": "Some believe that government funding for public broadcasting channels is unnecessary in the age of commercial media, while others think it is vital for cultural preservation. Discuss both views and give your opinion.Topic",
+    "summaryRu": "Обсудите необходимость государственного финансирования общественных вещательных каналов."
+   },
+   {
+    "prompt": "Some argue that celebrity endorsements in advertising manipulate consumers into buying unnecessary products, while others view them as a helpful guide to quality. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите влияние рекламы со знаменитостями на потребительский выбор."
+   },
+   {
+    "prompt": "Some people think that language used in digital media is destroying traditional grammar and spelling, whereas others see it as natural linguistic evolution. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите, портит ли язык цифровых медиа традиционную грамматику или это естественная эволюция."
+   },
+   {
+    "prompt": "Some argue that art and cultural reviews in newspapers elitist and out of touch, while others believe they are essential for cultural appreciation. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите роль художественных и культурных рецензий в прессе как элитарных или необходимых."
+   }
+  ],
+  "advantages": [
+   {
+    "prompt": "Many people now get their daily news exclusively from social media algorithms rather than traditional journalism. What are the advantages and disadvantages of this trend?",
+    "summaryRu": "Каковы плюсы и минусы получения новостей исключительно через алгоритмы социальных сетей?"
+   },
+   {
+    "prompt": "The entertainment industry increasingly relies on sequels, remakes, and adaptations rather than original stories. Do the advantages of this trend outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли преимущества засилья сиквелов и ремейков в киноиндустрии их недостатки?"
+   },
+   {
+    "prompt": "More and more media companies are locking their online articles behind paid subscription walls. What are the advantages and disadvantages of this subscription model?",
+    "summaryRu": "Каковы достоинства и недостатки того, что медиакомпании закрывают статьи платными подписками?"
+   },
+   {
+    "prompt": "Television networks now frequently broadcast foreign drama series dubbed or subtitled in the local language instead of domestic productions. Do the advantages of this practice outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли плюсы трансляции зарубежных сериалов на местном телевидении их минусы для отечественного контента?"
+   },
+   {
+    "prompt": "A growing number of advertisers use targeted personal data collected online to show tailored commercials to users. Do the advantages of personalised advertising outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли плюсы персонализированной интернет-рекламы ее минусы?"
+   },
+   {
+    "prompt": "News agencies are increasingly using artificial intelligence to write brief news reports and weather forecasts. What are the advantages and disadvantages of using AI in journalism?",
+    "summaryRu": "Каковы плюсы и минусы использования искусственного интеллекта для написания новостных репортажей?"
+   },
+   {
+    "prompt": "Many newspapers have stopped printing physical editions and have moved entirely online. What are the advantages and disadvantages of moving from print to digital-only journalism?",
+    "summaryRu": "Каковы преимущества и недостатки полного перехода газет из печати в онлайн-формат?"
+   },
+   {
+    "prompt": "Influencers on social media platforms promote commercial products directly to millions of young followers. Do the advantages of influencer marketing outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли плюсы инфлюенсер-маркетинга его недостатки?"
+   },
+   {
+    "prompt": "Public service broadcasters are increasingly funded by corporate sponsorships and private advertisements rather than government taxes. What are the advantages and disadvantages of this funding model?",
+    "summaryRu": "Каковы плюсы и минусы перехода общественного вещания на частное спонсирование?"
+   },
+   {
+    "prompt": "The 24-hour news cycle means that breaking stories are broadcast immediately, often before all facts are verified. Do the advantages of instant news coverage outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли плюсы круглосуточных новостей с неподтвержденными фактами их минусы?"
+   },
+   {
+    "prompt": "Governments in some countries strictly regulate what can be broadcast on television and published online. What are the advantages and disadvantages of state-controlled media regulations?",
+    "summaryRu": "Каковы преимущества и недостатки государственного регулирования и цензуры в медиа?"
+   },
+   {
+    "prompt": "The entertainment industry is increasingly shifting away from movie theatres towards online streaming platforms at home. What are the advantages and disadvantages of watching films via streaming services?",
+    "summaryRu": "Каковы плюсы и минусы просмотра фильмов на стриминговых сервисах дома вместо кинотеатров?"
+   },
+   {
+    "prompt": "Educational institutions are increasingly using popular films and television shows as primary teaching materials in classrooms. Do the advantages of this educational approach outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли плюсы использования фильмов и ТВ-шоу в школьном обучении их минусы?"
+   },
+   {
+    "prompt": "Citizens can now easily record and broadcast public incidents using their smartphones on social networks. What are the advantages and disadvantages of citizen documentation?",
+    "summaryRu": "Каковы преимущества и недостатки того, что граждане сами снимают и транслируют происшествия в сети?"
+   },
+   {
+    "prompt": "The proliferation of user-generated content platforms allows anyone to become a media broadcaster. Do the advantages of this democratization of media outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли преимущества демократизации медиа через контент пользователей их недостатки?"
+   }
+  ],
+  "problem": [
+   {
+    "prompt": "Fake news and misinformation spread rapidly across social media platforms, deceiving millions of people. What are the causes of this problem, and what measures can be taken to combat it?",
+    "summaryRu": "Каковы причины распространения фейковых новостей в соцсетях и какие меры могут решить эту проблему?"
+   },
+   {
+    "prompt": "Young children and teenagers are spending an excessive amount of time consuming digital media on screens every day. What problems does this cause, and how can parents and schools address this issue?",
+    "summaryRu": "Какие проблемы вызывает чрезмерное потребление цифрового медиаконтента детьми и как их решить?"
+   },
+   {
+    "prompt": "Traditional print newspapers and magazines are experiencing a severe decline in readership and revenue. What are the causes of this decline, and what solutions can help save print journalism?",
+    "summaryRu": "Каковы причины падения популярности печатной прессы и какие решения могут ей помочь?"
+   },
+   {
+    "prompt": "Traditional languages and local cultures are being negatively affected by the dominance of global media and Western content. What problems does this create, and how can local cultures be protected?",
+    "summaryRu": "Какие проблемы создает доминирование мировых медиа и как можно защитить местные культуры?"
+   },
+   {
+    "prompt": "Journalists and media outlets frequently face severe harassment, threats, and censorship when investigating corruption. What are the causes of this issue, and what solutions can protect press freedom?",
+    "summaryRu": "Каковы причины преследования журналистов и какие меры могут защитить свободу прессы?"
+   },
+   {
+    "prompt": "Young people are losing their ability to concentrate on long, complex articles because of short-form video content on social media. What problems does this trend cause, and how can it be overcome?",
+    "summaryRu": "Какие проблемы вызывает потеря концентрации из-за коротких видео и как это преодолеть?"
+   },
+   {
+    "prompt": "Cyberbullying and online harassment on social media platforms have become a serious psychological threat to teenagers. What are the main causes of this problem, and what solutions can be implemented?",
+    "summaryRu": "Каковы причины кибербуллинга в соцсетях и какие решения помогут бороться с этой угрозой?"
+   },
+   {
+    "prompt": "Advertising in modern media constantly promotes consumerism and materialism, especially among vulnerable groups like teenagers. What problems does this cause, and how can society address this trend?",
+    "summaryRu": "Какие проблемы создает постоянная пропаганда потребительства в рекламе и как с этим бороться?"
+   },
+   {
+    "prompt": "Public trust in mainstream journalism has dropped significantly in recent years due to sensationalism and bias. What are the causes of this loss of trust, and how can media outlets restore their credibility?",
+    "summaryRu": "Каковы причины падения доверия к СМИ и как медиа могут вернуть авторитет?"
+   },
+   {
+    "prompt": "Television programmes and online media frequently promote unrealistic body images, leading to mental health and eating disorders among youth. What problems does this cause, and how can it be resolved?",
+    "summaryRu": "Какие проблемы вызывают нереалистичные стандарты тела в СМИ и как их решить?"
+   },
+   {
+    "prompt": "Local and regional news channels are closing down because they cannot compete with global digital media conglomerates. What are the consequences of this trend, and what measures can support local journalism?",
+    "summaryRu": "Каковы последствия закрытия местных новостных каналов и как поддержать региональную журналистику?"
+   },
+   {
+    "prompt": "Online media platforms collect vast amounts of personal user data without adequate security, leading to severe privacy breaches. What problems does this cause, and how can user data be better protected?",
+    "summaryRu": "Какие проблемы вызывают утечки личных данных в интернет-медиа и как их защитить?"
+   },
+   {
+    "prompt": "The heavy reliance on smartphone notifications and news apps is causing widespread anxiety and distraction among workers. What are the causes of this issue, and how can individuals manage it?",
+    "summaryRu": "Каковы причины тревожности от новостных уведомлений на телефонах и как с этим бороться?"
+   },
+   {
+    "prompt": "Children are increasingly exposed to inappropriate, violent, and adult content through mainstream internet platforms. What problems does this cause, and how can children be protected online?",
+    "summaryRu": "Какие проблемы создает доступ детей к взрослому контенту в сети и как их оградить?"
+   },
+   {
+    "prompt": "The saturation of digital media with celebrity gossip and trivial entertainment distracts the public from important global issues. What are the consequences of this, and how can society encourage more serious engagement?",
+    "summaryRu": "Каковы последствия засилья светских сплетен в медиа и как привлечь внимание к важным проблемам?"
+   }
+  ],
+  "twopart": [
+   {
+    "prompt": "Many people rely entirely on social media for their daily news updates. Why has this trend become so popular, and what impact does it have on society?",
+    "summaryRu": "Почему соцсети стали популярны как источник новостей и какое влияние они оказывают на общество?"
+   },
+   {
+    "prompt": "The entertainment industry produces a massive amount of violent content every year. Why is violent media so attractive to audiences, and should governments impose stricter regulations?",
+    "summaryRu": "Почему жестокий контент привлекает зрителей и должны ли власти вводить более строгие правила?"
+   },
+   {
+    "prompt": "Advertising is present everywhere in modern life, from billboards to internet pop-ups. Why do companies spend so much money on advertising, and does it actually influence people to buy things they do not need?",
+    "summaryRu": "Почему компании тратят много денег на рекламу и заставляет ли она покупать ненужные вещи?"
+   },
+   {
+    "prompt": "Celebrities often use their high social status and media presence to promote political and social causes. Why do they do this, and is their influence on public opinion beneficial?",
+    "summaryRu": "Почему знаменитости поддерживают социальные движения и полезно ли их влияние на общество?"
+   },
+   {
+    "prompt": "Traditional print newspapers are losing readers as more people switch to free online news websites. Why is this happening, and can free online journalism maintain high quality?",
+    "summaryRu": "Почему люди переходят на бесплатные онлайн-новости и может ли такая журналистика быть качественной?"
+   },
+   {
+    "prompt": "Reality television shows have become some of the most popular programmes on television today. Why do people enjoy watching these shows, and what does their popularity say about modern society?",
+    "summaryRu": "Почему реалити-шоу популярны и что это говорит о современном обществе?"
+   },
+   {
+    "prompt": "The way people consume media has changed drastically with the introduction of smartphones and portable devices. How has this technology changed our daily routines, and is this change entirely positive?",
+    "summaryRu": "Как смартфоны изменили наши медиа-привычки и является ли это изменение полностью позитивным?"
+   },
+   {
+    "prompt": "Language is evolving rapidly due to abbreviations and slang used in digital media and text messaging. Why is this happening, and how does it affect traditional language education?",
+    "summaryRu": "Почему язык меняется из-за цифрового сленга и как это влияет на традиционное образование?"
+   },
+   {
+    "prompt": "Media conglomerates now control the majority of television, radio, and publishing companies worldwide. Why has this concentration of ownership occurred, and what are the effects on independent creators?",
+    "summaryRu": "Почему медиаконцерны контролируют рынок и каковы последствия для независимых авторов?"
+   },
+   {
+    "prompt": "Streaming services allow users to watch entire seasons of television shows in one continuous sitting, known as binge-watching. Why has this viewing habit become so common, and what are the health effects?",
+    "summaryRu": "Почему просмотр сериалов запоем стал популярен и каковы его последствия для здоровья?"
+   },
+   {
+    "prompt": "Sports stars and actors often earn significantly more money than professionals in essential services like education or healthcare. Why does society place such a high financial value on media personalities, and is this fair?",
+    "summaryRu": "Почему медиаперсоны зарабатывают больше работников важных сфер и справедливо ли это?"
+   },
+   {
+    "prompt": "Documentaries and educational programmes on television are often less popular than fiction and comedy shows. Why is this the case, and how can educational media attract larger audiences?",
+    "summaryRu": "Почему документальные шоу менее популярны, чем развлекательные, и как привлечь к ним зрителей?"
+   },
+   {
+    "prompt": "People in many countries are becoming increasingly cynical about the reliability of mainstream news reports. Why has this scepticism developed, and how can news organisations rebuild public trust?",
+    "summaryRu": "Почему люди скептически относятся к новостям и как медиа могут восстановить доверие?"
+   },
+   {
+    "prompt": "The internet allows users to hide behind anonymous profiles when commenting on media articles and social posts. Why do people choose to remain anonymous online, and what problems does this anonymity create?",
+    "summaryRu": "Почему люди комментируют анонимно и какие проблемы это создает?"
+   },
+   {
+    "prompt": "Governments frequently use media campaigns and public service announcements to try to change public health habits, such as smoking or diet. How effective are these campaigns, and what makes them successful?",
+    "summaryRu": "Насколько эффективны государственные медиакампании о здоровье и что делает их успешными?"
+   }
+  ]
+ },
+ "model": "gemini-3.5-flash-lite",
+ "updated": "2026-12-01T12:16:34.388Z"
+}

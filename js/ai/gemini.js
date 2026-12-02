@@ -46,11 +46,32 @@ const EXTRA_FALLBACKS = ['gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'g
 
 const normWord = (w) => String(w || '').trim().toLowerCase().replace(/\s+/g, ' ');
 
+// Random id of this browser, sent to the AI server only as a rate-limit key: a whole classroom
+// shares one IP, so the server counts requests per device. Not linked to the user in any way.
+const DEVICE_STORAGE = 'ielts.deviceId';
+let deviceId = '';
+function getDeviceId() {
+  if (deviceId) return deviceId;
+  try { deviceId = localStorage.getItem(DEVICE_STORAGE) || ''; } catch { /* storage blocked */ }
+  if (!/^[A-Za-z0-9_-]{8,64}$/.test(deviceId)) {
+    deviceId = (crypto.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`).replace(/[^A-Za-z0-9_-]/g, '');
+    try { localStorage.setItem(DEVICE_STORAGE, deviceId); } catch { /* lives for this session only */ }
+  }
+  return deviceId;
+}
+
+/** Headers for every request to the app's AI server. */
+function serverHeaders(conn) {
+  const h = { 'Content-Type': 'application/json', 'x-device': getDeviceId() };
+  if (conn.code) h['x-access-code'] = conn.code;
+  return h;
+}
+
 /** Cards the shared server cache already has: { normalisedWord: card }. Empty on any problem. */
-async function lookupCards(words, conn) {
+export async function lookupCards(words, conn = aiConnection()) {
+  if (!conn || conn.mode !== 'server') return {};
   try {
-    const headers = { 'Content-Type': 'application/json' };
-    if (conn.code) headers['x-access-code'] = conn.code;
+    const headers = serverHeaders(conn);
     const res = await fetch(`${conn.url}/v1/cards/lookup`, { method: 'POST', headers, body: JSON.stringify({ words }) });
     if (!res.ok) return {};
     return (await res.json()).cards || {};
@@ -113,12 +134,7 @@ async function callOnce(model, task, conn, extraHeaders = {}, timeoutMs = TIMEOU
     const url = direct
       ? `${ENDPOINT}${encodeURIComponent(model)}:generateContent`
       : `${conn.url}/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-    const headers = { 'Content-Type': 'application/json' };
-    if (direct) headers['x-goog-api-key'] = conn.key;
-    else {
-      if (conn.code) headers['x-access-code'] = conn.code;
-      Object.assign(headers, extraHeaders);
-    }
+    const headers = direct ? { 'Content-Type': 'application/json', 'x-goog-api-key': conn.key } : { ...serverHeaders(conn), ...extraHeaders };
     res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body), signal: ctrl.signal });
   } catch (err) {
     if (err.name === 'AbortError') throw E.timeout();
@@ -164,8 +180,20 @@ function parseJSON(text) {
  * @param {boolean} [o.force]    ignore cache
  * @param {(msg:string)=>void} [o.onStatus]  progress messages (e.g. rate-limit wait)
  */
-export async function ai({ section, task, cacheKey, force = false, onStatus, share = false, variants = 1, noLookup = false }) {
-  const fullKey = cacheKey ? `${section}:${cacheKey}` : null;
+// Requests in progress by cache key: a double tap or two screens asking for the same thing share one request.
+const inflight = new Map();
+
+export function ai(opts) {
+  const fullKey = opts.cacheKey ? `${opts.section}:${opts.cacheKey}` : null;
+  if (!fullKey) return run(opts, null);
+  const key = `${opts.force ? 'force' : 'get'}:${fullKey}`;
+  if (inflight.has(key)) return inflight.get(key);
+  const p = run(opts, fullKey).finally(() => inflight.delete(key));
+  inflight.set(key, p);
+  return p;
+}
+
+async function run({ section, task, force = false, onStatus, share = false, variants = 1, noLookup = false }, fullKey) {
   if (fullKey && !force) {
     const hit = await get('ai_cache', fullKey);
     if (hit) return hit.data;
@@ -231,7 +259,7 @@ export async function ai({ section, task, cacheKey, force = false, onStatus, sha
       if (conn.mode === 'server' && http === 503 && /configured|api key/i.test(msg)) throw E.serverSetup(msg);
       if (http === 429) {
         const daily = /per ?day|PerDay|daily/i.test(msg);
-        const fromServer = /this device/i.test(msg); // the app server's own per-device limit: another model won't help
+        const fromServer = /this (device|network)/i.test(msg); // the app server's own limit: another model won't help
         // Each model has its own quota → switch at once instead of waiting.
         if (!fromServer && modelIdx < models.length - 1) { modelIdx++; onStatus?.(t('Limit on {a}, trying {b}…', { a: model, b: models[modelIdx] })); continue; }
         const wait = retryDelayMs(json) || 8000 * (rateRetries + 1);

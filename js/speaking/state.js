@@ -4,7 +4,7 @@
 import { all, get, put, del, uid } from '../db.js';
 import { today } from '../dates.js';
 import { ai, hashKey } from '../ai/gemini.js';
-import { speakingAnswer, speakingReport, speakingPlan, speakingVocab, wordBatch } from '../prompts.js';
+import { speakingAnswer, speakingAnswers, speakingReport, speakingPlan, speakingVocab, wordBatch } from '../prompts.js';
 import { CATALOG } from '../grammar-topics.js';
 import { updateLog, logError } from '../log.js';
 import { enqueueMistake, getTopics } from '../grammar/state.js';
@@ -29,21 +29,56 @@ const topicList = () => CATALOG.map((x) => ({ id: x.id, group: x.group }));
  * rec = { blob, durationSec, metrics }   item = { part, question, cue? }
  */
 export async function analyzeAnswer({ item, rec, mode, targetBand }) {
-  const metrics = { durationSec: rec.durationSec, ...rec.metrics };
-  if (rec.metrics.silent || rec.durationSec < 1.5) {
-    return { noSpeech: true, transcript: '', fillers: [], pronunciation: [], errors: [], upgrades: [], estimate: null, feedbackRu: '', feedbackKz: '', tipRu: '', modelAnswer: '', metrics, wpm: 0 };
-  }
+  const metrics = metricsOf(rec);
+  if (isSilent(rec)) return silentResult(metrics);
   const data = await blobToBase64(rec.blob);
   // Practice and the question of the day both get a model answer; the exam does not.
   const task = speakingAnswer({ part: item.part, question: item.question, cue: item.cue, targetBand, metrics, mode: mode === 'test' ? 'test' : 'practice', topics: topicList() });
   task.parts = [{ inlineData: { mimeType: 'audio/wav', data } }];
   const res = await ai({ section: 'speaking', task });
+  return tidy(res, rec);
+}
+
+const metricsOf = (rec) => ({ durationSec: rec.durationSec, ...rec.metrics });
+const isSilent = (rec) => rec.metrics.silent || rec.durationSec < 1.5;
+const silentResult = (metrics) => ({ noSpeech: true, transcript: '', fillers: [], pronunciation: [], errors: [], upgrades: [], estimate: null, feedbackRu: '', feedbackKz: '', tipRu: '', modelAnswer: '', metrics, wpm: 0 });
+
+/** Round the bands, keep only real grammar topic ids, add speed. */
+function tidy(res, rec) {
   for (const k of ['fc', 'lr', 'gra', 'p']) res.estimate[k] = round05(res.estimate[k]);
   // topicId comes back as free text: keep only real grammar topic ids
   const valid = new Set(CATALOG.map((x) => x.id));
   for (const e of res.errors) if (!valid.has(e.topicId)) e.topicId = 'none';
   const wpm = rec.durationSec > 3 ? Math.round(words(res.transcript) / (rec.durationSec / 60)) : 0;
-  return { ...res, metrics, wpm };
+  return { ...res, metrics: metricsOf(rec), wpm };
+}
+
+// WAV per group request. Base64 adds a third (≈10.7 MB), which stays under the AI server's 12 MB limit.
+export const GROUP_BYTES = 8_000_000;
+
+/**
+ * Test mode: several answers in ONE request (≈4 requests per test instead of 12).
+ * entries = [{ item, rec }]; returns the analyses in the same order. Silent answers need no request.
+ */
+export async function analyzeGroup({ entries, targetBand }) {
+  const out = entries.map(({ rec }) => (isSilent(rec) ? silentResult(metricsOf(rec)) : null));
+  const spoken = entries.filter((_, i) => !out[i]);
+  if (spoken.length === 1) {
+    const one = await analyzeAnswer({ ...spoken[0], mode: 'test', targetBand });
+    return out.map((x) => x || one);
+  }
+  if (spoken.length) {
+    const task = speakingAnswers({
+      items: spoken.map(({ item, rec }) => ({ part: item.part, question: item.question, cue: item.cue, metrics: metricsOf(rec) })),
+      targetBand, topics: topicList(),
+    });
+    const audio = await Promise.all(spoken.map(({ rec }) => blobToBase64(rec.blob)));
+    task.parts = audio.flatMap((data, i) => [{ text: `Recording #${i + 1}:` }, { inlineData: { mimeType: 'audio/wav', data } }]);
+    const res = await ai({ section: 'speaking', task });
+    let j = 0;
+    entries.forEach((e, i) => { if (!out[i]) out[i] = tidy(res.answers[j++], e.rec); });
+  }
+  return out;
 }
 
 /** Sequential background queue (Test mode analyses answers while you keep talking). */
@@ -130,8 +165,22 @@ export async function topicProgress() {
 
 // ---------- Practice helpers (cached) ----------
 
-export const getPlan = (cue, targetBand) => ai({ section: 'speaking', task: speakingPlan({ cue, targetBand }), cacheKey: `plan:${hashKey(cue.task)}:${targetBand}`, share: true });
-export const getTopicVocab = (topicTitle, questions) => ai({ section: 'speaking', task: speakingVocab({ topicTitle, questions }), cacheKey: `vocab:${hashKey(topicTitle)}`, share: true });
+// Ready Speaking helpers (data/speaking/*.json, made by tools/warm-cache.mjs --only speakbank):
+// taken from the file first (instant, no AI request); the AI is asked only for what the file does not have.
+const speakBank = {};
+const loadSpeakBank = (name) => (speakBank[name] ||= fetch(`data/speaking/${name}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
+
+export async function getPlan(cue, targetBand) {
+  const ready = (await loadSpeakBank('plans'))?.[cue.task]?.[String(targetBand)];
+  if (ready?.plan?.length && ready?.vocabulary?.length) return ready;
+  return ai({ section: 'speaking', task: speakingPlan({ cue, targetBand }), cacheKey: `plan:${hashKey(cue.task)}:${targetBand}`, share: true });
+}
+
+export async function getTopicVocab(topicTitle, questions) {
+  const ready = (await loadSpeakBank('vocab'))?.[topicTitle];
+  if (Array.isArray(ready) && ready.length) return { vocabulary: ready };
+  return ai({ section: 'speaking', task: speakingVocab({ topicTitle, questions }), cacheKey: `vocab:${hashKey(topicTitle)}`, share: true });
+}
 
 // ---------- Save to study ----------
 

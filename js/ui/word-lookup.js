@@ -40,10 +40,11 @@ export function wordSheet(word, sentence, onClose, source = 'reading') {
   const { el, close, closed } = openSheet(html`<div data-body>${skeleton(3, { card: false })}</div>`, { label: word });
   closed.then(onClose);
   const body = el.querySelector('[data-body]');
-  const load = async () => {
+  // First the general meaning from the dictionary (free); the AI explains the meaning in this sentence on request.
+  const load = async (context = false) => {
     mount(body, html`<p class="flash__word" style="font-size:1.75rem">${word}</p><p class="small muted serif">${sentence}</p>${skeleton(3, { card: false })}`);
     try {
-      const info = await lookupWord(word, sentence);
+      const info = await lookupWord(word, sentence, { context });
       const existing = await findWord(info.lemma);
       mount(body, html`
         <div class="row between"><p class="flash__word" style="font-size:1.75rem">${info.lemma}</p>
@@ -55,6 +56,8 @@ export function wordSheet(word, sentence, onClose, source = 'reading') {
           <p class="tr-line"><span class="tr-lang">KZ</span><span class="tr-kz">${info.kz}</span></p>
           ${info.noteRu ? html`<p class="small muted">${info.noteRu}</p>` : ''}
           <p class="example mt-s">${sentence}</p>
+          ${info.general ? html`<p class="small muted">${t('General meaning from the dictionary.')}</p>
+            <button class="btn btn--soft" data-context>${ic('refresh', 18)} ${t('Meaning in this sentence')}</button>` : ''}
         </div>
         <div class="row gap-s mt-l">
           ${existing
@@ -63,6 +66,7 @@ export function wordSheet(word, sentence, onClose, source = 'reading') {
           <button class="btn btn--ghost" data-close>${t('Close')}</button>
         </div>`);
       body.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => close()));
+      body.querySelector('[data-context]')?.addEventListener('click', () => load(true));
       body.querySelector('[data-add]')?.addEventListener('click', async (e) => {
         const btn = e.currentTarget;
         btn.disabled = true;
@@ -81,7 +85,7 @@ export function wordSheet(word, sentence, onClose, source = 'reading') {
         close();
       });
     } catch (err) {
-      renderError(body, err, load);
+      renderError(body, err, () => load(context));
     }
   };
   load();

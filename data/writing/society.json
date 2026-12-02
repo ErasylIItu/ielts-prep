@@ -1,0 +1,317 @@
+{
+ "theme": "Society",
+ "sets": {
+  "opinion": [
+   {
+    "prompt": "Many people believe that modern society relies too much on digital technology for daily communication, which weakens face-to-face social bonds. To what extent do you agree or disagree?",
+    "summaryRu": "Современное общество слишком сильно полагается на цифровые технологии в ущерб живому общению."
+   },
+   {
+    "prompt": "Some individuals think that traditional cultural practices and festivals are losing their relevance in our fast-paced globalized world and should not be financially supported by governments. To what extent do you agree or disagree?",
+    "summaryRu": "Традиционные культурные практики теряют актуальность, и государствам не следует их финансировать."
+   },
+   {
+    "prompt": "It is often argued that volunteer work should be a compulsory part of the curriculum for high school students. To what extent do you agree or disagree?",
+    "summaryRu": "Волонтерская работа должна стать обязательной частью школьной программы."
+   },
+   {
+    "prompt": "Some people believe that increasing the retirement age is the only fair way to solve the financial crises of state pension systems. To what extent do you agree or disagree?",
+    "summaryRu": "Увеличение пенсионного возраста — единственный справедливый способ решения финансовых проблем пенсионной системы."
+   },
+   {
+    "prompt": "In modern society, extreme sports and dangerous outdoor activities are becoming increasingly popular. Some feel that governments should ban such activities to protect public health and safety. To what extent do you agree or disagree?",
+    "summaryRu": "Правительства должны запретить экстремальные виды спорта ради защиты здоровья граждан."
+   },
+   {
+    "prompt": "Some argue that museums and art galleries should be completely free of charge so that everyone in society has equal access to culture. To what extent do you agree or disagree?",
+    "summaryRu": "Музеи и художественные галереи должны быть полностью бесплатными для обеспечения равного доступа к культуре."
+   },
+   {
+    "prompt": "Many believe that host countries should require all immigrants to adopt local cultural traditions and learn the native language fluently within their first year. To what extent do you agree or disagree?",
+    "summaryRu": "Иммигранты должны перенимать местные культурные традиции и учить язык в первый же год."
+   },
+   {
+    "prompt": "Some people think that lifelong learning in the workplace is primarily the responsibility of the employee rather than the employer. To what extent do you agree or disagree?",
+    "summaryRu": "Непрерывное обучение на рабочем месте — это личная ответственность сотрудника, а не работодателя."
+   },
+   {
+    "prompt": "It is sometimes suggested that large cities are becoming unlivable and that governments should offer financial incentives for people to move to rural areas. To what extent do you agree or disagree?",
+    "summaryRu": "Правительства должны стимулировать людей финансово переезжать из мегаполисов в сельскую местность."
+   },
+   {
+    "prompt": "Some believe that the rising consumption of fast food and processed meals is a purely personal choice and the government has no right to interfere. To what extent do you agree or disagree?",
+    "summaryRu": "Употребление фастфуда — личный выбор, и государство не должно в это вмешиваться."
+   },
+   {
+    "prompt": "Many people argue that competitive sports in schools create too much pressure for young people and should be replaced by non-competitive activities. To what extent do you agree or disagree?",
+    "summaryRu": "Соревновательный спорт в школах создает слишком сильное давление и его нужно заменить."
+   },
+   {
+    "prompt": "Some feel that modern architecture ruins the historic appearance of ancient cities and strict design laws should be enforced. To what extent do you agree or disagree?",
+    "summaryRu": "Современная архитектура портит исторический вид городов, поэтому нужны строгие правила дизайна."
+   },
+   {
+    "prompt": "It is often claimed that news organizations focus too much on negative and sensational events, harming the psychological well-being of society. To what extent do you agree or disagree?",
+    "summaryRu": "СМИ уделяют слишком много внимания негативным новостям, что вредит психологическому состоянию общества."
+   },
+   {
+    "prompt": "Some argue that public transport systems should be made entirely free for all citizens to reduce traffic congestion and pollution. To what extent do you agree or disagree?",
+    "summaryRu": "Общественный транспорт должен быть полностью бесплатным для снижения пробок и загрязнения."
+   },
+   {
+    "prompt": "Many people believe that unpaid internships exploit young job seekers and should be made illegal by governments. To what extent do you agree or disagree?",
+    "summaryRu": "Неоплачиваемые стажировки эксплуатируют молодежь, и их следует запретить на законодательном уровне."
+   }
+  ],
+  "discussion": [
+   {
+    "prompt": "Some people think that charity organizations should only help people in their own country, while others believe we have a moral obligation to support international causes. Discuss both views and give your opinion.",
+    "summaryRu": "Помогать ли только своей стране или поддерживать международные благотворительные инициативы?"
+   },
+   {
+    "prompt": "Some individuals argue that unpaid community service should be a mandatory punishment for minor crimes, whereas others believe traditional fines and short prison sentences are more effective. Discuss both views and give your opinion.",
+    "summaryRu": "Что эффективнее в качестве наказания за мелкие преступления: общественные работы или штрафы/тюрьма?"
+   },
+   {
+    "prompt": "Some people believe that urban planning should prioritize pedestrian zones and cycling lanes over lanes for private cars. Others argue that cars are essential for modern life and road infrastructure must accommodate them. Discuss both views and give your opinion.",
+    "summaryRu": "Приоритет пешеходных зон и велодорожек против развития инфраструктуры для личных автомобилей."
+   },
+   {
+    "prompt": "Some feel that economic growth is the most important indicator of a successful society, while others argue that citizen happiness and health should be prioritized. Discuss both views and give your opinion.",
+    "summaryRu": "Что важнее для успешного общества: экономический рост или уровень счастья и здоровья граждан?"
+   },
+   {
+    "prompt": "Some argue that elderly family members should live with their children and grandchildren in multi-generational households, whereas others think they are better cared for in specialized retirement facilities. Discuss both views and give your opinion.",
+    "summaryRu": "Где лучше жить пожилым людям: с семьей или в специализированных домах престарелых?"
+   },
+   {
+    "prompt": "Some people believe that cultural diversity brings many benefits to a society, while others think it can lead to social division and the loss of national identity. Discuss both views and give your opinion.",
+    "summaryRu": "Культурное разнообразие приносит пользу или ведет к разделению общества и потере идентичности?"
+   },
+   {
+    "prompt": "Some think that public funding should be heavily invested in space exploration programs, while others believe this money should be spent on solving immediate problems on Earth. Discuss both views and give your opinion.",
+    "summaryRu": "Стоит ли тратить государственные деньги на освоение космоса вместо решения проблем на Земле?"
+   },
+   {
+    "prompt": "Some people argue that workers should be able to choose their own working hours and locations, whereas employers believe that traditional office presence ensures better productivity. Discuss both views and give your opinion.",
+    "summaryRu": "Свободный график и удаленная работа против традиционного офисного присутствия."
+   },
+   {
+    "prompt": "Some believe that genetic modification of food crops is essential for feeding the growing global population, while others argue that it poses unknown health and environmental risks. Discuss both views and give your opinion.",
+    "summaryRu": "Генетическая модификация продуктов: спасение от голода или скрытые риски для здоровья и природы?"
+   },
+   {
+    "prompt": "Some people think that professional athletes are paid too much for what they do, while others argue that their high salaries are fully justified by their talent and short careers. Discuss both views and give your opinion.",
+    "summaryRu": "Получают ли профессиональные спортсмены слишком много денег или их зарплаты оправданы?"
+   },
+   {
+    "prompt": "Some argue that censorship in the media and online is necessary to protect public morality and safety, while others believe freedom of expression should be absolute. Discuss both views and give your opinion.",
+    "summaryRu": "Нужна ли цензура в СМИ и интернете для защиты морали или свобода слова должна быть абсолютной?"
+   },
+   {
+    "prompt": "Some feel that modern technologies make individuals more isolated from society, whereas others believe these tools connect people globally and foster strong communities. Discuss both views and give your opinion.",
+    "summaryRu": "Современные технологии изолируют людей или, наоборот, объединяют их в глобальное сообщество?"
+   },
+   {
+    "prompt": "Some people believe that higher education should be free for everyone, while others argue that students should pay for their tuition to value their education more. Discuss both views and give your opinion.",
+    "summaryRu": "Должно ли высшее образование быть бесплатным для всех или студенты должны платить за учебу?"
+   },
+   {
+    "prompt": "Some argue that heritage buildings should always be preserved, even if they block urban development, while others think modernization is more important for a growing city. Discuss both views and give your opinion.",
+    "summaryRu": "Сохранение исторических зданий против модернизации и развития городской инфраструктуры."
+   },
+   {
+    "prompt": "Some people think that animal testing for medical research is acceptable if it saves human lives, whereas others believe it is cruel and unnecessary. Discuss both views and give your opinion.",
+    "summaryRu": "Допустимо ли тестирование лекарств на животных ради спасения человеческих жизней?"
+   }
+  ],
+  "advantages": [
+   {
+    "prompt": "In many countries, more and more people are choosing to live alone rather than with family or roommates. What are the advantages and disadvantages of this social trend?",
+    "summaryRu": "Плюсы и минусы тенденции одиночного проживания людей."
+   },
+   {
+    "prompt": "The use of cash is rapidly decreasing as society moves towards a cashless system where all transactions are digital. Do the advantages of a cashless society outweigh the disadvantages?",
+    "summaryRu": "Преимущества и недостатки перехода к безналичному обществу."
+   },
+   {
+    "prompt": "With the rise of remote working, many employees choose to work from foreign countries while maintaining jobs in their homeland, a lifestyle known as digital nomadism. What are the advantages and disadvantages of this lifestyle?",
+    "summaryRu": "Плюсы и минусы образа жизни цифровых кочевников."
+   },
+   {
+    "prompt": "More companies are replacing human customer service representatives with artificial intelligence chatbots. Do the advantages of this development outweigh the disadvantages?",
+    "summaryRu": "Перевес преимуществ или недостатков замены живых сотрудников на ИИ-чат-ботов."
+   },
+   {
+    "prompt": "In some countries, governments require citizens to carry national identity cards at all times. What are the advantages and disadvantages of such a policy?",
+    "summaryRu": "Преимущества и недостатки обязательного ношения удостоверений личности."
+   },
+   {
+    "prompt": "Many urban areas are introducing congestion charges, requiring drivers to pay a fee to enter city centers. Do the advantages of this policy outweigh the disadvantages?",
+    "summaryRu": "Плюсы и минусы введения платы за въезд в центр города."
+   },
+   {
+    "prompt": "The trend of sharing economy platforms, such as car-sharing and apartment-sharing services, is growing rapidly in modern cities. What are the advantages and disadvantages of the sharing economy?",
+    "summaryRu": "Преимущества и недостатки экономики совместного потребления (шеринга)."
+   },
+   {
+    "prompt": "Some societies are moving towards a four-day working week while maintaining the same salary levels. Do the advantages of this working model outweigh the disadvantages?",
+    "summaryRu": "Плюсы и минусы перехода на четырехдневную рабочую неделю."
+   },
+   {
+    "prompt": "More schools and universities are offering online degree programs instead of traditional classroom learning. What are the advantages and disadvantages of online education systems?",
+    "summaryRu": "Преимущества и недостатки получения образования полностью онлайн."
+   },
+   {
+    "prompt": "In an effort to promote healthy eating habits, some governments have introduced heavy taxes on sugary drinks and junk food. Do the advantages of this measure outweigh the disadvantages?",
+    "summaryRu": "Плюсы и минусы введения налогов на вредную еду и газировку."
+   },
+   {
+    "prompt": "Many cities are expanding green spaces and converting old industrial zones into public parks. What are the advantages and disadvantages of creating more green areas in urban centers?",
+    "summaryRu": "Преимущества и недостатки создания зеленых зон в ущерб промышленным объектам."
+   },
+   {
+    "prompt": "The globalization of entertainment means that people around the world watch the same films and listen to the same music. Do the advantages of globalized culture outweigh the disadvantages?",
+    "summaryRu": "Плюсы и минусы глобализации развлекательной индустрии и культуры."
+   },
+   {
+    "prompt": "More individuals are choosing to record and share their daily lives on social media platforms for the public to see. What are the advantages and disadvantages of publicizing one's personal life?",
+    "summaryRu": "Преимущества и недостатки публичной демонстрации личной жизни в соцсетях."
+   },
+   {
+    "prompt": "Some countries rely heavily on foreign migrant workers to fill labor shortages in key industries. Do the advantages of employing foreign labor outweigh the disadvantages?",
+    "summaryRu": "Плюсы и минусы привлечения трудовых мигрантов для покрытия дефицита кадров."
+   },
+   {
+    "prompt": "In many modern workplaces, open-plan offices have replaced traditional private rooms. What are the advantages and disadvantages of working in an open-plan environment?",
+    "summaryRu": "Преимущества и недостатки работы в офисах открытого типа (open space)."
+   }
+  ],
+  "problem": [
+   {
+    "prompt": "In many developed countries, birth rates are declining rapidly, leading to aging populations. What are the causes of this trend, and what problems can it create for society?",
+    "summaryRu": "Причины снижения рождаемости и проблемы старения населения."
+   },
+   {
+    "prompt": "Traffic congestion in major cities is getting worse every year, causing severe delays and frustration for commuters. What are the causes of this issue, and what measures can be taken to solve it?",
+    "summaryRu": "Причины ухудшения ситуации с пробками в городах и пути их решения."
+   },
+   {
+    "prompt": "Consumerism is on the rise, with people buying more goods than they actually need and throwing them away quickly. What problems does this create, and how can society address this issue?",
+    "summaryRu": "Проблемы потребительства и способы борьбы с чрезмерными покупками."
+   },
+   {
+    "prompt": "In many parts of the world, young people are finding it increasingly difficult to buy their first home. What are the main causes of this housing crisis, and what solutions can governments implement?",
+    "summaryRu": "Причины жилищного кризиса для молодежи и возможные решения."
+   },
+   {
+    "prompt": "The mental health of teenagers and young adults has worsened significantly over the last decade. What are the primary causes of this problem, and what steps can be taken to improve youth mental health?",
+    "summaryRu": "Причины ухудшения психического здоровья молодежи и меры по его улучшению."
+   },
+   {
+    "prompt": "Food waste is a major problem in many modern societies, where households and supermarkets discard large amounts of edible food daily. Why does this happen, and what can be done to reduce food waste?",
+    "summaryRu": "Причины пищевых отходов и способы их сокращения."
+   },
+   {
+    "prompt": "Many traditional languages are dying out as younger generations switch to speaking global languages like English. What problems does the loss of languages cause, and how can endangered languages be protected?",
+    "summaryRu": "Проблемы исчезновения языков и способы их защиты."
+   },
+   {
+    "prompt": "Sedentary lifestyles are becoming more common, leading to a rise in obesity and related health conditions among citizens. What are the causes of this sedentary behavior, and how can society encourage people to be more active?",
+    "summaryRu": "Причины малоподвижного образа жизни и способы борьбы с ожирением."
+   },
+   {
+    "prompt": "The gap between the rich and the poor is widening in many countries around the globe. What problems does extreme wealth inequality cause for society, and what measures can governments take to reduce it?",
+    "summaryRu": "Проблемы имущественного неравенства и меры по его сокращению."
+   },
+   {
+    "prompt": "Crime rates in some urban neighborhoods are increasing, making residents feel unsafe in their own communities. What causes high urban crime rates, and how can public safety be restored?",
+    "summaryRu": "Причины роста преступности в городах и способы восстановления безопасности."
+   },
+   {
+    "prompt": "In many cities, the cost of living has risen much faster than average salaries, putting financial pressure on families. What are the effects of this trend, and what solutions can be introduced?",
+    "summaryRu": "Последствия опережающего роста стоимости жизни и пути решения проблемы."
+   },
+   {
+    "prompt": "Misinformation and fake news spread rapidly across social media platforms, influencing public opinion and elections. What problems does this create for society, and how can this issue be tackled?",
+    "summaryRu": "Проблемы распространения фейковых новостей и методы борьбы с ними."
+   },
+   {
+    "prompt": "Water scarcity is becoming a serious threat for numerous regions worldwide. What are the causes of water shortages, and what solutions can be implemented to conserve water resources?",
+    "summaryRu": "Причины дефицита воды и меры по ее сохранению."
+   },
+   {
+    "prompt": "The number of homeless people living on the streets of major cities is increasing. What are the main causes of homelessness, and what can governments and charities do to help?",
+    "summaryRu": "Причины бездомности и пути помощи со стороны государства и благотворителей."
+   },
+   {
+    "prompt": "Many rural communities are losing their population as young people move away to larger cities for better opportunities. What problems does this rural decline cause, and how can governments encourage people to stay?",
+    "summaryRu": "Проблемы оттока населения из сел в города и способы удержания молодежи."
+   }
+  ],
+  "twopart": [
+   {
+    "prompt": "Many people spend a significant amount of their free time watching television or streaming series. Why do people enjoy watching fiction so much, and what impact does this habit have on personal relationships?",
+    "summaryRu": "Почему люди любят смотреть сериалы и как это влияет на личные отношения?"
+   },
+   {
+    "prompt": "In some countries, public museums and art galleries charge admission fees, while in others they are free. Why should admission to cultural institutions be free, and how do they normally fund their operations?",
+    "summaryRu": "Почему посещение музеев должно быть бесплатным и как они финансируются?"
+   },
+   {
+    "prompt": "Shopping habits have changed dramatically, with online shopping becoming more popular than traditional shopping in physical stores. Why has online shopping become so popular, and what effect does it have on local store owners?",
+    "summaryRu": "Причины популярности интернет-шопинга и его влияние на владельцев местных магазинов."
+   },
+   {
+    "prompt": "In modern society, many individuals choose to live alone rather than with family members. What factors contribute to this lifestyle choice, and is this a positive or negative development for society?",
+    "summaryRu": "Факторы выбора одиночного проживания и оценка этого явления для общества."
+   },
+   {
+    "prompt": "People are living longer lives today due to advances in medicine and healthcare. Why is this increase in life expectancy occurring, and what challenges does an aging population present to the workforce?",
+    "summaryRu": "Причины увеличения продолжительности жизни и вызовы для рынка труда."
+   },
+   {
+    "prompt": "More and more people are adopting vegetarian or vegan diets for health or ethical reasons. Why are plant-based diets becoming so popular, and what can be the consequences for traditional farming industries?",
+    "summaryRu": "Причины популярности вегетарианства и последствия для традиционного сельского хозяйства."
+   },
+   {
+    "prompt": "The use of cash is declining rapidly in many countries, and digital payments are becoming the norm. Why is this transition happening, and what risks are associated with a cashless society?",
+    "summaryRu": "Почему происходит переход на безналичный расчет и какие риски с этим связаны?"
+   },
+   {
+    "prompt": "Many universities offer online degree programs alongside traditional on-campus courses. Why do students choose online degrees, and do these qualifications hold the same value in the job market?",
+    "summaryRu": "Почему студенты выбирают онлайн-дипломы и ценятся ли они работодателями так же?"
+   },
+   {
+    "prompt": "Public transport is heavily subsidized in some cities, while in others ticket prices cover the full cost of travel. Why do governments subsidize public transport, and what benefits does this bring to urban areas?",
+    "summaryRu": "Зачем государства субсидируют общественный транспорт и какую пользу это приносит городам?"
+   },
+   {
+    "prompt": "Many individuals move from smaller towns to large capital cities in search of better lives. What attracts people to big cities, and what are the main difficulties they face upon arrival?",
+    "summaryRu": "Что привлекает людей в мегаполисы и с какими трудностями они там сталкиваются?"
+   },
+   {
+    "prompt": "Advertising is everywhere in modern society, from billboards to social media feeds. Why do companies spend so much money on advertising, and does it actually make people buy things they do not need?",
+    "summaryRu": "Зачем компании тратят много денег на рекламу и заставляет ли она покупать ненужное?"
+   },
+   {
+    "prompt": "Some employees choose to work remotely from home rather than going to a traditional office. Why has remote working become so widespread, and how does it affect employee productivity and well-being?",
+    "summaryRu": "Причины распространения удаленной работы и ее влияние на продуктивность и самочувствие."
+   },
+   {
+    "prompt": "Volunteering for community projects has become a popular activity for many citizens. Why do people choose to give their time without getting paid, and how does volunteering benefit the local community?",
+    "summaryRu": "Почему люди занимаются бесплатным волонтерством и какова польза для сообщества?"
+   },
+   {
+    "prompt": "People are consuming more pre-packaged convenience foods than ever before. Why do people rely on convenience foods, and what are the long-term effects of this diet on public health?",
+    "summaryRu": "Почему люди полагаются на полуфабрикаты и каковы последствия для здоровья?"
+   },
+   {
+    "prompt": "Many individuals participate in extreme sports such as rock climbing, skydiving, and snowboarding. Why are people attracted to dangerous sports, and should governments restrict people from taking part in them?",
+    "summaryRu": "Почему людей привлекают опасные виды спорта и должны ли власти их ограничивать?"
+   }
+  ]
+ },
+ "model": "gemini-3.5-flash-lite",
+ "updated": "2026-12-01T12:15:35.700Z"
+}

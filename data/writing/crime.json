@@ -1,0 +1,313 @@
+{
+ "theme": "Crime",
+ "sets": {
+  "opinion": [
+   {
+    "prompt": "Some people believe that placing security cameras in all public spaces is the best way to reduce urban crime. To what extent do you agree or disagree?",
+    "summaryRu": "Являются ли камеры видеонаблюдения лучшим способом снижения уровня преступности в городах?"
+   },
+   {
+    "prompt": "Capital punishment should be reintroduced for all serious crimes because it deters potential offenders more effectively than long prison sentences. To what extent do you agree or disagree?",
+    "summaryRu": "Следует ли вернуть смертную казнь за тяжкие преступления как средство сдерживания?"
+   },
+   {
+    "prompt": "Community service is a much more effective punishment for young offenders than putting them in juvenile detention centres. To what extent do you agree or disagree?",
+    "summaryRu": "Эффективнее ли общественные работы для несовершеннолетних правонарушителей, чем заключение?"
+   },
+   {
+    "prompt": "The primary cause of rising crime rates in major cities is severe economic inequality rather than a lack of moral values. To what extent do you agree or disagree?",
+    "summaryRu": "Является ли экономическое неравенство главной причиной роста преступности в мегаполисах?"
+   },
+   {
+    "prompt": "Former prisoners who have completed their sentences should be granted the right to vote in all national elections. To what extent do you agree or disagree?",
+    "summaryRu": "Должны ли бывшие заключенные иметь право голоса на национальных выборах?"
+   },
+   {
+    "prompt": "Private security companies should take over routine police duties to save government funds and improve response times. To what extent do you agree or disagree?",
+    "summaryRu": "Стоит ли передать часть функций полиции частным охранным компаниям?"
+   },
+   {
+    "prompt": "The media should be legally prohibited from publishing graphic details of violent crimes to prevent copycat offences. To what extent do you agree or disagree?",
+    "summaryRu": "Нужно ли законодательно запретить СМИ публиковать детальные подробности жестоких преступлений?"
+   },
+   {
+    "prompt": "Investing heavily in early childhood education in disadvantaged areas is more effective at preventing future crime than hiring more police officers. To what extent do you agree or disagree?",
+    "summaryRu": "Эффективнее ли инвестиции в образование в неблагополучных районах для профилактики преступности, чем увеличение штата полиции?"
+   },
+   {
+    "prompt": "White-collar crimes, such as corporate fraud and tax evasion, should carry harsher prison sentences than violent street crimes because of their massive societal impact. To what extent do you agree or disagree?",
+    "summaryRu": "Должны ли экономические преступления наказываться строже, чем уличные?"
+   },
+   {
+    "prompt": "Allowing citizens to carry concealed weapons for self-defence leads to a safer society with lower rates of violent crime. To what extent do you agree or disagree?",
+    "summaryRu": "Делает ли ношение оружия гражданами для самообороны общество более безопасным?"
+   },
+   {
+    "prompt": "Prisons should focus exclusively on rehabilitation rather than punishment to successfully lower repeat-offence rates. To what extent do you agree or disagree?",
+    "summaryRu": "Должны ли тюрьмы фокусироваться исключительно на реабилитации, а не на наказании?"
+   },
+   {
+    "prompt": "Online scams and cybercrime are now a greater threat to global stability than traditional transnational organized crime. To what extent do you agree or disagree?",
+    "summaryRu": "Представляют ли киберпреступления большую угрозу стабильности, чем традиционная организованная преступность?"
+   },
+   {
+    "prompt": "Parents should be held legally and financially accountable for crimes committed by their minor children. To what extent do you agree or disagree?",
+    "summaryRu": "Должны ли родители нести юридическую ответственность за преступления несовершеннолетних детей?"
+   },
+   {
+    "prompt": "Using advanced artificial intelligence for predictive policing infringes too much on civil liberties and privacy rights. To what extent do you agree or disagree?",
+    "summaryRu": "Нарушает ли использование ИИ для прогнозирования преступлений гражданские свободы?"
+   },
+   {
+    "prompt": "Governments should offer financial incentives to high-risk neighborhoods to encourage local residents to form community watch programs. To what extent do you agree or disagree?",
+    "summaryRu": "Должны ли власти финансово стимулировать создание программ соседского надзора в опасных районах?"
+   }
+  ],
+  "discussion": [
+   {
+    "prompt": "Some people think that criminals should be rehabilitated through education and vocational training, while others believe that the main purpose of prison should be strict punishment. Discuss both views and give your opinion.",
+    "summaryRu": "Что должно быть главной целью тюрем: реабилитация через обучение или строгое наказание?"
+   },
+   {
+    "prompt": "Some believe that juvenile offenders should be tried and punished in adult courts, while others argue they need a completely separate legal system. Discuss both views and give your opinion.",
+    "summaryRu": "Нужно ли судить несовершеннолетних правонарушителей по законам для взрослых?"
+   },
+   {
+    "prompt": "Some argue that surveillance cameras violate personal privacy and should be banned in public streets, whereas others think they are essential for preventing crime. Discuss both views and give your opinion.",
+    "summaryRu": "Нарушают ли камеры наблюдения конфиденциальность или они необходимы для безопасности?"
+   },
+   {
+    "prompt": "Some people think that the police should be routinely armed with firearms, while others believe that a disarmed police force creates a safer community. Discuss both views and give your opinion.",
+    "summaryRu": "Должны ли все полицейские постоянно носить огнестрельное оружие?"
+   },
+   {
+    "prompt": "Some argue that harsher legal penalties are the most effective deterrent against crime, while others believe that addressing root social causes is more important. Discuss both views and give your opinion.",
+    "summaryRu": "Что эффективнее против преступности: ужесточение наказаний или устранение социальных причин?"
+   },
+   {
+    "prompt": "Some maintain that computer hackers should serve long prison terms regardless of their age, while others suggest using their skills to improve cybersecurity instead. Discuss both views and give your opinion.",
+    "summaryRu": "Как следует поступать с хакерами: сажать в тюрьму надолго или использовать их навыки на благо?"
+   },
+   {
+    "prompt": "Some believe that drug addiction should be treated as a criminal offense, whereas others argue it is a public health issue that requires medical intervention. Discuss both views and give your opinion.",
+    "summaryRu": "Является ли наркомания уголовным преступлением или проблемой общественного здравоохранения?"
+   },
+   {
+    "prompt": "Some people argue that violent video games and movies inspire real-world aggression and crime, while others claim they provide a harmless outlet for stress. Discuss both views and give your opinion.",
+    "summaryRu": "Провоцируют ли жестокие видеоигры реальные преступления или служат безопасной разрядкой?"
+   },
+   {
+    "prompt": "Some think that prison conditions should be harsh to deter potential lawbreakers, while others believe that humane living conditions help reduce repeat offenses. Discuss both views and give your opinion.",
+    "summaryRu": "Должны ли условия в тюрьмах быть суровыми или гуманными для снижения рецидивов?"
+   },
+   {
+    "prompt": "Some believe that private corporations should manage correctional facilities to reduce public spending, while others argue that justice should remain strictly a government responsibility. Discuss both views and give your opinion.",
+    "summaryRu": "Стоит ли передать управление исправительными учреждениями частным компаниям?"
+   },
+   {
+    "prompt": "Some people argue that reporting on crime by news agencies creates unnecessary panic and encourages imitation, while others believe the public has a right to know. Discuss both views and give your opinion.",
+    "summaryRu": "Нужно ли ограничить освещение преступлений в новостях ради предотвращения паники и подражания?"
+   },
+   {
+    "prompt": "Some maintain that electronic tagging and house arrest are superior to imprisonment for non-violent crimes, whereas others argue this is too lenient. Discuss both views and give your opinion.",
+    "summaryRu": "Эффективны ли электронные браслеты и домашний арест как замена тюремному заключению?"
+   },
+   {
+    "prompt": "Some argue that individuals who commit petty crimes to feed their families should be pardoned, while others believe that law must be applied equally without exceptions. Discuss both views and give your opinion.",
+    "summaryRu": "Следует ли делать исключения для тех, кто совершил мелкую кражу из-за бедности?"
+   },
+   {
+    "prompt": "Some think that security checks at airports and train stations are an unacceptable intrusion into personal life, while others see them as vital for counter-terrorism. Discuss both views and give your opinion.",
+    "summaryRu": "Являются ли строгие проверки в транспорте вторжением в личную жизнь или мерой безопасности?"
+   },
+   {
+    "prompt": "Some believe that moral education in schools is more effective at preventing juvenile delinquency than police intervention, while others disagree. Discuss both views and give your opinion.",
+    "summaryRu": "Что эффективнее против детской преступности в школах: уроки морали или полицейское вмешательство?"
+   }
+  ],
+  "advantages": [
+   {
+    "prompt": "In many countries, police forces are increasingly using facial recognition technology in public spaces. What are the advantages and disadvantages of this development?",
+    "summaryRu": "Каковы плюсы и минусы использования полицией технологии распознавания лиц в общественных местах?"
+   },
+   {
+    "prompt": "Some governments outsource prison management and security operations to private profit-making companies. Do the advantages of private prisons outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли преимущества частных тюрем их недостатки?"
+   },
+   {
+    "prompt": "Many neighborhoods now employ private security guards to patrol residential areas instead of relying solely on the municipal police. What are the advantages and disadvantages of this trend?",
+    "summaryRu": "Каковы плюсы и минусы найма частной охраны жителями районов вместо патрулей полиции?"
+   },
+   {
+    "prompt": "Governments are increasingly relying on big data and algorithms to predict where crimes are likely to happen. Do the advantages of predictive policing outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли плюсы алгоритмов прогнозирования преступности их минусы?"
+   },
+   {
+    "prompt": "To combat financial crimes, many countries are moving towards a cashless society where all transactions are digitally monitored. What are the advantages and disadvantages of eliminating cash?",
+    "summaryRu": "Каковы достоинства и недостатки перехода к безналичному обществу для борьбы с преступностью?"
+   },
+   {
+    "prompt": "Some judicial systems allow televised trials so that the public can observe courtroom proceedings directly. Do the advantages of broadcasting trials outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли плюсы телетрансляций судебных процессов их минусы?"
+   },
+   {
+    "prompt": "Many cities use automated speed and traffic light cameras rather than traffic police officers to enforce road laws. What are the advantages and disadvantages of this system?",
+    "summaryRu": "Каковы преимущества и недостатки автоматических дорожных камер по сравнению с инспекторами?"
+   },
+   {
+    "prompt": "Some countries require all citizens to carry national identity cards at all times to help law enforcement verify identities. Do the advantages of mandatory ID cards outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли плюсы обязательного ношения удостоверений личности их минусы?"
+   },
+   {
+    "prompt": "Prison authorities are increasingly allowing inmates to access online educational programs and communicate via video calls. What are the advantages and disadvantages of digital access for prisoners?",
+    "summaryRu": "Каковы плюсы и минусы доступа заключенных к цифровым технологиям и образованию онлайн?"
+   },
+   {
+    "prompt": "Some legal frameworks allow criminal cases to be settled through community mediation and financial compensation rather than traditional trials. Do the advantages of alternative dispute resolution outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли преимущества медиации и компенсации вне суда их недостатки?"
+   },
+   {
+    "prompt": "Law enforcement agencies frequently use undercover informants and secret agents to infiltrate criminal organizations. What are the advantages and disadvantages of relying on informants?",
+    "summaryRu": "Каковы плюсы и минусы использования тайных информаторов и агентов под прикрытием?"
+   },
+   {
+    "prompt": "Property owners are increasingly installing smart home security systems that automatically notify law enforcement during break-ins. Do the advantages of smart security systems outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли плюсы систем умной безопасности для домов их минусы?"
+   },
+   {
+    "prompt": "Some cities enforce strict curfews for teenagers under sixteen to curb youth crime and gang activity. What are the advantages and disadvantages of curfews for minors?",
+    "summaryRu": "Каковы достоинства и недостатки комендантского часа для несовершеннолетних?"
+   },
+   {
+    "prompt": "Police departments now frequently use social media platforms to ask the public for help in solving active investigations. Do the advantages of social media in police work outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли плюсы использования полицией соцсетей для расследований их минусы?"
+   },
+   {
+    "prompt": "In some jurisdictions, non-violent offenders are given community-based sentences instead of going to prison. What are the advantages and disadvantages of replacing prison with community work?",
+    "summaryRu": "Каковы плюсы и минусы замены тюремного заключения исправительными работами?"
+   }
+  ],
+  "problem": [
+   {
+    "prompt": "In many metropolitan areas, youth gang violence is becoming an increasingly serious problem. What are the main causes of this issue, and what measures can be taken to address it?",
+    "summaryRu": "Каковы причины молодежного бандитизма в городах и как с ним бороться?"
+   },
+   {
+    "prompt": "Cybercrime and online financial scams are growing rapidly, affecting millions of internet users worldwide. Why is this happening, and what solutions can governments and tech companies implement?",
+    "summaryRu": "Почему растет число киберпреступлений и как государства и IT-компании могут это остановить?"
+   },
+   {
+    "prompt": "The rate of recidivism—former prisoners committing new crimes after release—remains very high in many nations. What factors cause this trend, and how can it be reduced?",
+    "summaryRu": "Каковы причины высокого уровня рецидивов среди бывших заключенных и как его снизить?"
+   },
+   {
+    "prompt": "White-collar crimes, such as corruption and corporate fraud, cause massive financial damage to economies. What causes individuals to commit these crimes, and how can authorities tackle them effectively?",
+    "summaryRu": "Почему совершаются экономические преступления и как власти могут с ними бороться?"
+   },
+   {
+    "prompt": "Drug trafficking and substance abuse continue to destabilize local communities in various parts of the world. What are the primary causes of this crisis, and what solutions can be introduced?",
+    "summaryRu": "Каковы причины наркоторговли и злоупотребления наркотиками и какие меры могут помочь?"
+   },
+   {
+    "prompt": "In many cities, petty crimes like pickpocketing and vandalism are on the rise, making public spaces feel unsafe. What causes this problem, and what steps can local authorities take?",
+    "summaryRu": "Что вызывает рост мелких преступлений и вандализма в городах и как это исправить?"
+   },
+   {
+    "prompt": "The illegal trade in endangered wildlife and animal parts generates billions of dollars globally. What drives this illegal market, and what measures can be adopted to stop it?",
+    "summaryRu": "Что подпитывает незаконную торговлю редкими животными и как ее остановить?"
+   },
+   {
+    "prompt": "Domestic violence remains a hidden crime that is notoriously difficult to prevent and prosecute. What are the main causes of domestic abuse, and how can society better protect victims?",
+    "summaryRu": "Каковы причины домашнего насилия и как общество может защитить жертв?"
+   },
+   {
+    "prompt": "Car theft and vehicle break-ins are frequent problems in many modern urban centers. Why do these offenses occur so often, and what solutions can vehicle owners and police implement?",
+    "summaryRu": "Почему угоны машин стали массовой проблемой и как владельцы и полиция могут защитить авто?"
+   },
+   {
+    "prompt": "Illegal immigration networks and human smuggling operations pose a major challenge for border security worldwide. What causes people to rely on smugglers, and how can governments solve this issue?",
+    "summaryRu": "Почему люди обращаются к контрабандистам людей и как государства могут решить эту проблему?"
+   },
+   {
+    "prompt": "Shoplifting and retail theft have increased significantly, causing heavy losses for local businesses. What are the underlying causes of this crime wave, and how can merchants and police respond?",
+    "summaryRu": "Каковы причины роста краж в магазинах и как торговцы и полиция могут на это ответить?"
+   },
+   {
+    "prompt": "The illegal possession and use of unregistered firearms contribute to high rates of violent crime in certain regions. What leads to the spread of illegal weapons, and what measures can reduce this threat?",
+    "summaryRu": "Что ведет к распространению нелегального оружия и как снизить эту угрозу?"
+   },
+   {
+    "prompt": "Vandalism of public property, such as parks and public transport, costs taxpayers millions each year. What causes people to destroy public spaces, and how can communities address this behavior?",
+    "summaryRu": "Почему люди портят общественное имущество и как бороться с вандализмом?"
+   },
+   {
+    "prompt": "Arson and intentional property destruction create severe risks for communities and businesses. What motivates individuals to commit arson, and what preventive measures can be put in place?",
+    "summaryRu": "Что движет поджигателями и какие профилактические меры можно принять против поджогов?"
+   }
+  ],
+  "twopart": [
+   {
+    "prompt": "Many people believe that keeping criminals in prison is the only way to keep society safe. Is imprisonment always the best solution, and what alternative punishments could be effective?",
+    "summaryRu": "Всегда ли тюремное заключение - лучшее решение и какие альтернативные наказания эффективны?"
+   },
+   {
+    "prompt": "Crime rates are often linked to poverty and lack of employment opportunities. Why do economic hardships lead people to commit crimes, and how can governments create better opportunities?",
+    "summaryRu": "Почему экономические трудности толкают людей на преступления и как власти могут помочь?"
+   },
+   {
+    "prompt": "Modern technology has created entirely new types of crimes that are difficult to investigate. What are these crimes, and how can law enforcement agencies adapt to fight them?",
+    "summaryRu": "Какие новые преступления породили технологии и как полиция может с ними бороться?"
+   },
+   {
+    "prompt": "In some countries, prison populations are growing rapidly, leading to overcrowded facilities. Why are more people being sent to prison, and what are the consequences for society?",
+    "summaryRu": "Почему растет число заключенных в тюрьмах и каковы последствия переполненности?"
+   },
+   {
+    "prompt": "Many citizens are taking personal security into their own measures by installing expensive alarm systems and hiring private guards. Why is public trust in police protection declining, and what are the effects of this trend?",
+    "summaryRu": "Почему падает доверие людей к полиции и каковы последствия найма частной охраны?"
+   },
+   {
+    "prompt": "The legal age of criminal responsibility varies significantly from country to country. At what age should a person be held legally accountable for a crime, and why?",
+    "summaryRu": "С какого возраста человек должен нести уголовную ответственность и почему?"
+   },
+   {
+    "prompt": "Some individuals commit crimes repeatedly despite serving multiple prison sentences. Why do some offenders fail to reform, and what support systems do they need after release?",
+    "summaryRu": "Почему некоторые заключенные совершают новые преступления и какая поддержка им нужна после выхода?"
+   },
+   {
+    "prompt": "The media often sensationalizes violent crimes, dedicating hours of broadcast time to high-profile cases. Why do media outlets focus heavily on crime stories, and how does this affect public perception?",
+    "summaryRu": "Почему СМИ так много внимания уделяют криминалу и как это влияет на общество?"
+   },
+   {
+    "prompt": "Governments spend vast amounts of taxpayer money on maintaining law enforcement and correctional systems. How is this money allocated, and should more funds be spent on crime prevention instead?",
+    "summaryRu": "Как распределяются бюджетные средства на полицию и тюрьмы и стоит ли больше тратить на профилактику?"
+   },
+   {
+    "prompt": "Corruption within government institutions can severely undermine public trust and economic growth. How does institutional corruption affect everyday citizens, and how can it be eradicated?",
+    "summaryRu": "Как коррупция во власти влияет на граждан и как ее можно искоренить?"
+   },
+   {
+    "prompt": "Sports hooliganism and violence at major sporting events remain persistent issues for organizers. What causes fans to become violent during games, and how can stadiums ensure better safety?",
+    "summaryRu": "Что вызывает насилие футбольных фанатов и как стадионы могут обеспечить безопасность?"
+   },
+   {
+    "prompt": "Many young people drop out of school and later become involved in criminal activities. What connection exists between leaving school early and crime, and how can schools keep students engaged?",
+    "summaryRu": "Какова связь между брошенной учебой и преступностью и как школы могут удержать подростков?"
+   },
+   {
+    "prompt": "Counterfeit goods, ranging from designer clothes to fake medicines, are widely sold around the world. Why do consumers buy counterfeit products, and what dangers do these items pose?",
+    "summaryRu": "Почему люди покупают поддельные товары и какую опасность они представляют?"
+   },
+   {
+    "prompt": "Globalized organized crime networks operate across international borders, making them difficult to stop. How do these transnational syndicates operate, and what international cooperation is required to defeat them?",
+    "summaryRu": "Как работают международные синдикаты и какое сотрудничество нужно для победы над ними?"
+   },
+   {
+    "prompt": "The concept of restorative justice focuses on repairing the harm caused by criminal behavior through meetings between victims and offenders. How does this process work, and what are its main benefits?",
+    "summaryRu": "Как работает концепция восстановительного правосудия и каковы ее основные преимущества?"
+   }
+  ]
+ },
+ "model": "gemini-3.5-flash-lite",
+ "updated": "2026-12-01T12:16:15.463Z"
+}

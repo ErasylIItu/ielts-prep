@@ -1,0 +1,313 @@
+{
+ "theme": "Education",
+ "sets": {
+  "opinion": [
+   {
+    "prompt": "Some people believe that university education should be completely free for everyone. To what extent do you agree or disagree?",
+    "summaryRu": "Вы согласны с тем, что высшее образование должно быть бесплатным для всех?"
+   },
+   {
+    "prompt": "Studying arts and philosophy is a waste of public money compared to practical scientific subjects. To what extent do you agree or disagree?",
+    "summaryRu": "Является ли изучение гуманитарных наук пустой тратой денег по сравнению с точными науками?"
+   },
+   {
+    "prompt": "Online learning will completely replace traditional classrooms within the next decade. To what extent do you agree or disagree?",
+    "summaryRu": "Заменит ли полностью онлайн-обучение традиционные классы в следующем десятилетии?"
+   },
+   {
+    "prompt": "Children should start formal education at the age of four to give them a better start in life. To what extent do you agree or disagree?",
+    "summaryRu": "Стоит ли детям начинать формальное обучение в возрасте четырех лет?"
+   },
+   {
+    "prompt": "Passing school exams is a better indicator of future success than participating in extracurricular activities. To what extent do you agree or disagree?",
+    "summaryRu": "Являются ли школьные экзамены лучшим показателем успеха, чем внеклассные занятия?"
+   },
+   {
+    "prompt": "All students should be required to learn a foreign language from their very first year in primary school. To what extent do you agree or disagree?",
+    "summaryRu": "Должны ли все ученики изучать иностранный язык с первого года начальной школы?"
+   },
+   {
+    "prompt": "The pressure to achieve high academic grades harms the mental health of teenagers. To what extent do you agree or disagree?",
+    "summaryRu": "Наносит ли давление из-за высоких оценок вред психическому здоровью подростков?"
+   },
+   {
+    "prompt": "Teachers are more influential in a child's personal development than parents are. To what extent do you agree or disagree?",
+    "summaryRu": "Имеют ли учителя большее влияние на развитие ребенка, чем родители?"
+   },
+   {
+    "prompt": "Schools should focus strictly on academic subjects and leave moral values to families. To what extent do you agree or disagree?",
+    "summaryRu": "Должны ли школы фокусироваться только на академических предметах?"
+   },
+   {
+    "prompt": "Distance learning reduces the quality of social interaction among young people. To what extent do you agree or disagree?",
+    "summaryRu": "Снижает ли дистанционное обучение качество социального общения среди молодежи?"
+   },
+   {
+    "prompt": "Governments should invest more in vocational training rather than traditional university degrees. To what extent do you agree or disagree?",
+    "summaryRu": "Стоит ли правительству инвестировать в профессиональное обучение вместо университетов?"
+   },
+   {
+    "prompt": "Standardised testing is the only fair way to measure student performance. To what extent do you agree or disagree?",
+    "summaryRu": "Является ли стандартизированное тестирование единственным справедливым способом оценки?"
+   },
+   {
+    "prompt": "University students should choose their main subjects based on personal interest rather than job market demand. To what extent do you agree or disagree?",
+    "summaryRu": "Стоит ли выбирать специальность в вузе по интересам, а не по спросу на рынке труда?"
+   },
+   {
+    "prompt": "Physical education should be optional in secondary schools for older teenagers. To what extent do you agree or disagree?",
+    "summaryRu": "Должна ли физкультура быть факультативной для старшеклассников?"
+   },
+   {
+    "prompt": "Private schools provide a significantly better standard of education than public schools. To what extent do you agree or disagree?",
+    "summaryRu": "Обеспечивают ли частные школы лучший уровень образования, чем государственные?"
+   }
+  ],
+  "discussion": [
+   {
+    "prompt": "Some people think that computers will eventually replace teachers in the classroom. Others believe that human teachers are irreplaceable. Discuss both views and give your opinion.",
+    "summaryRu": "Заменят ли компьютеры учителей или живой преподаватель незаменим?"
+   },
+   {
+    "prompt": "Some argue that uniforms in schools improve discipline and equality. Others feel that they restrict personal expression and creativity. Discuss both views and give your opinion.",
+    "summaryRu": "Улучшает ли школьная форма дисциплину или она ограничивает самовыражение?"
+   },
+   {
+    "prompt": "Some believe that children should have no homework until they reach secondary school. Others think homework is essential for academic progress. Discuss both views and give your opinion.",
+    "summaryRu": "Нужна ли домашняя работа младшеклассникам для успешной учебы?"
+   },
+   {
+    "prompt": "Some people think that universities should only admit the brightest students based on entrance exams. Others believe higher education should be accessible to everyone. Discuss both views and give your opinion.",
+    "summaryRu": "Должен ли университет быть доступен всем или только лучшим по результатам экзаменов?"
+   },
+   {
+    "prompt": "Some argue that studying history is a waste of time in the modern digital era. Others think it is crucial for understanding current global issues. Discuss both views and give your opinion.",
+    "summaryRu": "Является ли изучение истории пустой тратой времени в цифровую эпоху?"
+   },
+   {
+    "prompt": "Some feel that competitive sports in schools create unnecessary stress for pupils. Others claim they build character and teamwork. Discuss both views and give your opinion.",
+    "summaryRu": "Создают ли школьные состязания стресс или они развивают командный дух?"
+   },
+   {
+    "prompt": "Some believe that students benefit more from studying alone at home. Others argue that group study is much more effective. Discuss both views and give your opinion.",
+    "summaryRu": "Что эффективнее для студентов: учеба в одиночку или в группе?"
+   },
+   {
+    "prompt": "Some argue that foreign language learning should start in kindergarten. Others believe it is better to wait until primary school. Discuss both views and give your opinion.",
+    "summaryRu": "Когда лучше начинать учить иностранный язык: в детском саду или в школе?"
+   },
+   {
+    "prompt": "Some think that continuous assessment throughout the year is better than a final exam. Others prefer the traditional final exam system. Discuss both views and give your opinion.",
+    "summaryRu": "Что лучше для оценки знаний: постоянный контроль или один итоговый экзамен?"
+   },
+   {
+    "prompt": "Some argue that children should choose what they want to study at school. Others believe the curriculum should be strictly set by experts. Discuss both views and give your opinion.",
+    "summaryRu": "Должны ли дети сами выбирать школьные предметы или учебный план должен быть строгим?"
+   },
+   {
+    "prompt": "Some people believe that gap years between school and university are a waste of valuable time. Others think they offer useful life experience. Discuss both views and give your opinion.",
+    "summaryRu": "Полезен ли перерыв в учебе на один год перед поступлением в университет?"
+   },
+   {
+    "prompt": "Some think that creativity subjects like music and art are just as important as math and science. Others argue they are secondary. Discuss both views and give your opinion.",
+    "summaryRu": "Равны ли по важности творческие предметы и точные науки?"
+   },
+   {
+    "prompt": "Some argue that financial rewards motivate students to study harder. Others believe it ruins the intrinsic joy of learning. Discuss both views and give your opinion.",
+    "summaryRu": "Мотивируют ли денежные награды студентов или они портят радость от учебы?"
+   },
+   {
+    "prompt": "Some believe that single-sex schools lead to better academic results. Others argue that coeducational schools prepare students better for real life. Discuss both views and give your opinion.",
+    "summaryRu": "Что лучше: раздельное обучение или совместное для подготовки к реальной жизни?"
+   },
+   {
+    "prompt": "Some argue that universities should focus purely on academic research rather than practical job training. Others disagree. Discuss both views and give your opinion.",
+    "summaryRu": "Должен ли университет фокусироваться на научных исследованиях или на подготовке кадров?"
+   }
+  ],
+  "advantages": [
+   {
+    "prompt": "More and more students are taking online university degree courses instead of attending campus lectures. What are the advantages and disadvantages of this trend?",
+    "summaryRu": "Каковы плюсы и минусы получения диплома онлайн вместо учебы на кампусе?"
+   },
+   {
+    "prompt": "Some high school students take a year off to work or travel before entering university. What are the advantages and disadvantages of this decision?",
+    "summaryRu": "Каковы плюсы и минусы годового перерыва перед университетом?"
+   },
+   {
+    "prompt": "Many schools now allow students to use tablets and smartphones during lessons instead of traditional books. Do the advantages outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли плюсы использования гаджетов на уроках их минусы?"
+   },
+   {
+    "prompt": "In some countries, children are homeschooled by their parents rather than going to a conventional school. What are the advantages and disadvantages of homeschooling?",
+    "summaryRu": "Каковы плюсы и минусы домашнего обучения вместо обычной школы?"
+   },
+   {
+    "prompt": "Universities are increasingly offering specialized professional courses rather than broad general education. Do the advantages outweigh the disadvantages?",
+    "summaryRu": "Преобладают ли преимущества узких профессиональных курсов над широким образованием?"
+   },
+   {
+    "prompt": "Some education systems group students by their academic ability rather than their age. What are the advantages and disadvantages of this system?",
+    "summaryRu": "Каковы плюсы и минусы группировки учеников по способностям, а не по возрасту?"
+   },
+   {
+    "prompt": "More students are choosing to study abroad in foreign universities. Do the advantages of studying abroad outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли плюсы учебы за рубежом ее недостатки?"
+   },
+   {
+    "prompt": "Schools are increasingly relying on corporate sponsorship and advertising to fund their facilities. What are the advantages and disadvantages of this?",
+    "summaryRu": "Каковы плюсы и минусы корпоративного спонсорства в школах?"
+   },
+   {
+    "prompt": "Some institutions have introduced shorter working and studying weeks with longer daily sessions. Do the advantages outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли плюсы сокращенной учебной недели ее минусы?"
+   },
+   {
+    "prompt": "Many students work part-time while studying at university. What are the advantages and disadvantages of combining work and study?",
+    "summaryRu": "Каковы плюсы и минусы совмещения учебы в университете и работы?"
+   },
+   {
+    "prompt": "Some educational programs let students skip grades if they pass accelerated tests. Do the advantages outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли преимущества досрочного перевода одаренных детей в следующий класс их недостатки?"
+   },
+   {
+    "prompt": "Children are starting formal academic education at a much younger age nowadays. What are the advantages and disadvantages of early schooling?",
+    "summaryRu": "Каковы плюсы и минусы раннего начала академического обучения?"
+   },
+   {
+    "prompt": "Some schools implement strict uniform policies to control student appearance. Do the advantages outweigh the disadvantages of school uniforms?",
+    "summaryRu": "Перевешивают ли плюсы школьной формы ее минусы?"
+   },
+   {
+    "prompt": "Large lecture halls are being replaced by smaller, interactive seminar groups in higher education. What are the advantages and disadvantages?",
+    "summaryRu": "Каковы плюсы и минусы замены больших лекций небольшими интерактивными семинарами?"
+   },
+   {
+    "prompt": "More schools are introducing compulsory community service as part of the graduation requirements. Do the advantages outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли плюсы обязательной общественной работы ее минусы?"
+   }
+  ],
+  "problem": [
+   {
+    "prompt": "In many countries, young people are losing interest in studying science subjects at university. What are the causes of this trend and what solutions can be implemented?",
+    "summaryRu": "Каковы причины падения интереса к науке у молодежи и как это исправить?"
+   },
+   {
+    "prompt": "Bullying and cyberbullying are growing problems in modern schools. What are the effects of this issue on students and what measures can be taken to tackle it?",
+    "summaryRu": "Каковы последствия буллинга в школах и какие меры можно принять?"
+   },
+   {
+    "prompt": "In some regions, schools lack qualified teachers, especially in rural areas. What causes this shortage and how can governments solve it?",
+    "summaryRu": "Почему возникает нехватка квалифицированных учителей и как ее решить?"
+   },
+   {
+    "prompt": "Many university graduates cannot find jobs related to their degrees. What are the reasons behind this issue and what solutions are available?",
+    "summaryRu": "Почему выпускники не могут найти работу по специальности и что с этим делать?"
+   },
+   {
+    "prompt": "Student stress levels and anxiety regarding exams are increasing rapidly. What are the causes of this problem and what can be done to reduce it?",
+    "summaryRu": "Каковы причины роста стресса у студентов из-за экзаменов и как помочь?"
+   },
+   {
+    "prompt": "School dropout rates are rising in many developed countries. What problems does this cause for society and how can it be addressed?",
+    "summaryRu": "Какие проблемы создает отсев из школ и как снизить этот показатель?"
+   },
+   {
+    "prompt": "Many children spend too much time on digital screens instead of reading books. What are the effects of this trend and what solutions can be offered?",
+    "summaryRu": "Каковы последствия увлечения гаджетами вместо чтения и как это исправить?"
+   },
+   {
+    "prompt": "University tuition fees are becoming too expensive for average families. What problems does this create and what measures can governments take?",
+    "summaryRu": "Какие проблемы создает высокая плата за университет и что делать правительству?"
+   },
+   {
+    "prompt": "Poor diet and lack of exercise among school children are leading to health issues. What are the causes and what solutions can schools introduce?",
+    "summaryRu": "Каковы причины ухудшения здоровья школьников и какие меры могут принять школы?"
+   },
+   {
+    "prompt": "The quality of education in state schools is declining compared to private ones. What causes this disparity and how can it be resolved?",
+    "summaryRu": "Почему государственное образование уступает частному и как сократить разрыв?"
+   },
+   {
+    "prompt": "Plagiarism and cheating using advanced technology are major issues in universities. What problems does this cause and how can academic integrity be restored?",
+    "summaryRu": "Каковы проблемы плагиата с использованием технологий и как восстановить честность?"
+   },
+   {
+    "prompt": "Adult literacy rates remain low in several developing nations. What are the effects of this issue on economic growth and what solutions can be applied?",
+    "summaryRu": "Как неграмотность взрослых влияет на экономику и какие решения возможны?"
+   },
+   {
+    "prompt": "There is a significant gender imbalance in certain academic fields, such as engineering. What causes this and how can it be corrected?",
+    "summaryRu": "Каковы причины гендерного дисбаланса в технических науках и как его исправить?"
+   },
+   {
+    "prompt": "Many schools suffer from overcrowded classrooms that hinder effective learning. What problems does this cause and what are the solutions?",
+    "summaryRu": "Какие проблемы создают переполненные классы и каковы пути решения?"
+   }
+  ],
+  "twopart": [
+   {
+    "prompt": "Why do some students choose to study abroad instead of staying in their home country? What challenges do these international students typically face?",
+    "summaryRu": "Почему студенты учатся за рубежом и с какими трудностями они сталкиваются?"
+   },
+   {
+    "prompt": "What makes a good teacher in the modern educational environment? How can schools ensure that all their teaching staff maintain these qualities?",
+    "summaryRu": "Каким должен быть хороший учитель и как школа может это поддержать?"
+   },
+   {
+    "prompt": "Why is lifelong learning becoming increasingly important for adults today? How can people fit learning into their busy working schedules?",
+    "summaryRu": "Почему обучение на протяжении всей жизни важно и как совмещать его с работой?"
+   },
+   {
+    "prompt": "What factors influence a teenager's choice of career path? Should parents have the final say in what their children study?",
+    "summaryRu": "Что влияет на выбор карьеры подростка и должны ли родители решать за них?"
+   },
+   {
+    "prompt": "How important is it for schools to teach practical life skills rather than just academic theory? What specific skills should be included in the curriculum?",
+    "summaryRu": "Насколько важны практические навыки в школе и какие именно нужны?"
+   },
+   {
+    "prompt": "Why do some children lose motivation to learn as they get older? How can teachers and parents restore their enthusiasm for education?",
+    "summaryRu": "Почему школьники теряют мотивацию и как вернуть им интерес к учебе?"
+   },
+   {
+    "prompt": "What role do extracurricular activities play in a student's personal development? Should they be mandatory for all pupils?",
+    "summaryRu": "Какова роль внеклассных занятий и должны ли они быть обязательными?"
+   },
+   {
+    "prompt": "Why do some universities focus more on theoretical research than practical skills? Is this approach beneficial for the economy?",
+    "summaryRu": "Почему вузы фокусируются на теории и полезно ли это для экономики?"
+   },
+   {
+    "prompt": "What are the main benefits of attending a small village school compared to a large city school? How do students' social experiences differ between the two?",
+    "summaryRu": "Каковы плюсы сельской школы перед городской и в чем разница в общении?"
+   },
+   {
+    "prompt": "Why do some adults decide to return to university later in life? What obstacles do mature students usually encounter?",
+    "summaryRu": "Почему взрослые возвращаются в вуз и с какими препятствиями они сталкиваются?"
+   },
+   {
+    "prompt": "What impact does the use of ranking systems and league tables have on schools? Are these tables accurate measures of educational quality?",
+    "summaryRu": "Как рейтинги влияют на школы и точны ли эти показатели качества?"
+   },
+   {
+    "prompt": "Why do certain subjects like mathematics and physics suffer from poor student engagement? How can teachers make these topics more appealing?",
+    "summaryRu": "Почему математика и физика неинтересны ученикам и как это исправить?"
+   },
+   {
+    "prompt": "What are the advantages of single-sex education institutions? Why do most parents still prefer coeducational schools?",
+    "summaryRu": "Каковы плюсы раздельного обучения и почему родители выбирают совместное?"
+   },
+   {
+    "prompt": "How has the internet transformed the way students conduct research for their assignments? What dangers does online information pose to learners?",
+    "summaryRu": "Как интернет изменил поиск информации для учебы и в чем его опасности?"
+   },
+   {
+    "prompt": "Why is physical education often considered less important than academic subjects? What can be done to elevate the status of sports in schools?",
+    "summaryRu": "Почему физкультуру считают менее важной и как поднять ее статус в школе?"
+   }
+  ]
+ },
+ "model": "gemini-3.5-flash-lite",
+ "updated": "2026-12-01T11:55:53.009Z"
+}

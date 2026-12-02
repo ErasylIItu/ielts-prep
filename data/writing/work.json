@@ -1,0 +1,317 @@
+{
+ "theme": "Work",
+ "sets": {
+  "opinion": [
+   {
+    "prompt": "Some people believe that working from home reduces productivity and harms teamwork. To what extent do you agree or disagree?",
+    "summaryRu": "Согласны ли вы с тем, что работа из дома снижает продуктивность и вредит командной работе?"
+   },
+   {
+    "prompt": "Employees should be allowed to choose their own working hours rather than following a strict 9-to-5 schedule. To what extent do you agree or disagree?",
+    "summaryRu": "Должны ли сотрудники сами выбирать рабочие часы вместо строгого графика с 9 до 5?"
+   },
+   {
+    "prompt": "Artificial intelligence and automation will eventually replace most human workers in the service sector. To what extent do you agree or disagree?",
+    "summaryRu": "Заменит ли искусственный интеллект большинство работников сферы услуг?"
+   },
+   {
+    "prompt": "Financial reward is the most important factor in job satisfaction. To what extent do you agree or disagree?",
+    "summaryRu": "Является ли финансовое вознаграждение самым важным фактором удовлетворенности работой?"
+   },
+   {
+    "prompt": "University education is no longer necessary for securing a successful and high-paying career. To what extent do you agree or disagree?",
+    "summaryRu": "Перестало ли высшее образование быть необходимым для успешной карьеры?"
+   },
+   {
+    "prompt": "Companies should make it mandatory for all employees to retire at the age of sixty. To what extent do you agree or disagree?",
+    "summaryRu": "Должны ли компании ввести обязательный выход на пенсию в возрасте 60 лет?"
+   },
+   {
+    "prompt": "It is better to work for a large international corporation than to start your own small business. To what extent do you agree or disagree?",
+    "summaryRu": "Лучше ли работать в крупной корпорации, чем открывать свой малый бизнес?"
+   },
+   {
+    "prompt": "Governments should introduce a four-day working week to improve the mental health of citizens. To what extent do you agree or disagree?",
+    "summaryRu": "Стоит ли правительствам ввести четырехдневную рабочую неделю ради психического здоровья граждан?"
+   },
+   {
+    "prompt": "Unpaid internships are a form of exploitation and should be banned by law. To what extent do you agree or disagree?",
+    "summaryRu": "Является ли неоплачиваемая стажировка эксплуатацией, которую нужно запретить законом?"
+   },
+   {
+    "prompt": "The primary purpose of a job is to earn money rather than to achieve personal fulfillment. To what extent do you agree or disagree?",
+    "summaryRu": "Главная цель работы — зарабатывать деньги, а не достигать личной самореализации?"
+   },
+   {
+    "prompt": "Professionals such as doctors and teachers should be prohibited from going on strike. To what extent do you agree or disagree?",
+    "summaryRu": "Следует ли запретить забастовки врачам и учителям?"
+   },
+   {
+    "prompt": "Experience is always more valuable than theoretical knowledge in the modern workplace. To what extent do you agree or disagree?",
+    "summaryRu": "Всегда ли опыт ценнее теоретических знаний на современной работе?"
+   },
+   {
+    "prompt": "People who choose to change careers frequently are less reliable than those who stay in one job for life. To what extent do you agree or disagree?",
+    "summaryRu": "Являются ли люди, часто меняющие профессию, менее надежными?"
+   },
+   {
+    "prompt": "Employers should have the right to monitor all online activities of their staff during working hours. To what extent do you agree or disagree?",
+    "summaryRu": "Имеют ли право работодатели следить за онлайн-активностью сотрудников в рабочее время?"
+   },
+   {
+    "prompt": "Physical workplaces will completely disappear in the near future because of advanced technology. To what extent do you agree or disagree?",
+    "summaryRu": "Исчезнут ли физические рабочие места в ближайшем будущем из-за технологий?"
+   }
+  ],
+  "discussion": [
+   {
+    "prompt": "Some people think that older workers are more reliable than younger employees, while others believe younger workers are more adaptable. Discuss both views and give your opinion.",
+    "summaryRu": "Кто лучше: надежные старшие работники или гибкие молодые сотрудники?"
+   },
+   {
+    "prompt": "Some individuals prefer working in a team with shared responsibilities, whereas others prefer working independently. Discuss both views and give your opinion.",
+    "summaryRu": "Что лучше: работать в команде с общими обязанностями или независимо?"
+   },
+   {
+    "prompt": "Some argue that uniforms in the workplace improve professional behavior, while others believe they limit personal expression. Discuss both views and give your opinion.",
+    "summaryRu": "Улучшают ли униформы профессиональное поведение или ограничивают самовыражение?"
+   },
+   {
+    "prompt": "Some people believe that success in the workplace is mainly due to natural talent, while others think it is the result of hard work. Discuss both views and give your opinion.",
+    "summaryRu": "Что важнее для успеха на работе: природный талан или упорный труд?"
+   },
+   {
+    "prompt": "Some employees prefer strict managers who give clear directions, whereas others prefer flexible managers who encourage creativity. Discuss both views and give your opinion.",
+    "summaryRu": "Каких руководителей лучше иметь: строгих с четкими указаниями или гибких?"
+   },
+   {
+    "prompt": "Some think that employees should continuously update their skills outside of work hours, while others believe training should be provided during the working day. Discuss both views and give your opinion.",
+    "summaryRu": "Должны ли сотрудники учиться в нерабочее время или обучение должно проходить в рабочие часы?"
+   },
+   {
+    "prompt": "Some people argue that companies should hire local staff only, while others believe that hiring international talent brings more benefits. Discuss both views and give your opinion.",
+    "summaryRu": "Кого лучше нанимать компаниям: только местных специалистов или иностранных талантов?"
+   },
+   {
+    "prompt": "Some believe that workers should stay loyal to a single company throughout their career, while others think changing jobs frequently brings faster advancement. Discuss both views and give your opinion.",
+    "summaryRu": "Что лучше: хранить верность одной компании или часто менять работу?"
+   },
+   {
+    "prompt": "Some argue that competitive work environments motivate employees to perform better, while others think cooperation is much more effective. Discuss both views and give your opinion.",
+    "summaryRu": "Что эффективнее на работе: здоровая конкуренция или сотрудничество?"
+   },
+   {
+    "prompt": "Some people think that working overtime is essential for career progression, whereas others believe it leads to burnout and poor health. Discuss both views and give your opinion.",
+    "summaryRu": "Нужна ли сверхурочная работа для карьеры или она ведет к выгоранию?"
+   },
+   {
+    "prompt": "Some believe that academic qualifications are the most important criteria for hiring staff, while others value practical skills and portfolio. Discuss both views and give your opinion.",
+    "summaryRu": "Что важнее при найме: академические дипломы или практические навыки?"
+   },
+   {
+    "prompt": "Some argue that businesses should focus exclusively on making a profit, while others believe they have a social responsibility to help society. Discuss both views and give your opinion.",
+    "summaryRu": "Должен ли бизнес заботиться только о прибыли или нести социальную ответственность?"
+   },
+   {
+    "prompt": "Some people think that working in an office with open spaces encourages communication, while others find it distracting. Discuss both views and give your opinion.",
+    "summaryRu": "Полезен ли офис открытого типа для общения или он отвлекает?"
+   },
+   {
+    "prompt": "Some believe that professionals such as scientists and artists should receive higher salaries than business executives. Discuss both views and give your opinion.",
+    "summaryRu": "Должны ли ученые и художники зарабатывать больше бизнес-менеджеров?"
+   },
+   {
+    "prompt": "Some argue that online job interviews are fairer than face-to-face meetings, while others think personal interaction is crucial. Discuss both views and give your opinion.",
+    "summaryRu": "Справедливее ли онлайн-собеседования живых встреч?"
+   }
+  ],
+  "advantages": [
+   {
+    "prompt": "Many companies are now allowing their staff to work remotely from any location in the world. What are the advantages and disadvantages of this trend?",
+    "summaryRu": "Каковы плюсы и минусы удаленной работы из любой точки мира?"
+   },
+   {
+    "prompt": "More and more people are choosing to become self-employed rather than work for an organization. Do the advantages of self-employment outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли плюсы фриланса и своего дела его минусы?"
+   },
+   {
+    "prompt": "The practice of outsourcing jobs to developing countries is becoming increasingly common. What are the advantages and disadvantages of outsourcing for businesses?",
+    "summaryRu": "Каковы плюсы и минусы аутсорсинга рабочих мест в развивающиеся страны?"
+   },
+   {
+    "prompt": "Many employees choose to take a gap year in the middle of their careers to travel or rest. Do the advantages of a career break outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли плюсы перерыва в карьере его минусы?"
+   },
+   {
+    "prompt": "Young people are increasingly accepting part-time contract roles instead of secure full-time positions. What are the advantages and disadvantages of this choice?",
+    "summaryRu": "Каковы плюсы и минусы выбора временной или частичной занятости молодежью?"
+   },
+   {
+    "prompt": "Governments are encouraging older citizens to continue working past standard retirement age. Do the advantages of keeping older workers active outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли плюсы продолжения работы после пенсионного возраста его минусы?"
+   },
+   {
+    "prompt": "Companies frequently use social media profiles of candidates to make hiring decisions. What are the advantages and disadvantages of this recruitment method?",
+    "summaryRu": "Каковы плюсы и минусы проверки соцсетей кандидатов при найме?"
+   },
+   {
+    "prompt": "More workplaces are introducing performance-based bonuses instead of fixed salaries. Do the advantages of this payment system outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли плюсы бонусов за эффективность их минусы?"
+   },
+   {
+    "prompt": "Employees are increasingly using artificial intelligence tools to complete their daily tasks. What are the advantages and disadvantages of relying on AI at work?",
+    "summaryRu": "Каковы плюсы и минусы использования ИИ для выполнения рабочих задач?"
+   },
+   {
+    "prompt": "Large multinational companies are replacing human customer service agents with automated chatbots. Do the advantages of automated customer service outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли плюсы чат-ботов в поддержке их минусы?"
+   },
+   {
+    "prompt": "Many professionals choose to move abroad temporarily to advance their careers. What are the advantages and disadvantages of working in a foreign country?",
+    "summaryRu": "Каковы плюсы и минусы переезда за границу ради карьеры?"
+   },
+   {
+    "prompt": "Organizations are implementing strict dress codes and appearance policies for staff. Do the advantages of professional appearance rules outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли плюсы строгого дресс-кода его минусы?"
+   },
+   {
+    "prompt": "More companies are adopting flat management structures where employees have equal decision-making power. What are the advantages and disadvantages of this system?",
+    "summaryRu": "Каковы плюсы и минусы плоской структуры управления в компаниях?"
+   },
+   {
+    "prompt": "Factory workers are increasingly being replaced by industrial robots on assembly lines. Do the advantages of industrial automation outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли плюсы промышленных роботов их минусы?"
+   },
+   {
+    "prompt": "Employees are required to undergo continuous mandatory performance appraisals and testing. What are the advantages and disadvantages of frequent evaluation?",
+    "summaryRu": "Каковы плюсы и минусы регулярной аттестации сотрудников?"
+   }
+  ],
+  "problem": [
+   {
+    "prompt": "In many cities, long commutes to and from work are causing high levels of stress and health issues among employees. What are the causes of this problem and what measures can be taken to solve it?",
+    "summaryRu": "Каковы причины долгих поездок на работу и как решить эту проблему?"
+   },
+   {
+    "prompt": "Youth unemployment rates remain exceptionally high in numerous countries around the world. What problems does this cause and what solutions can governments implement?",
+    "summaryRu": "Каковы проблемы молодежной безработицы и как ее решить?"
+   },
+   {
+    "prompt": "Many professionals experience severe work-related burnout and exhaustion in modern offices. What are the main causes of this issue and how can employers address it?",
+    "summaryRu": "Каковы причины выгорания на работе и как работодатели могут помочь?"
+   },
+   {
+    "prompt": "There is a growing skills gap where graduates cannot find jobs because their education does not match industry requirements. Why does this happen and what can be done to fix it?",
+    "summaryRu": "Почему возникает разрыв между образованием и требованиями рынка труда и как его исправить?"
+   },
+   {
+    "prompt": "Gender wage gaps still exist in many professions despite equal legislation. What problems arise from this inequality and what measures should be taken?",
+    "summaryRu": "К каким проблемам приводит разница в зарплате мужчин и женщин и как это исправить?"
+   },
+   {
+    "prompt": "Many traditional local businesses are closing down because they cannot compete with global online corporations. What are the consequences of this trend and how can small businesses be supported?",
+    "summaryRu": "Каковы последствия закрытия местных бизнесов и как их поддержать?"
+   },
+   {
+    "prompt": "Office workers often suffer from physical health problems due to prolonged sitting and poor posture. What causes this and what solutions can improve workplace health?",
+    "summaryRu": "Каковы причины проблем со здоровьем у офисных работников и как их предотвратить?"
+   },
+   {
+    "prompt": "Many talented professionals in developing nations choose to emigrate to richer countries for better jobs, leading to a brain drain. What problems does this create and how can it be stopped?",
+    "summaryRu": "Каковы последствия оттока умов и как остановить миграцию специалистов?"
+   },
+   {
+    "prompt": "Workplace discrimination based on age prevents many older experienced people from finding employment. What are the causes of ageism at work and what solutions are available?",
+    "summaryRu": "Каковы причины эйджизма при найме и как бороться с возрастной дискриминацией?"
+   },
+   {
+    "prompt": "In some industries, employees face extremely low wages and unsafe working conditions. What problems does this cause for society and how can governments protect these workers?",
+    "summaryRu": "К каким проблемам приводят плохие условия труда и как защитить работников?"
+   },
+   {
+    "prompt": "Many young adults struggle to choose a suitable career path due to a lack of proper guidance. What causes this uncertainty and how can career counseling be improved?",
+    "summaryRu": "Почему молодежи трудно выбрать карьеру и как улучшить профориентацию?"
+   },
+   {
+    "prompt": "Frequent restructuring and layoffs in large corporations create high levels of job insecurity. What are the effects on workers and what measures can minimize this insecurity?",
+    "summaryRu": "Каковы последствия частых увольнений в крупных корпорациях и как снизить тревожность работников?"
+   },
+   {
+    "prompt": "The rise of the gig economy has left millions of freelance workers without pensions or healthcare benefits. What problems does this create and how can gig workers be protected?",
+    "summaryRu": "Какие проблемы создает отсутствие соцпакета у фрилансеров и как их защитить?"
+   },
+   {
+    "prompt": "Language barriers in multinational companies often lead to poor communication and lower productivity. What causes these barriers and what solutions can bridge the gap?",
+    "summaryRu": "Каковы причины языковых барьеров в компаниях и как их преодолеть?"
+   },
+   {
+    "prompt": "Workers in modern factories often suffer from repetitive strain injuries due to rigid assembly routines. What are the causes of this issue and how can working conditions be adapted?",
+    "summaryRu": "Каковы причины травм на производстве и как улучшить условия труда?"
+   }
+  ],
+  "twopart": [
+   {
+    "prompt": "Why do some people stay in the same job for their entire working life? Is this trend becoming more or less common nowadays?",
+    "summaryRu": "Почему люди всю жизнь работают на одном месте и становится ли этот тренд менее популярным?"
+   },
+   {
+    "prompt": "What factors make a job truly satisfying for employees? How important is a high salary compared to other working conditions?",
+    "summaryRu": "Что делает работу удовлетворяющей и насколько важна высокая зарплата по сравнению с другими условиями?"
+   },
+   {
+    "prompt": "How has modern technology changed the relationship between employers and employees? What problems can this digital connectivity create?",
+    "summaryRu": "Как технологии изменили отношения работодателей и работников и какие проблемы это создает?"
+   },
+   {
+    "prompt": "Why do some individuals choose hazardous professions despite the risks? Should governments pay higher wages to workers in dangerous jobs?",
+    "summaryRu": "Почему люди выбирают опасные профессии и должны ли государства платить им больше?"
+   },
+   {
+    "prompt": "What role does continuous learning play in modern career progression? How can adults balance full-time work with acquiring new skills?",
+    "summaryRu": "Какую роль играет обучение в карьере и как совмещать работу с учебой взрослым?"
+   },
+   {
+    "prompt": "Why are interpersonal skills becoming more valued by employers than technical knowledge? How can individuals improve these soft skills?",
+    "summaryRu": "Почему навыки общения ценятся работодателями больше технических знаний и как их развить?"
+   },
+   {
+    "prompt": "What are the main reasons why people decide to change their career path mid-life? How challenging is it to adapt to a completely new profession?",
+    "summaryRu": "Каковы причины смены карьеры в зрелом возрасте и насколько трудно адаптироваться к новой профессии?"
+   },
+   {
+    "prompt": "How do working hours affect the family life of employees? What can companies do to support working parents?",
+    "summaryRu": "Как рабочие часы влияют на семейную жизнь и как компании могут поддержать работающих родителей?"
+   },
+   {
+    "prompt": "What makes certain companies much more attractive to job seekers than others? Is brand reputation more important than salary and benefits?",
+    "summaryRu": "Что делает одни компании привлекательнее других и важнее ли репутация бренда зарплаты?"
+   },
+   {
+    "prompt": "Why do some employees perform better when working under pressure? How can managers create positive motivation without causing stress?",
+    "summaryRu": "Почему некоторые сотрудники лучше работают под давлением и как мотивировать без стресса?"
+   },
+   {
+    "prompt": "What impact does a positive office environment have on employee retention? How can companies foster friendship among staff members?",
+    "summaryRu": "Как позитивная атмосфера влияет на удержание сотрудников и как ее создать?"
+   },
+   {
+    "prompt": "Why do many university graduates struggle to find employment in their chosen field? To what extent are universities responsible for this situation?",
+    "summaryRu": "Почему выпускники вузов не могут найти работу по специальности и несут ли вузы ответственность?"
+   },
+   {
+    "prompt": "What motivates individuals to start their own business rather than seek traditional employment? What are the key qualities needed for entrepreneurial success?",
+    "summaryRu": "Что побуждает открывать свой бизнес и какие качества нужны для успеха?"
+   },
+   {
+    "prompt": "How has globalization influenced the job market in developing countries? What challenges do local workers face because of global competition?",
+    "summaryRu": "Как глобализация повлияла на рынок труда в развивающихся странах и с какими трудностями сталкиваются работники?"
+   },
+   {
+    "prompt": "Why do some professions command significantly higher social status than others? Should all honest types of work be valued equally by society?",
+    "summaryRu": "Почему одни профессии престижнее других и должен ли любой честный труд цениться одинаково?"
+   }
+  ]
+ },
+ "model": "gemini-3.5-flash-lite",
+ "updated": "2026-12-01T12:15:15.018Z"
+}

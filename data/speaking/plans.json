@@ -1,0 +1,3542 @@
+{
+ "Describe a person you admire.": {
+  "6": {
+   "plan": [
+    "A local university professor",
+    "Read his scientific articles online",
+    "Published important research papers",
+    "He inspires students to study"
+   ],
+   "vocabulary": [
+    {
+     "en": "role model",
+     "ru": "образец для подражания"
+    },
+    {
+     "en": "hardworking",
+     "ru": "трудолюбивый"
+    },
+    {
+     "en": "dedication",
+     "ru": "преданность делу"
+    },
+    {
+     "en": "achieve",
+     "ru": "достигать"
+    },
+    {
+     "en": "influence",
+     "ru": "влиять"
+    },
+    {
+     "en": "knowledgeable",
+     "ru": "эрудированный"
+    }
+   ],
+   "tipRu": "Используйте связки вроде 'Furthermore' или 'As a result', чтобы соединить идеи."
+  },
+  "7": {
+   "plan": [
+    "An environmental activist",
+    "Followed her campaigns on social media",
+    "Spearheaded global cleanup initiatives",
+    "Demonstrates unwavering commitment"
+   ],
+   "vocabulary": [
+    {
+     "en": "trailblazer",
+     "ru": "новатор, прокладывающий путь"
+    },
+    {
+     "en": "unwavering commitment",
+     "ru": "непоколебимая приверженность"
+    },
+    {
+     "en": "spearhead",
+     "ru": "возглавлять, быть инициатором"
+    },
+    {
+     "en": "resilience",
+     "ru": "устойчивость, стойкость"
+    },
+    {
+     "en": "profound impact",
+     "ru": "глубокое влияние"
+    },
+    {
+     "en": "advocate",
+     "ru": "отстаивать, выступать в защиту"
+    }
+   ],
+   "tipRu": "Используйте продвинутую лексику (C1) естественно, избегайте заученных сложных фраз к месту и не к месту."
+  },
+  "5.5": {
+   "plan": [
+    "My school history teacher",
+    "She taught me for three years",
+    "Helped me pass my exams",
+    "She is very kind and smart"
+   ],
+   "vocabulary": [
+    {
+     "en": "admire",
+     "ru": "восхищаться"
+    },
+    {
+     "en": "kind",
+     "ru": "добрый"
+    },
+    {
+     "en": "helpful",
+     "ru": "полезный, отзывчивый"
+    },
+    {
+     "en": "patient",
+     "ru": "терпеливый"
+    },
+    {
+     "en": "smart",
+     "ru": "умный"
+    },
+    {
+     "en": "support",
+     "ru": "поддерживать"
+    }
+   ],
+   "tipRu": "Говорите простыми предложениями, но следите за временем глаголов (Past Simple для прошлого)."
+  },
+  "6.5": {
+   "plan": [
+    "Marie Curie, famous scientist",
+    "Learned about her in books",
+    "Discovered polonium and radium",
+    "Shows incredible perseverance"
+   ],
+   "vocabulary": [
+    {
+     "en": "pioneer",
+     "ru": "новатор, первопроходец"
+    },
+    {
+     "en": "perseverance",
+     "ru": "упорство"
+    },
+    {
+     "en": "breakthrough",
+     "ru": "прорыв"
+    },
+    {
+     "en": "overcome obstacles",
+     "ru": "преодолевать препятствия"
+    },
+    {
+     "en": "contribution",
+     "ru": "вклад"
+    },
+    {
+     "en": "dedicate",
+     "ru": "посвящать"
+    }
+   ],
+   "tipRu": "Добавьте деталей о том, как этот человек повлиял лично на вас."
+  },
+  "7.5": {
+   "plan": [
+    "A visionary tech entrepreneur",
+    "Analyzed his keynote speeches",
+    "Revolutionized renewable energy tech",
+    "Embodies relentless innovation"
+   ],
+   "vocabulary": [
+    {
+     "en": "visionary",
+     "ru": "визионер, провидец"
+    },
+    {
+     "en": "relentless drive",
+     "ru": "неутомимый драйв, энергия"
+    },
+    {
+     "en": "revolutionize",
+     "ru": "кординально изменить, произвести революцию"
+    },
+    {
+     "en": "formidable",
+     "ru": "внушительный, грозный"
+    },
+    {
+     "en": "leave a legacy",
+     "ru": "оставить наследие"
+    },
+    {
+     "en": "intellectual rigor",
+     "ru": "интеллектуальная строгость"
+    }
+   ],
+   "tipRu": "Стройте ответ плавно, используя сложные грамматические структуры (например, инверсию или условные предложения) для демонстрации диапазона."
+  }
+ },
+ "Describe a trip you remember well.": {
+  "6": {
+   "plan": [
+    "Trip to Burabay National Park",
+    "Went with university friends",
+    "Hiked in the mountains",
+    "Unforgettable nature and fresh air"
+   ],
+   "vocabulary": [
+    {
+     "en": "landscape",
+     "ru": "пейзаж"
+    },
+    {
+     "en": "atmosphere",
+     "ru": "атмосфера"
+    },
+    {
+     "en": "explore",
+     "ru": "исследовать"
+    },
+    {
+     "en": "memorable",
+     "ru": "памятный"
+    },
+    {
+     "en": "scenery",
+     "ru": "природа, пейзаж"
+    },
+    {
+     "en": "enjoy",
+     "ru": "наслаждаться"
+    }
+   ],
+   "tipRu": "Используйте связки вроде 'Firstly' и 'As a result'."
+  },
+  "7": {
+   "plan": [
+    "Academic expedition to Almaty",
+    "Collaborated with research peers",
+    "Conducted field interviews",
+    "Broadened my academic horizon"
+   ],
+   "vocabulary": [
+    {
+     "en": "expedition",
+     "ru": "экспедиция"
+    },
+    {
+     "en": "immersion",
+     "ru": "погружение"
+    },
+    {
+     "en": "eye-opening",
+     "ru": "открывающий глаза"
+    },
+    {
+     "en": "enriching",
+     "ru": "обогащающий"
+    },
+    {
+     "en": "leave a lasting impression",
+     "ru": "оставить неизгладимое впечатление"
+    },
+    {
+     "en": "picturesque",
+     "ru": "живописный"
+    }
+   ],
+   "tipRu": "Используйте академическую лексику и сложные грамматические структуры."
+  },
+  "5.5": {
+   "plan": [
+    "Went to Astana last year",
+    "Travelled with my family",
+    "Visited Baiterek and museums",
+    "It was very interesting"
+   ],
+   "vocabulary": [
+    {
+     "en": "trip",
+     "ru": "поездка"
+    },
+    {
+     "en": "family",
+     "ru": "семья"
+    },
+    {
+     "en": "visit",
+     "ru": "посещать"
+    },
+    {
+     "en": "museum",
+     "ru": "музей"
+    },
+    {
+     "en": "interesting",
+     "ru": "интересный"
+    },
+    {
+     "en": "weather",
+     "ru": "погода"
+    }
+   ],
+   "tipRu": "Говорите простыми предложениями, избегайте долгих пауз."
+  },
+  "6.5": {
+   "plan": [
+    "Excursion to historical Turkistan",
+    "Accompanied by my colleagues",
+    "Toured ancient mausoleums",
+    "Deeply impressed by architecture"
+   ],
+   "vocabulary": [
+    {
+     "en": "historical site",
+     "ru": "историческое место"
+    },
+    {
+     "en": "architecture",
+     "ru": "архитектура"
+    },
+    {
+     "en": "fascinating",
+     "ru": "увлекательный"
+    },
+    {
+     "en": "gain insight",
+     "ru": "получить представление"
+    },
+    {
+     "en": "heritage",
+     "ru": "наследие"
+    },
+    {
+     "en": "stand out",
+     "ru": "выделяться"
+    }
+   ],
+   "tipRu": "Добавьте детали о своих чувствах и мыслях во время поездки."
+  },
+  "7.5": {
+   "plan": [
+    "Scientific fieldwork in Shymkent",
+    "Joined by distinguished scholars",
+    "Analyzed regional ecosystem data",
+    "Catalyzed my research interests"
+   ],
+   "vocabulary": [
+    {
+     "en": "pivotal",
+     "ru": "поворотный, ключевой"
+    },
+    {
+     "en": "meticulously",
+     "ru": "тщательно"
+    },
+    {
+     "en": "breathtaking",
+     "ru": "захватывающий дух"
+    },
+    {
+     "en": "transformative",
+     "ru": "преобразующий"
+    },
+    {
+     "en": "resonate with",
+     "ru": "откликаться у кого-либо"
+    },
+    {
+     "en": "subsequent",
+     "ru": "последующий"
+    }
+   ],
+   "tipRu": "Демонстрируйте богатый словарный запас и беглость без запинок."
+  }
+ },
+ "Describe a natural place you have visited, such as a park, a mountain or a lake.": {
+  "6": {
+   "plan": [
+    "Big mountain lake nearby",
+    "Visited during autumn weekend",
+    "Hiked around the water",
+    "Felt peaceful and calm"
+   ],
+   "vocabulary": [
+    {
+     "en": "mountain lake",
+     "ru": "горное озеро"
+    },
+    {
+     "en": "weekend",
+     "ru": "выходные"
+    },
+    {
+     "en": "hike",
+     "ru": "ходить в поход"
+    },
+    {
+     "en": "fresh air",
+     "ru": "свежий воздух"
+    },
+    {
+     "en": "scenery",
+     "ru": "пейзаж"
+    },
+    {
+     "en": "peaceful",
+     "ru": "миролюбивый, тихий"
+    }
+   ],
+   "tipRu": "Используйте соединительные слова (because, so, and) для связи идей."
+  },
+  "7": {
+   "plan": [
+    "Remote alpine lake location",
+    "Visited during a vacation",
+    "Engaged in nature photography",
+    "Felt completely disconnected"
+   ],
+   "vocabulary": [
+    {
+     "en": "remote",
+     "ru": "удаленный"
+    },
+    {
+     "en": "alpine",
+     "ru": "альпийский"
+    },
+    {
+     "en": "vacation",
+     "ru": "отпуск"
+    },
+    {
+     "en": "photography",
+     "ru": "фотография"
+    },
+    {
+     "en": "disconnected",
+     "ru": "отключенный от суеты"
+    },
+    {
+     "en": "tranquility",
+     "ru": "спокойствие, умиротворение"
+    }
+   ],
+   "tipRu": "Используйте менее распространенную лексику и избегайте пауз."
+  },
+  "5.5": {
+   "plan": [
+    "Park in Almaty city",
+    "Went there last summer",
+    "Walked and took photos",
+    "Felt very happy and relaxed"
+   ],
+   "vocabulary": [
+    {
+     "en": "park",
+     "ru": "парк"
+    },
+    {
+     "en": "summer",
+     "ru": "лето"
+    },
+    {
+     "en": "walk",
+     "ru": "гулять"
+    },
+    {
+     "en": "photo",
+     "ru": "фотография"
+    },
+    {
+     "en": "happy",
+     "ru": "счастливый"
+    },
+    {
+     "en": "relax",
+     "ru": "отдыхать"
+    }
+   ],
+   "tipRu": "Говорите простыми предложениями, следите за временем (Past Simple)."
+  },
+  "6.5": {
+   "plan": [
+    "Scenic national park area",
+    "Went there last spring",
+    "Explored the local trails",
+    "Felt rejuvenated by nature"
+   ],
+   "vocabulary": [
+    {
+     "en": "national park",
+     "ru": "национальный парк"
+    },
+    {
+     "en": "spring",
+     "ru": "весна"
+    },
+    {
+     "en": "explore",
+     "ru": "исследовать"
+    },
+    {
+     "en": "trail",
+     "ru": "тропа"
+    },
+    {
+     "en": "rejuvenate",
+     "ru": "освежать, восстанавливать силы"
+    },
+    {
+     "en": "breathtaking",
+     "ru": "захватывающий дух"
+    }
+   ],
+   "tipRu": "Добавьте деталей о погоде и своих личных эмоциях."
+  },
+  "7.5": {
+   "plan": [
+    "Pristine nature reserve spot",
+    "Ventured there last August",
+    "Immersed in outdoor activities",
+    "Felt profound sense of awe"
+   ],
+   "vocabulary": [
+    {
+     "en": "pristine",
+     "ru": "нетронутый, чистый"
+    },
+    {
+     "en": "nature reserve",
+     "ru": "заповедник"
+    },
+    {
+     "en": "venture",
+     "ru": "отважиться поехать"
+    },
+    {
+     "en": "immerse",
+     "ru": "погружаться"
+    },
+    {
+     "en": "profound",
+     "ru": "глубокий"
+    },
+    {
+     "en": "awe",
+     "ru": "благоговение, трепет"
+    }
+   ],
+   "tipRu": "Демонстрируйте идиоматичные выражения и точные академические описания."
+  }
+ },
+ "Describe a festival or celebration that is important in your country.": {
+  "6": {
+   "plan": [
+    "Nauryz marks new year",
+    "Takes place on March 22",
+    "Wear national clothes and dance",
+    "Important to keep traditions"
+   ],
+   "vocabulary": [
+    {
+     "en": "heritage",
+     "ru": "наследие"
+    },
+    {
+     "en": "gather",
+     "ru": "собираться"
+    },
+    {
+     "en": "custom",
+     "ru": "обычай"
+    },
+    {
+     "en": "national costume",
+     "ru": "национальный костюм"
+    },
+    {
+     "en": "unity",
+     "ru": "единство"
+    },
+    {
+     "en": "atmosphere",
+     "ru": "атмосфера"
+    }
+   ],
+   "tipRu": "Используйте связки вроде 'firstly', 'furthermore', чтобы структурировать ответ."
+  },
+  "7": {
+   "plan": [
+    "Nauryz symbolises renewal",
+    "Celebrated during vernal equinox",
+    "Engage in community feasts",
+    "Vital for intergenerational ties"
+   ],
+   "vocabulary": [
+    {
+     "en": "symbolise",
+     "ru": "символизировать"
+    },
+    {
+     "en": "renewal",
+     "ru": "обновление"
+    },
+    {
+     "en": "intergenerational",
+     "ru": "межпоколенный"
+    },
+    {
+     "en": "communal",
+     "ru": "общественный, общинный"
+    },
+    {
+     "en": "foster",
+     "ru": "способствовать, укреплять"
+    },
+    {
+     "en": "deep-rooted",
+     "ru": "глубоко укоренившийся"
+    }
+   ],
+   "tipRu": "Используйте лексику уровня C1 (например, 'foster', 'intergenerational') для повышения оценки за словарный запас."
+  },
+  "5.5": {
+   "plan": [
+    "Nauryz is spring festival",
+    "It is in March",
+    "People eat nauryz koje",
+    "It is important for culture"
+   ],
+   "vocabulary": [
+    {
+     "en": "festival",
+     "ru": "фестиваль, праздник"
+    },
+    {
+     "en": "celebrate",
+     "ru": "праздновать"
+    },
+    {
+     "en": "spring",
+     "ru": "весна"
+    },
+    {
+     "en": "traditional food",
+     "ru": "традиционная еда"
+    },
+    {
+     "en": "family",
+     "ru": "семья"
+    },
+    {
+     "en": "happy",
+     "ru": "счастливый"
+    }
+   ],
+   "tipRu": "Говорите простыми предложениями, избегайте долгих пауз."
+  },
+  "6.5": {
+   "plan": [
+    "Nauryz is equinox celebration",
+    "Held annually in March",
+    "Participate in street fairs",
+    "Crucial for national identity"
+   ],
+   "vocabulary": [
+    {
+     "en": "equinox",
+     "ru": "равноденствие"
+    },
+    {
+     "en": "annually",
+     "ru": "ежегодно"
+    },
+    {
+     "en": "identity",
+     "ru": "идентичность"
+    },
+    {
+     "en": "festivity",
+     "ru": "торжество"
+    },
+    {
+     "en": "pass down",
+     "ru": "передавать (традиции)"
+    },
+    {
+     "en": "vibrant",
+     "ru": "яркий, оживленный"
+    }
+   ],
+   "tipRu": "Добавьте личный пример или расскажите о своем опыте празднования."
+  },
+  "7.5": {
+   "plan": [
+    "Nauryz is cultural cornerstone",
+    "Scheduled around vernal equinox",
+    "Immerse in folkloric events",
+    "Essential for preserving roots"
+   ],
+   "vocabulary": [
+    {
+     "en": "cornerstone",
+     "ru": "краеугольный камень, основа"
+    },
+    {
+     "en": "immerse",
+     "ru": "погружаться"
+    },
+    {
+     "en": "folkloric",
+     "ru": "фольклорный"
+    },
+    {
+     "en": "preservation",
+     "ru": "сохранение"
+    },
+    {
+     "en": "embodiment",
+     "ru": "воплощение"
+    },
+    {
+     "en": "resilience",
+     "ru": "устойчивость, жизнестойкость"
+    }
+   ],
+   "tipRu": "Демонстрируйте беглость без запинок, используя идиоматичные выражения и точные академические термины."
+  }
+ },
+ "Describe an important decision you made.": {
+  "6": {
+   "plan": [
+    "Decided to study abroad",
+    "Six months ago",
+    "Researched online and compared costs",
+    "It gave me independence"
+   ],
+   "vocabulary": [
+    {
+     "en": "study abroad",
+     "ru": "учиться за рубежом"
+    },
+    {
+     "en": "weigh the pros and cons",
+     "ru": "взвесить все за и против"
+    },
+    {
+     "en": "career path",
+     "ru": "карьерный путь"
+    },
+    {
+     "en": "gain experience",
+     "ru": "получить опыт"
+    },
+    {
+     "en": "face a challenge",
+     "ru": "стать перед лицом трудностей"
+    },
+    {
+     "en": "life-changing",
+     "ru": "изменяющий жизнь"
+    }
+   ],
+   "tipRu": "Используйте связки вроде 'Firstly', 'As a result' для плавности."
+  },
+  "7": {
+   "plan": [
+    "Opted for an intensive master's program",
+    "At a crossroads in my career",
+    "Consulted industry experts and evaluated ROI",
+    "It served as a catalyst for growth"
+   ],
+   "vocabulary": [
+    {
+     "en": "at a crossroads",
+     "ru": "на распутье"
+    },
+    {
+     "en": "evaluate options",
+     "ru": "оценивать варианты"
+    },
+    {
+     "en": "take a calculated risk",
+     "ru": "идти на осознанный риск"
+    },
+    {
+     "en": "paving the way",
+     "ru": "прокладывая путь"
+    },
+    {
+     "en": "pivotal moment",
+     "ru": "поворотный момент"
+    },
+    {
+     "en": "worthwhile investment",
+     "ru": "стоящая инвестиция"
+    }
+   ],
+   "tipRu": "Используйте идиоматичные выражения и сложные грамматические структуры."
+  },
+  "5.5": {
+   "plan": [
+    "Chose my university major",
+    "Last year in high school",
+    "Asked my parents and teachers",
+    "It changed my future career"
+   ],
+   "vocabulary": [
+    {
+     "en": "make a decision",
+     "ru": "принимать решение"
+    },
+    {
+     "en": "choose a university",
+     "ru": "выбирать университет"
+    },
+    {
+     "en": "ask for advice",
+     "ru": "просить совета"
+    },
+    {
+     "en": "future job",
+     "ru": "будущая работа"
+    },
+    {
+     "en": "important choice",
+     "ru": "важный выбор"
+    },
+    {
+     "en": "feel happy",
+     "ru": "чувствовать себя счастливым"
+    }
+   ],
+   "tipRu": "Говорите простыми предложениями, следите за временем Past Simple."
+  },
+  "6.5": {
+   "plan": [
+    "Switched my career track",
+    "Right after graduation",
+    "Analyzed market trends and skills",
+    "It shaped my professional identity"
+   ],
+   "vocabulary": [
+    {
+     "en": "career pivot",
+     "ru": "смена направления карьеры"
+    },
+    {
+     "en": "analyze options",
+     "ru": "анализировать варианты"
+    },
+    {
+     "en": "take a risk",
+     "ru": "рисковать"
+    },
+    {
+     "en": "long-term goal",
+     "ru": "долгосрочная цель"
+    },
+    {
+     "en": "crucial step",
+     "ru": "решающий шаг"
+    },
+    {
+     "en": "broaden horizons",
+     "ru": "расширять кругозор"
+    }
+   ],
+   "tipRu": "Добавьте больше академических слов и избегайте повторения простых глаголов."
+  },
+  "7.5": {
+   "plan": [
+    "Commitment to an interdisciplinary research project",
+    "During my final undergraduate year",
+    "Synthesized data and sought mentorship",
+    "It redefined my academic trajectory"
+   ],
+   "vocabulary": [
+    {
+     "en": "hard decision to make",
+     "ru": "трудное решение"
+    },
+    {
+     "en": "deliberate carefully",
+     "ru": "тщательно обдумывать"
+    },
+    {
+     "en": "turning point",
+     "ru": "поворотный момент"
+    },
+    {
+     "en": "leap of faith",
+     "ru": "решительный шаг на веру"
+    },
+    {
+     "en": "profound impact",
+     "ru": "глубокое влияние"
+    },
+    {
+     "en": "transformative experience",
+     "ru": "преобразующий опыт"
+    }
+   ],
+   "tipRu": "Демонстрируйте богатый словарный запас и уверенно управляйте темпом речи."
+  }
+ },
+ "Describe a time when you had to adapt to a big change.": {
+  "6": {
+   "plan": [
+    "Changed my university major",
+    "Last September",
+    "Studied hard and caught up",
+    "Felt stressed but relieved later"
+   ],
+   "vocabulary": [
+    {
+     "en": "adapt to",
+     "ru": "адаптироваться к"
+    },
+    {
+     "en": "routine",
+     "ru": "распорядок дня"
+    },
+    {
+     "en": "challenge",
+     "ru": "трудная задача"
+    },
+    {
+     "en": "overcome",
+     "ru": "преодолеть"
+    },
+    {
+     "en": "uncertainty",
+     "ru": "неопределенность"
+    },
+    {
+     "en": "positive",
+     "ru": "положительный"
+    }
+   ],
+   "tipRu": "Используйте соединительные слова: although, however, because."
+  },
+  "7": {
+   "plan": [
+    "Relocated abroad for studies",
+    "Six months ago",
+    "Immersed myself in the culture",
+    "Felt a mixture of anxiety and excitement"
+   ],
+   "vocabulary": [
+    {
+     "en": "turn upside down",
+     "ru": "перевернуть вверх дном"
+    },
+    {
+     "en": "cope with",
+     "ru": "справляться с"
+    },
+    {
+     "en": "culture shock",
+     "ru": "культурный шок"
+    },
+    {
+     "en": "resilience",
+     "ru": "устойчивость"
+    },
+    {
+     "en": "daunting",
+     "ru": "обескураживающий"
+    },
+    {
+     "en": "rewarding",
+     "ru": "стоящий, приносящий удовлетворение"
+    }
+   ],
+   "tipRu": "Используйте идиоматичные выражения и разнообразную лексику."
+  },
+  "5.5": {
+   "plan": [
+    "Moved to a new city",
+    "Happened two years ago",
+    "Found a new flat and friends",
+    "Felt nervous at first"
+   ],
+   "vocabulary": [
+    {
+     "en": "change",
+     "ru": "изменение"
+    },
+    {
+     "en": "move",
+     "ru": "переезд"
+    },
+    {
+     "en": "nervous",
+     "ru": "нервный"
+    },
+    {
+     "en": "difficult",
+     "ru": "трудный"
+    },
+    {
+     "en": "help",
+     "ru": "помощь"
+    },
+    {
+     "en": "happy",
+     "ru": "счастливый"
+    }
+   ],
+   "tipRu": "Говорите простыми предложениями, не делайте длинных пауз."
+  },
+  "6.5": {
+   "plan": [
+    "Switched to remote working",
+    "During the pandemic",
+    "Created a home office space",
+    "Felt isolated initially"
+   ],
+   "vocabulary": [
+    {
+     "en": "transition",
+     "ru": "переход"
+    },
+    {
+     "en": "adjust",
+     "ru": "приспосабливаться"
+    },
+    {
+     "en": "overwhelming",
+     "ru": "подавляющий"
+    },
+    {
+     "en": "gradually",
+     "ru": "постепенно"
+    },
+    {
+     "en": "flexible",
+     "ru": "гибкий"
+    },
+    {
+     "en": "beneficial",
+     "ru": "полезный"
+    }
+   ],
+   "tipRu": "Добавьте детали и примеры для каждого пункта карточки."
+  },
+  "7.5": {
+   "plan": [
+    "Transitioned to a managerial role",
+    "At the beginning of last year",
+    "Delegated tasks and took leadership courses",
+    "Felt out of my depth yet empowered"
+   ],
+   "vocabulary": [
+    {
+     "en": "curveball",
+     "ru": "неожиданная трудность"
+    },
+    {
+     "en": "seamlessly",
+     "ru": "плавно, без проблем"
+    },
+    {
+     "en": "stepping stone",
+     "ru": "трамплин для роста"
+    },
+    {
+     "en": "out of one's depth",
+     "ru": "не по зубам, выше сил"
+    },
+    {
+     "en": "transformative",
+     "ru": "преобразующий"
+    },
+    {
+     "en": "in retrospect",
+     "ru": "оглядываясь назад"
+    }
+   ],
+   "tipRu": "Продемонстрируйте широкий диапазон грамматических структур и точный выбор слов."
+  }
+ },
+ "Describe an achievement you are proud of.": {
+  "6": {
+   "plan": [
+    "Got a university scholarship",
+    "Two years ago",
+    "Prepared documents and passed tests",
+    "It opened new career doors"
+   ],
+   "vocabulary": [
+    {
+     "en": "university scholarship",
+     "ru": "университетская стипендия"
+    },
+    {
+     "en": "prepare documents",
+     "ru": "подготовить документы"
+    },
+    {
+     "en": "pass tests",
+     "ru": "пройти тесты"
+    },
+    {
+     "en": "open doors",
+     "ru": "открыть возможности"
+    },
+    {
+     "en": "feel proud",
+     "ru": "чувствовать гордость"
+    },
+    {
+     "en": "work hard",
+     "ru": "усердно работать"
+    }
+   ],
+   "tipRu": "Используйте соединительные слова вроде because и so, чтобы связать идеи."
+  },
+  "7": {
+   "plan": [
+    "Led a student scientific project",
+    "Last semester at university",
+    "Delegated tasks and managed time",
+    "Enhanced my leadership skills"
+   ],
+   "vocabulary": [
+    {
+     "en": "scientific project",
+     "ru": "научный проект"
+    },
+    {
+     "en": "delegate tasks",
+     "ru": "делегировать задачи"
+    },
+    {
+     "en": "manage time",
+     "ru": "управлять временем"
+    },
+    {
+     "en": "leadership skills",
+     "ru": "лидерские навыки"
+    },
+    {
+     "en": "overcome obstacles",
+     "ru": "преодолевать препятствия"
+    },
+    {
+     "en": "tremendous effort",
+     "ru": "огромные усилия"
+    }
+   ],
+   "tipRu": "Используйте сложные грамматические структуры, например, инверсию или условные предложения."
+  },
+  "5.5": {
+   "plan": [
+    "Passed my IELTS exam",
+    "Last year in May",
+    "Studied hard every single day",
+    "It was my big dream"
+   ],
+   "vocabulary": [
+    {
+     "en": "pass an exam",
+     "ru": "сдать экзамен"
+    },
+    {
+     "en": "study hard",
+     "ru": "усердно учиться"
+    },
+    {
+     "en": "every day",
+     "ru": "каждый день"
+    },
+    {
+     "en": "big dream",
+     "ru": "большая мечта"
+    },
+    {
+     "en": "be happy",
+     "ru": "быть счастливым"
+    },
+    {
+     "en": "proud of",
+     "ru": "гордиться чем-то"
+    }
+   ],
+   "tipRu": "Говорите простыми предложениями, но следите за временем глаголов в прошлом."
+  },
+  "6.5": {
+   "plan": [
+    "Completed a research paper",
+    "During my final year",
+    "Collected data and analyzed results",
+    "Contributed to my academic field"
+   ],
+   "vocabulary": [
+    {
+     "en": "research paper",
+     "ru": "научная статья"
+    },
+    {
+     "en": "collect data",
+     "ru": "собирать данные"
+    },
+    {
+     "en": "analyze results",
+     "ru": "анализировать результаты"
+    },
+    {
+     "en": "academic field",
+     "ru": "академическая сфера"
+    },
+    {
+     "en": "overcome challenges",
+     "ru": "преодолевать трудности"
+    },
+    {
+     "en": "sense of accomplishment",
+     "ru": "чувство выполненного долга"
+    }
+   ],
+   "tipRu": "Добавьте академической лексики и избегайте пауз при переходе между пунктами."
+  },
+  "7.5": {
+   "plan": [
+    "Published my first academic article",
+    "Earlier this academic year",
+    "Conducted rigorous methodology analysis",
+    "Marked a milestone in research"
+   ],
+   "vocabulary": [
+    {
+     "en": "publish an article",
+     "ru": "опубликовать статью"
+    },
+    {
+     "en": "rigorous methodology",
+     "ru": "строгая методология"
+    },
+    {
+     "en": "mark a milestone",
+     "ru": "стать важным этапом"
+    },
+    {
+     "en": "academic rigor",
+     "ru": "академическая строгость"
+    },
+    {
+     "en": "instrumental in",
+     "ru": "играющий ключевую роль"
+    },
+    {
+     "en": "immense satisfaction",
+     "ru": "невероятное удовлетворение"
+    }
+   ],
+   "tipRu": "Демонстрируйте богатый словарный запас и точные идиоматические выражения естественным образом."
+  }
+ },
+ "Describe a piece of technology you use every day.": {
+  "6": {
+   "plan": [
+    "Laptop for my studies",
+    "Bought it last year",
+    "Write essays and search info",
+    "Would struggle with university work"
+   ],
+   "vocabulary": [
+    {
+     "en": "laptop",
+     "ru": "ноутбук"
+    },
+    {
+     "en": "assignment",
+     "ru": "задание"
+    },
+    {
+     "en": "research",
+     "ru": "исследование"
+    },
+    {
+     "en": "convenient",
+     "ru": "удобный"
+    },
+    {
+     "en": "rely on",
+     "ru": "полагаться на"
+    },
+    {
+     "en": "efficient",
+     "ru": "эффективный"
+    }
+   ],
+   "tipRu": "Используйте связки вроде 'firstly' и 'furthermore' для структуры."
+  },
+  "7": {
+   "plan": [
+    "Tablet for digital note-taking",
+    "Using it for two academic terms",
+    "Annotating PDFs and sketching graphs",
+    "Workflow would be entirely disrupted"
+   ],
+   "vocabulary": [
+    {
+     "en": "cutting-edge",
+     "ru": "передовой"
+    },
+    {
+     "en": "streamline",
+     "ru": "оптимизировать"
+    },
+    {
+     "en": "productivity tool",
+     "ru": "инструмент продуктивности"
+    },
+    {
+     "en": "multifunctional",
+     "ru": "многофункциональный"
+    },
+    {
+     "en": "paperless",
+     "ru": "безбумажный"
+    },
+    {
+     "en": "deteriorate",
+     "ru": "ухудшаться"
+    }
+   ],
+   "tipRu": "Демонстрируйте лексический запас уровня C1, используя точные глаголы."
+  },
+  "5.5": {
+   "plan": [
+    "Smartphone for daily tasks",
+    "Had it for two years",
+    "Use for calls and apps",
+    "Life would be very hard"
+   ],
+   "vocabulary": [
+    {
+     "en": "smartphone",
+     "ru": "смартфон"
+    },
+    {
+     "en": "useful",
+     "ru": "полезный"
+    },
+    {
+     "en": "every day",
+     "ru": "каждый день"
+    },
+    {
+     "en": "internet",
+     "ru": "интернет"
+    },
+    {
+     "en": "message",
+     "ru": "сообщение"
+    },
+    {
+     "en": "important",
+     "ru": "важный"
+    }
+   ],
+   "tipRu": "Говорите простыми предложениями и следите за временем."
+  },
+  "6.5": {
+   "plan": [
+    "Noise-cancelling headphones for focus",
+    "Owned them for six months",
+    "Block noise during academic reading",
+    "Productivity would significantly drop"
+   ],
+   "vocabulary": [
+    {
+     "en": "gadget",
+     "ru": "гаджет"
+    },
+    {
+     "en": "concentration",
+     "ru": "концентрация"
+    },
+    {
+     "en": "distraction",
+     "ru": "отвлекающий фактор"
+    },
+    {
+     "en": "indispensable",
+     "ru": "незаменимый"
+    },
+    {
+     "en": "upgrade",
+     "ru": "обновление"
+    },
+    {
+     "en": "seamless",
+     "ru": "бесшовный"
+    }
+   ],
+   "tipRu": "Старайтесь избегать пауз-паразитов (um, ah), заменяя их фразами для раздумий."
+  },
+  "7.5": {
+   "plan": [
+    "Cloud-synced tablet ecosystem",
+    "Integral part of daily routine for years",
+    "Synthesizing academic sources and drafting",
+    "Academic output would be severely hampered"
+   ],
+   "vocabulary": [
+    {
+     "en": "state-of-the-art",
+     "ru": "ультрасовременный"
+    },
+    {
+     "en": "ubiquitous",
+     "ru": "вездесущий"
+    },
+    {
+     "en": "indispensable asset",
+     "ru": "незаменимый актив"
+    },
+    {
+     "en": "hamper",
+     "ru": "препятствовать"
+    },
+    {
+     "en": "cognitive load",
+     "ru": "когнитивная нагрузка"
+    },
+    {
+     "en": "meticulous",
+     "ru": "тщательный"
+    }
+   ],
+   "tipRu": "Говорите уверенно, используя академические идиомы и сложные грамматические структуры."
+  }
+ },
+ "Describe a skill you learned that is useful to you.": {
+  "6": {
+   "plan": [
+    "Data analysis in Excel",
+    "Learned online six months ago",
+    "Challenging at the beginning",
+    "Helps me with university studies"
+   ],
+   "vocabulary": [
+    {
+     "en": "acquire a skill",
+     "ru": "приобрести навык"
+    },
+    {
+     "en": "online course",
+     "ru": "онлайн-курс"
+    },
+    {
+     "en": "challenging",
+     "ru": "сложный"
+    },
+    {
+     "en": "improve",
+     "ru": "улучшать"
+    },
+    {
+     "en": "daily life",
+     "ru": "повседневная жизнь"
+    },
+    {
+     "en": "benefit",
+     "ru": "польза"
+    }
+   ],
+   "tipRu": "Используйте связки вроде 'first', 'then', 'as a result' для плавности."
+  },
+  "7": {
+   "plan": [
+    "Academic writing and referencing",
+    "Learned through extensive reading",
+    "Tiresome due to strict rules",
+    "Crucial for research papers"
+   ],
+   "vocabulary": [
+    {
+     "en": "proficiency",
+     "ru": "уверенное владение"
+    },
+    {
+     "en": "grasp a concept",
+     "ru": "понять концепцию"
+    },
+    {
+     "en": "demanding",
+     "ru": "требовательный"
+    },
+    {
+     "en": "crucial",
+     "ru": "крайне важный"
+    },
+    {
+     "en": "productivity",
+     "ru": "продуктивность"
+    },
+    {
+     "en": "meticulous",
+     "ru": "педантичный"
+    }
+   ],
+   "tipRu": "Используйте менее распространенную лексику и избегайте пауз-паразитов."
+  },
+  "5.5": {
+   "plan": [
+    "Cooking simple meals",
+    "Learned last year from my mother",
+    "It was a bit difficult",
+    "Useful to save money"
+   ],
+   "vocabulary": [
+    {
+     "en": "learn a skill",
+     "ru": "научиться навыку"
+    },
+    {
+     "en": "useful",
+     "ru": "полезный"
+    },
+    {
+     "en": "difficult",
+     "ru": "трудный"
+    },
+    {
+     "en": "practice",
+     "ru": "практиковаться"
+    },
+    {
+     "en": "save money",
+     "ru": "экономьте деньги"
+    },
+    {
+     "en": "help",
+     "ru": "помогать"
+    }
+   ],
+   "tipRu": "Говорите простыми предложениями, следите за грамматикой в прошедшем времени."
+  },
+  "6.5": {
+   "plan": [
+    "Academic presentation skills",
+    "Learned at university last semester",
+    "Hard to overcome public speaking fear",
+    "Essential for future career"
+   ],
+   "vocabulary": [
+    {
+     "en": "master a skill",
+     "ru": "овладеть навыком"
+    },
+    {
+     "en": "step-by-step",
+     "ru": "пошагово"
+    },
+    {
+     "en": "overcome",
+     "ru": "преодолеть"
+    },
+    {
+     "en": "essential",
+     "ru": "необходимый"
+    },
+    {
+     "en": "confidence",
+     "ru": "уверенность"
+    },
+    {
+     "en": "efficiently",
+     "ru": "эффективно"
+    }
+   ],
+   "tipRu": "Добавьте пример из личного опыта, чтобы развернуть ответ до 2 минут."
+  },
+  "7.5": {
+   "plan": [
+    "Critical data interpretation",
+    "Taught by a mentor recently",
+    "Steep learning curve initially",
+    "Indispensable for academic analysis"
+   ],
+   "vocabulary": [
+    {
+     "en": "hone a skill",
+     "ru": "оттачивать навык"
+    },
+    {
+     "en": "steep learning curve",
+     "ru": "крутой этап обучения"
+    },
+    {
+     "en": "indispensable",
+     "ru": "незаменимый"
+    },
+    {
+     "en": "analytical mindset",
+     "ru": "аналитический склад ума"
+    },
+    {
+     "en": "intricate",
+     "ru": "сложный, запутанный"
+    },
+    {
+     "en": "facilitate",
+     "ru": "способствовать"
+    }
+   ],
+   "tipRu": "Демонстрируйте гибкость формулировок и сложные грамматические структуры естественно."
+  }
+ },
+ "Describe a book or film that had an influence on you.": {
+  "6": {
+   "plan": [
+    "Book: Into the Wild",
+    "Read it during university",
+    "A young man travels",
+    "Inspired me to explore"
+   ],
+   "vocabulary": [
+    {
+     "en": "thought-provoking",
+     "ru": "наводящий на размышления"
+    },
+    {
+     "en": "plot",
+     "ru": "сюжет"
+    },
+    {
+     "en": "protagonist",
+     "ru": "главный герой"
+    },
+    {
+     "en": "leave a mark",
+     "ru": "оставить след"
+    },
+    {
+     "en": "gain insight",
+     "ru": "получить понимание"
+    },
+    {
+     "en": "perspective",
+     "ru": "точка зрения"
+    }
+   ],
+   "tipRu": "Используйте связки вроде 'Firstly' и 'As a result'."
+  },
+  "7": {
+   "plan": [
+    "Book: 1984 by Orwell",
+    "Read it before exams",
+    "Dystopian totalitarian society",
+    "Sparked my critical thinking"
+   ],
+   "vocabulary": [
+    {
+     "en": "dystopian",
+     "ru": "антиутопический"
+    },
+    {
+     "en": "resonate with",
+     "ru": "отзываться у кого-то"
+    },
+    {
+     "en": "paradigm shift",
+     "ru": "смена парадигмы"
+    },
+    {
+     "en": "thought-provoking",
+     "ru": "побуждающий к размышлениям"
+    },
+    {
+     "en": "indelible impression",
+     "ru": "неизгладимое впечатление"
+    },
+    {
+     "en": "subtle message",
+     "ru": "скрытый посыл"
+    }
+   ],
+   "tipRu": "Используйте синонимы к слову 'influence', например 'shape' или 'alter'."
+  },
+  "5.5": {
+   "plan": [
+    "Film: The Social Network",
+    "Watched it last year",
+    "About Facebook creation",
+    "Made me work harder"
+   ],
+   "vocabulary": [
+    {
+     "en": "interesting film",
+     "ru": "интересный фильм"
+    },
+    {
+     "en": "main character",
+     "ru": "главный герой"
+    },
+    {
+     "en": "watch a movie",
+     "ru": "смотреть фильм"
+    },
+    {
+     "en": "hard work",
+     "ru": "тяжелая работа"
+    },
+    {
+     "en": "learn a lot",
+     "ru": "многому научиться"
+    },
+    {
+     "en": "change life",
+     "ru": "изменить жизнь"
+    }
+   ],
+   "tipRu": "Говорите простыми предложениями, следите за временем."
+  },
+  "6.5": {
+   "plan": [
+    "Documentary: Our Planet",
+    "Watched it last month",
+    "Global environmental issues",
+    "Changed my daily habits"
+   ],
+   "vocabulary": [
+    {
+     "en": "compelling",
+     "ru": "увлекательный, убедительный"
+    },
+    {
+     "en": "depict",
+     "ru": "изображать"
+    },
+    {
+     "en": "raise awareness",
+     "ru": "повысить осведомленность"
+    },
+    {
+     "en": "mindset",
+     "ru": "мышление, мировоззрение"
+    },
+    {
+     "en": "profound impact",
+     "ru": "глубокое влияние"
+    },
+    {
+     "en": "reconsider",
+     "ru": "пересмотреть"
+    }
+   ],
+   "tipRu": "Добавьте деталей в пункт про влияние на вас."
+  },
+  "7.5": {
+   "plan": [
+    "Biography: Steve Jobs",
+    "Read it two years ago",
+    "Rise of Apple company",
+    "Redefined my career goals"
+   ],
+   "vocabulary": [
+    {
+     "en": "masterpiece",
+     "ru": "шедевр"
+    },
+    {
+     "en": "catalyst for change",
+     "ru": "катализатор изменений"
+    },
+    {
+     "en": "meticulous attention",
+     "ru": "скрупулезное внимание"
+    },
+    {
+     "en": "transformative",
+     "ru": "преобразующий"
+    },
+    {
+     "en": "leave an imprint",
+     "ru": "оставить отпечаток"
+    },
+    {
+     "en": "drive ambition",
+     "ru": "стимулировать амбиции"
+    }
+   ],
+   "tipRu": "Используйте идиоматичные выражения и академическую лексику органично."
+  }
+ },
+ "Describe a teacher who had a strong influence on you.": {
+  "6": {
+   "plan": [
+    "High school math teacher Mr Smith",
+    "Advanced mathematics",
+    "Strict but very patient",
+    "Inspired me to major in STEM"
+   ],
+   "vocabulary": [
+    {
+     "en": "patient",
+     "ru": "терпеливый"
+    },
+    {
+     "en": "strict",
+     "ru": "строгий"
+    },
+    {
+     "en": "inspire",
+     "ru": "вдохновлять"
+    },
+    {
+     "en": "explain",
+     "ru": "объяснять"
+    },
+    {
+     "en": "improve",
+     "ru": "улучшать"
+    },
+    {
+     "en": "confidence",
+     "ru": "уверенность"
+    }
+   ],
+   "tipRu": "Используйте соединительные слова вроде because и although для связности."
+  },
+  "7": {
+   "plan": [
+    "My thesis supervisor Dr Adams",
+    "Academic research methodology",
+    "Intellectually rigorous yet approachable",
+    "Transformed my critical thinking skills"
+   ],
+   "vocabulary": [
+    {
+     "en": "rigorous",
+     "ru": "строгий, тщательный"
+    },
+    {
+     "en": "approachable",
+     "ru": "доступный для общения"
+    },
+    {
+     "en": "transform",
+     "ru": "трансформировать"
+    },
+    {
+     "en": "critical thinking",
+     "ru": "критическое мышление"
+    },
+    {
+     "en": "instill",
+     "ru": "прививать (качества)"
+    },
+    {
+     "en": "profound impact",
+     "ru": "глубокое влияние"
+    }
+   ],
+   "tipRu": "Используйте идиоматичные выражения и сложные грамматические структуры для показа диапазона."
+  },
+  "5.5": {
+   "plan": [
+    "My old physics teacher",
+    "Physics and science",
+    "Kind and very helpful",
+    "Helped me study harder"
+   ],
+   "vocabulary": [
+    {
+     "en": "teacher",
+     "ru": "учитель"
+    },
+    {
+     "en": "subject",
+     "ru": "предмет"
+    },
+    {
+     "en": "kind",
+     "ru": "добрый"
+    },
+    {
+     "en": "help",
+     "ru": "помогать"
+    },
+    {
+     "en": "study",
+     "ru": "учиться"
+    },
+    {
+     "en": "learn",
+     "ru": "узнавать"
+    }
+   ],
+   "tipRu": "Говорите простыми предложениями, следите за временем в прошедшем времени."
+  },
+  "6.5": {
+   "plan": [
+    "University chemistry professor",
+    "Organic chemistry",
+    "Passionate and engaging",
+    "Ignited my passion for research"
+   ],
+   "vocabulary": [
+    {
+     "en": "passionate",
+     "ru": "увлеченный"
+    },
+    {
+     "en": "engaging",
+     "ru": "увлекательный"
+    },
+    {
+     "en": "encourage",
+     "ru": "поощрять"
+    },
+    {
+     "en": "perspective",
+     "ru": "точка зрения"
+    },
+    {
+     "en": "dedication",
+     "ru": "преданность делу"
+    },
+    {
+     "en": "role model",
+     "ru": "образец для подражания"
+    }
+   ],
+   "tipRu": "Добавьте примеры академической лексики и избегайте повторения простых прилагательных."
+  },
+  "7.5": {
+   "plan": [
+    "My mentor during my dissertation",
+    "Advanced economics and policy",
+    "Visionary and remarkably perceptive",
+    "Fundamentally reshaped my career trajectory"
+   ],
+   "vocabulary": [
+    {
+     "en": "visionary",
+     "ru": "обладающий дальновидностью"
+    },
+    {
+     "en": "perceptive",
+     "ru": "проницательный"
+    },
+    {
+     "en": "reshaped",
+     "ru": "перекроивший, изменивший"
+    },
+    {
+     "en": "trajectory",
+     "ru": "траектория"
+    },
+    {
+     "en": "catalyst",
+     "ru": "катализатор (толчок)"
+    },
+    {
+     "en": "intellectual",
+     "ru": "интеллектуальный"
+    }
+   ],
+   "tipRu": "Держите темп речи ровным, используйте инверсию или вводные конструкции для высшего балла."
+  }
+ },
+ "Describe a happy memory from your childhood.": {
+  "6": {
+   "plan": [
+    "Getting my first bicycle",
+    "At home in my yard",
+    "My grandfather taught me",
+    "It gave me freedom"
+   ],
+   "vocabulary": [
+    {
+     "en": "childhood",
+     "ru": "детство"
+    },
+    {
+     "en": "get a present",
+     "ru": "получить подарок"
+    },
+    {
+     "en": "feel excited",
+     "ru": "чувствовать воодушевление"
+    },
+    {
+     "en": "teach someone",
+     "ru": "учить кого-то"
+    },
+    {
+     "en": "special moment",
+     "ru": "особенный момент"
+    },
+    {
+     "en": "never forget",
+     "ru": "никогда не забывать"
+    }
+   ],
+   "tipRu": "Используйте связки вроде 'because' и 'when', чтобы объединять мысли."
+  },
+  "7": {
+   "plan": [
+    "Building a treehouse together",
+    "In our backyard during summer",
+    "Close friends from neighborhood",
+    "Symbolized teamwork and creativity"
+   ],
+   "vocabulary": [
+    {
+     "en": "milestone",
+     "ru": "важный этап"
+    },
+    {
+     "en": "foster creativity",
+     "ru": "развивать креативность"
+    },
+    {
+     "en": "nostalgia",
+     "ru": "ностальгия"
+    },
+    {
+     "en": "bond with",
+     "ru": "сблизиться с"
+    },
+    {
+     "en": "cherish a memory",
+     "ru": "дорожить воспоминанием"
+    },
+    {
+     "en": "formative years",
+     "ru": "годы становления личности"
+    }
+   ],
+   "tipRu": "Используйте фразовые глаголы и идиоматичные выражения для уровня B2/C1."
+  },
+  "5.5": {
+   "plan": [
+    "Family trip to the mountains",
+    "Summer ten years ago",
+    "With parents and brother",
+    "It was fun and sunny"
+   ],
+   "vocabulary": [
+    {
+     "en": "happy memory",
+     "ru": "счастливое воспоминание"
+    },
+    {
+     "en": "family trip",
+     "ru": "семейная поездка"
+    },
+    {
+     "en": "sunny day",
+     "ru": "солнечный день"
+    },
+    {
+     "en": "good time",
+     "ru": "хорошее время"
+    },
+    {
+     "en": "feel happy",
+     "ru": "чувствовать себя счастливым"
+    },
+    {
+     "en": "remember well",
+     "ru": "хорошо помнить"
+    }
+   ],
+   "tipRu": "Говорите простыми предложениями, следите за прошедшим временем (Past Simple)."
+  },
+  "6.5": {
+   "plan": [
+    "Winning a school art contest",
+    "In primary school five years ago",
+    "Proud parents and teacher",
+    "Boosted my self-confidence"
+   ],
+   "vocabulary": [
+    {
+     "en": "achievement",
+     "ru": "достижение"
+    },
+    {
+     "en": "be proud of",
+     "ru": "гордиться"
+    },
+    {
+     "en": "art competition",
+     "ru": "конкурс рисунков"
+    },
+    {
+     "en": "boost confidence",
+     "ru": "повысить уверенность"
+    },
+    {
+     "en": "stand out",
+     "ru": "выделяться"
+    },
+    {
+     "en": "vivid memory",
+     "ru": "яркое воспоминание"
+    }
+   ],
+   "tipRu": "Добавьте деталей о своих чувствах в тот момент для разнообразия лексики."
+  },
+  "7.5": {
+   "plan": [
+    "Participating in a science fair",
+    "Regional competition in my hometown",
+    "Mentored by a dedicated teacher",
+    "Sparked lifelong passion for science"
+   ],
+   "vocabulary": [
+    {
+     "en": "spark an interest",
+     "ru": "жечь интерес"
+    },
+    {
+     "en": "pivotal moment",
+     "ru": "поворотный момент"
+    },
+    {
+     "en": "indelible impression",
+     "ru": "неизгладимое впечатление"
+    },
+    {
+     "en": "overwhelming joy",
+     "ru": "переполняющая радость"
+    },
+    {
+     "en": "look back fondly",
+     "ru": "с теплотой вспоминать"
+    },
+    {
+     "en": "pursue a goal",
+     "ru": "преследовать цель"
+    }
+   ],
+   "tipRu": "Структурируйте ответ академично, используя богатый словарный запас без пауз."
+  }
+ },
+ "Describe a time when you helped someone.": {
+  "6": {
+   "plan": [
+    "Helped a foreign student",
+    "Lost in the university",
+    "Showed him the library",
+    "Felt glad to assist"
+   ],
+   "vocabulary": [
+    {
+     "en": "assist",
+     "ru": "оказывать помощь"
+    },
+    {
+     "en": "foreign student",
+     "ru": "иностранный студент"
+    },
+    {
+     "en": "lost",
+     "ru": "потерявшийся"
+    },
+    {
+     "en": "campus",
+     "ru": "студенческий городок"
+    },
+    {
+     "en": "directions",
+     "ru": "направления"
+    },
+    {
+     "en": "relieved",
+     "ru": "чувствующий облегчение"
+    }
+   ],
+   "tipRu": "Добавьте соединительные слова вроде because и so для связи мыслей."
+  },
+  "7": {
+   "plan": [
+    "Mentored a junior peer",
+    "Preparing academic essay",
+    "Structured their arguments",
+    "Felt deeply fulfilled"
+   ],
+   "vocabulary": [
+    {
+     "en": "mentor",
+     "ru": "быть наставником"
+    },
+    {
+     "en": "junior peer",
+     "ru": "младший коллега/сокурсник"
+    },
+    {
+     "en": "structure",
+     "ru": "структурировать"
+    },
+    {
+     "en": "argumentation",
+     "ru": "аргументация"
+    },
+    {
+     "en": "fulfilling",
+     "ru": "исполненный смысла"
+    },
+    {
+     "en": "make a difference",
+     "ru": "менять что-то к лучшему"
+    }
+   ],
+   "tipRu": "Демонстрируйте лексический диапазон, избегайте повторения простых слов."
+  },
+  "5.5": {
+   "plan": [
+    "Helped my classmate",
+    "He missed classes",
+    "Shared my notes",
+    "Felt very happy"
+   ],
+   "vocabulary": [
+    {
+     "en": "help",
+     "ru": "помогать"
+    },
+    {
+     "en": "classmate",
+     "ru": "одноклассник"
+    },
+    {
+     "en": "missed classes",
+     "ru": "пропустил занятия"
+    },
+    {
+     "en": "notes",
+     "ru": "конспекты"
+    },
+    {
+     "en": "share",
+     "ru": "делиться"
+    },
+    {
+     "en": "happy",
+     "ru": "счастливый"
+    }
+   ],
+   "tipRu": "Говорите простыми предложениями, используйте прошедшее время правильно."
+  },
+  "6.5": {
+   "plan": [
+    "Aided a groupmate",
+    "Struggling with research",
+    "Explained difficult data",
+    "Felt rewarded and useful"
+   ],
+   "vocabulary": [
+    {
+     "en": "groupmate",
+     "ru": "одногруппник"
+    },
+    {
+     "en": "struggle with",
+     "ru": "испытывать трудности с"
+    },
+    {
+     "en": "research",
+     "ru": "исследование"
+    },
+    {
+     "en": "clarify",
+     "ru": "прояснять"
+    },
+    {
+     "en": "rewarding",
+     "ru": "полезный, приносящий удовлетворение"
+    },
+    {
+     "en": "grateful",
+     "ru": "благодарный"
+    }
+   ],
+   "tipRu": "Используйте более точную академическую лексику для описания ситуации."
+  },
+  "7.5": {
+   "plan": [
+    "Stepped in for a colleague",
+    "Overwhelmed with presentation",
+    "Co-delivered slide deck",
+    "Felt mutually empowered"
+   ],
+   "vocabulary": [
+    {
+     "en": "step in",
+     "ru": "прийти на помощь"
+    },
+    {
+     "en": "overwhelmed",
+     "ru": "перегруженный задачами"
+    },
+    {
+     "en": "co-deliver",
+     "ru": "проводить совместно"
+    },
+    {
+     "en": "slide deck",
+     "ru": "презентация"
+    },
+    {
+     "en": "mutually beneficial",
+     "ru": "взаимовыгодный"
+    },
+    {
+     "en": "sense of accomplishment",
+     "ru": "чувство выполненного долга"
+    }
+   ],
+   "tipRu": "Используйте идиоматичные фразы и поддерживайте плавный темп речи без долгих пауз."
+  }
+ },
+ "Describe a city or a building you like.": {
+  "6": {
+   "plan": [
+    "Located in central Astana",
+    "Unique futuristic design",
+    "Visited during a school trip",
+    "Impressive architecture and atmosphere"
+   ],
+   "vocabulary": [
+    {
+     "en": "located in",
+     "ru": "расположен в"
+    },
+    {
+     "en": "futuristic",
+     "ru": "футуристический"
+    },
+    {
+     "en": "architecture",
+     "ru": "архитектура"
+    },
+    {
+     "en": "atmosphere",
+     "ru": "атмосфера"
+    },
+    {
+     "en": "impressive",
+     "ru": "впечатляющий"
+    },
+    {
+     "en": "landmark",
+     "ru": "достопримечательность"
+    }
+   ],
+   "tipRu": "Используйте связки (such as, whereas) для соединения простых идей в более длинные фразы."
+  },
+  "7": {
+   "plan": [
+    "Dominates the cityscape of Astana",
+    "Avant-garde architectural masterpiece",
+    "Stumbled upon it during a conference",
+    "Embodies the countrys progressive vision"
+   ],
+   "vocabulary": [
+    {
+     "en": "dominates",
+     "ru": "доминирует"
+    },
+    {
+     "en": "cityscape",
+     "ru": "городской пейзаж"
+    },
+    {
+     "en": "avant-garde",
+     "ru": "авангардный"
+    },
+    {
+     "en": "masterpiece",
+     "ru": "шедевр"
+    },
+    {
+     "en": "embody",
+     "ru": "олицетворять"
+    },
+    {
+     "en": "progressive vision",
+     "ru": "прогрессивное видение"
+    }
+   ],
+   "tipRu": "Используйте менее распространенную лексику (C1), избегая банальных слов вроде 'very' или 'good'."
+  },
+  "5.5": {
+   "plan": [
+    "Astana, capital city",
+    "Modern buildings, glass towers",
+    "Saw it two years ago",
+    "Like it because it is big"
+   ],
+   "vocabulary": [
+    {
+     "en": "capital",
+     "ru": "столица"
+    },
+    {
+     "en": "modern",
+     "ru": "современный"
+    },
+    {
+     "en": "tall building",
+     "ru": "высокое здание"
+    },
+    {
+     "en": "visit",
+     "ru": "посещать"
+    },
+    {
+     "en": "beautiful",
+     "ru": "красивый"
+    },
+    {
+     "en": "clean",
+     "ru": "чистый"
+    }
+   ],
+   "tipRu": "Говорите простыми предложениями, но следите за временем (Past Simple для первого впечатления)."
+  },
+  "6.5": {
+   "plan": [
+    "Situated on the river bank",
+    "Striking glass and steel facade",
+    "First encountered it in 2021",
+    "Symbol of national economic growth"
+   ],
+   "vocabulary": [
+    {
+     "en": "situated on",
+     "ru": "расположенный на"
+    },
+    {
+     "en": "striking",
+     "ru": "поразительный"
+    },
+    {
+     "en": "facade",
+     "ru": "фасад"
+    },
+    {
+     "en": "economic growth",
+     "ru": "экономический рост"
+    },
+    {
+     "en": "symbolize",
+     "ru": "символизировать"
+    },
+    {
+     "en": "bustling",
+     "ru": "оживленный"
+    }
+   ],
+   "tipRu": "Добавьте одну сложную грамматическую конструкцию, например, причастный оборот (Situated on...)."
+  },
+  "7.5": {
+   "plan": [
+    "Anchored in the heart of the metropolis",
+    "An eclectic blend of traditional and modern",
+    "First laid eyes on it years ago",
+    "Fosters a sense of cultural identity"
+   ],
+   "vocabulary": [
+    {
+     "en": "anchored in",
+     "ru": "закрепленный в"
+    },
+    {
+     "en": "metropolis",
+     "ru": "мегаполис"
+    },
+    {
+     "en": "eclectic blend",
+     "ru": "эклектичное смешение"
+    },
+    {
+     "en": "foster",
+     "ru": "способствовать развитию"
+    },
+    {
+     "en": "cultural identity",
+     "ru": "культурная идентичность"
+    },
+    {
+     "en": "awe-inspiring",
+     "ru": "вызывающий благоговение"
+    }
+   ],
+   "tipRu": "Демонстрируйте гибкость владения языком, используя идиоматичные выражения и точные академические термины."
+  }
+ },
+ "Describe a difficult situation you dealt with successfully.": {
+  "6": {
+   "plan": [
+    "Group project deadline crisis",
+    "During my first university term",
+    "Organized tasks and worked late",
+    "Learned better time management"
+   ],
+   "vocabulary": [
+    {
+     "en": "handle a crisis",
+     "ru": "справиться с кризисом"
+    },
+    {
+     "en": "deadline",
+     "ru": "крайний срок"
+    },
+    {
+     "en": "cooperate",
+     "ru": "сотрудничать"
+    },
+    {
+     "en": "pressure",
+     "ru": "давление"
+    },
+    {
+     "en": "overcome",
+     "ru": "преодолеть"
+    },
+    {
+     "en": "valuable lesson",
+     "ru": "ценный урок"
+    }
+   ],
+   "tipRu": "Используйте связки вроде 'As a result' и 'Fortunately'."
+  },
+  "7": {
+   "plan": [
+    "Balancing work and heavy exams",
+    "During my final semester",
+    "Prioritized tasks and cut distractions",
+    "Realized my own mental stamina"
+   ],
+   "vocabulary": [
+    {
+     "en": "daunting task",
+     "ru": "сложная задача"
+    },
+    {
+     "en": "overwhelming",
+     "ru": "непосильный, подавляющий"
+    },
+    {
+     "en": "tackle an issue",
+     "ru": "решить проблему"
+    },
+    {
+     "en": "methodical approach",
+     "ru": "методичный подход"
+    },
+    {
+     "en": "blessing in disguise",
+     "ru": "нет худа без добра"
+    },
+    {
+     "en": "adaptability",
+     "ru": "адаптивность"
+    }
+   ],
+   "tipRu": "Используйте фразовые глаголы и идиоматичные выражения."
+  },
+  "5.5": {
+   "plan": [
+    "Lost my passport before trip",
+    "Last year in summer",
+    "Went to embassy quickly",
+    "Learned to check things early"
+   ],
+   "vocabulary": [
+    {
+     "en": "difficult situation",
+     "ru": "сложная ситуация"
+    },
+    {
+     "en": "solve a problem",
+     "ru": "решить проблему"
+    },
+    {
+     "en": "nervous",
+     "ru": "нервный"
+    },
+    {
+     "en": "help",
+     "ru": "помощь"
+    },
+    {
+     "en": "happy end",
+     "ru": "счастливый конец"
+    },
+    {
+     "en": "important",
+     "ru": "важный"
+    }
+   ],
+   "tipRu": "Говорите простыми предложениями, но не делайте долгих пауз."
+  },
+  "6.5": {
+   "plan": [
+    "Technical glitch during presentation",
+    "At a conference last month",
+    "Switched to offline notes smoothly",
+    "Learned to stay calm under stress"
+   ],
+   "vocabulary": [
+    {
+     "en": "unexpected challenge",
+     "ru": "неожиданный вызов"
+    },
+    {
+     "en": "keep composure",
+     "ru": "сохранять самообладание"
+    },
+    {
+     "en": "think on my feet",
+     "ru": "быстро соображать"
+    },
+    {
+     "en": "alternative solution",
+     "ru": "альтернативное решение"
+    },
+    {
+     "en": "resilience",
+     "ru": "устойчивость к стрессу"
+    },
+    {
+     "en": "gain experience",
+     "ru": "получить опыт"
+    }
+   ],
+   "tipRu": "Добавьте деталей о своих эмоциях и реакции."
+  },
+  "7.5": {
+   "plan": [
+    "Leading team through budget cuts",
+    "At my previous part-time job",
+    "Restructured workflow and motivated staff",
+    "Mastered strategic crisis management"
+   ],
+   "vocabulary": [
+    {
+     "en": "adversity",
+     "ru": "бедствие, невзгоды"
+    },
+    {
+     "en": "navigating a crisis",
+     "ru": "управление в условиях кризиса"
+    },
+    {
+     "en": "proactive measure",
+     "ru": "проактивная мера"
+    },
+    {
+     "en": "turn the situation around",
+     "ru": "переломить ситуацию"
+    },
+    {
+     "en": "invaluable insight",
+     "ru": "бесценное понимание"
+    },
+    {
+     "en": "testament to",
+     "ru": "свидетельство чего-либо"
+    }
+   ],
+   "tipRu": "Демонстрируйте широкий словарный запас и точные академические структуры."
+  }
+ },
+ "Describe a piece of good advice you received.": {
+  "6": {
+   "plan": [
+    "My university professor advised me",
+    "Manage time effectively for tasks",
+    "During my first semester",
+    "It reduced my stress levels"
+   ],
+   "vocabulary": [
+    {
+     "en": "professor",
+     "ru": "профессор"
+    },
+    {
+     "en": "manage time",
+     "ru": "управлять временем"
+    },
+    {
+     "en": "schedule",
+     "ru": "расписание"
+    },
+    {
+     "en": "deadline",
+     "ru": "дедлайн"
+    },
+    {
+     "en": "reduce stress",
+     "ru": "снизить стресс"
+    },
+    {
+     "en": "improve grades",
+     "ru": "улучшить оценки"
+    }
+   ],
+   "tipRu": "Используй связки вроде 'First', 'Then', 'As a result'."
+  },
+  "7": {
+   "plan": [
+    "My senior thesis supervisor suggested",
+    "Synthesize sources rather than summarizing",
+    "At the start of research",
+    "It elevated my analytical depth"
+   ],
+   "vocabulary": [
+    {
+     "en": "supervisor",
+     "ru": "научный руководитель"
+    },
+    {
+     "en": "synthesize sources",
+     "ru": "синтезировать источники"
+    },
+    {
+     "en": "analytical depth",
+     "ru": "аналитическая глубина"
+    },
+    {
+     "en": "pivot my approach",
+     "ru": "изменить подход"
+    },
+    {
+     "en": "turnaround",
+     "ru": "поворот к лучшему"
+    },
+    {
+     "en": "pivotal moment",
+     "ru": "поворотный момент"
+    }
+   ],
+   "tipRu": "Используй академическую лексику и избегай повторения одних и тех же слов."
+  },
+  "5.5": {
+   "plan": [
+    "My teacher gave advice",
+    "Study every single day",
+    "Last year before exams",
+    "I got a good score"
+   ],
+   "vocabulary": [
+    {
+     "en": "good advice",
+     "ru": "хороший совет"
+    },
+    {
+     "en": "teacher",
+     "ru": "учитель"
+    },
+    {
+     "en": "study hard",
+     "ru": "учиться усердно"
+    },
+    {
+     "en": "every day",
+     "ru": "каждый день"
+    },
+    {
+     "en": "pass exam",
+     "ru": "сдать экзамен"
+    },
+    {
+     "en": "feel happy",
+     "ru": "чувствовать себя счастливым"
+    }
+   ],
+   "tipRu": "Говори простыми предложениями, следи за временем (Past Simple)."
+  },
+  "6.5": {
+   "plan": [
+    "An experienced academic mentor",
+    "Focus on critical reading skills",
+    "When preparing my thesis",
+    "It boosted my research quality"
+   ],
+   "vocabulary": [
+    {
+     "en": "academic mentor",
+     "ru": "научный наставник"
+    },
+    {
+     "en": "critical thinking",
+     "ru": "критическое мышление"
+    },
+    {
+     "en": "thesis",
+     "ru": "диссертация"
+    },
+    {
+     "en": "prioritize",
+     "ru": "расставлять приоритеты"
+    },
+    {
+     "en": "boost efficiency",
+     "ru": "повысить эффективность"
+    },
+    {
+     "en": "valuable insight",
+     "ru": "ценное понимание"
+    }
+   ],
+   "tipRu": "Добавь одно сложноподчиненное предложение с 'which' или 'that'."
+  },
+  "7.5": {
+   "plan": [
+    "A seasoned research collaborator recommended",
+    "Adopt a multidisciplinary methodological framework",
+    "Before my data analysis phase",
+    "It fundamentally reshaped my findings"
+   ],
+   "vocabulary": [
+    {
+     "en": "seasoned expert",
+     "ru": "опытный эксперт"
+    },
+    {
+     "en": "methodological framework",
+     "ru": "методологическая база"
+    },
+    {
+     "en": "multidisciplinary",
+     "ru": "междисциплинарный"
+    },
+    {
+     "en": "profound impact",
+     "ru": "глубокое влияние"
+    },
+    {
+     "en": "valuable piece of guidance",
+     "ru": "ценный совет"
+    },
+    {
+     "en": "instrumental in doing",
+     "ru": "сыгравший ключевую роль"
+    }
+   ],
+   "tipRu": "Демонстрируй идиоматичные выражения и точные академические термины."
+  }
+ },
+ "Describe a gift you gave or received that was special.": {
+  "6": {
+   "plan": [
+    "A handmade photo album",
+    "Made for my mother",
+    "For Mother's Day",
+    "It showed family memories"
+   ],
+   "vocabulary": [
+    {
+     "en": "handmade",
+     "ru": "ручная работа"
+    },
+    {
+     "en": "memories",
+     "ru": "воспоминания"
+    },
+    {
+     "en": "appreciate",
+     "ru": "ценить"
+    },
+    {
+     "en": "surprised",
+     "ru": "удивленный"
+    },
+    {
+     "en": "meaningful",
+     "ru": "значимый"
+    },
+    {
+     "en": "touching",
+     "ru": "трогательный"
+    }
+   ],
+   "tipRu": "Используйте связки вроде 'because' и 'so', чтобы делать предложения длиннее."
+  },
+  "7": {
+   "plan": [
+    "An antique fountain pen",
+    "Presented to my research supervisor",
+    "To mark graduation completion",
+    "It represented intellectual growth"
+   ],
+   "vocabulary": [
+    {
+     "en": "token of appreciation",
+     "ru": "знак признательности"
+    },
+    {
+     "en": "cherish",
+     "ru": "дорожить"
+    },
+    {
+     "en": "milestone",
+     "ru": "важный этап"
+    },
+    {
+     "en": "sentimental value",
+     "ru": "сентиментальная ценность"
+    },
+    {
+     "en": "meticulously",
+     "ru": "тщательно"
+    },
+    {
+     "en": "indelible impression",
+     "ru": "неизгладимое впечатление"
+    }
+   ],
+   "tipRu": "Используйте академическую лексику и избегайте пауз-паразитов."
+  },
+  "5.5": {
+   "plan": [
+    "A nice book about history",
+    "Given to my close friend",
+    "For his birthday party",
+    "It helped him study"
+   ],
+   "vocabulary": [
+    {
+     "en": "present",
+     "ru": "подарок"
+    },
+    {
+     "en": "give",
+     "ru": "дарить"
+    },
+    {
+     "en": "receive",
+     "ru": "получать"
+    },
+    {
+     "en": "birthday",
+     "ru": "день рождения"
+    },
+    {
+     "en": "happy",
+     "ru": "счастливый"
+    },
+    {
+     "en": "useful",
+     "ru": "полезный"
+    }
+   ],
+   "tipRu": "Говорите простыми предложениями, следите за временем глаголов в прошлом."
+  },
+  "6.5": {
+   "plan": [
+    "A classic leather notebook",
+    "Given to a university mentor",
+    "To thank for thesis help",
+    "It symbolized academic success"
+   ],
+   "vocabulary": [
+    {
+     "en": "gesture",
+     "ru": "жест"
+    },
+    {
+     "en": "symbolize",
+     "ru": "символизировать"
+    },
+    {
+     "en": "mentor",
+     "ru": "наставник"
+    },
+    {
+     "en": "gratitude",
+     "ru": "благодарность"
+    },
+    {
+     "en": "thoughtful",
+     "ru": "внимательный, продуманный"
+    },
+    {
+     "en": "exceed expectations",
+     "ru": "превзойти ожидания"
+    }
+   ],
+   "tipRu": "Добавьте деталей о чувствах человека, когда он получил подарок."
+  },
+  "7.5": {
+   "plan": [
+    "A rare bilingual atlas",
+    "Gifted to an esteemed professor",
+    "Acknowledging career retirement",
+    "It bridged two academic cultures"
+   ],
+   "vocabulary": [
+    {
+     "en": "commemorate",
+     "ru": "увековечить, отмечать"
+    },
+    {
+     "en": "invaluable",
+     "ru": "бесценный"
+    },
+    {
+     "en": "profound impact",
+     "ru": "глубокое влияние"
+    },
+    {
+     "en": "bespoke",
+     "ru": "сделанный на заказ"
+    },
+    {
+     "en": "epitomize",
+     "ru": "олицетворять"
+    },
+    {
+     "en": "heartfelt",
+     "ru": "искренний, душевный"
+    }
+   ],
+   "tipRu": "Демонстрируйте богатый словарный запас и точные идиоматические выражения."
+  }
+ },
+ "Describe an interesting conversation you had.": {
+  "6": {
+   "plan": [
+    "Spoke with an experienced professor",
+    "Talked about scientific research methods",
+    "Happened in the university library",
+    "Learned new academic perspectives"
+   ],
+   "vocabulary": [
+    {
+     "en": "research",
+     "ru": "исследование"
+    },
+    {
+     "en": "professor",
+     "ru": "профессор"
+    },
+    {
+     "en": "perspective",
+     "ru": "точка зрения"
+    },
+    {
+     "en": "discuss",
+     "ru": "обсуждать"
+    },
+    {
+     "en": "valuable",
+     "ru": "ценный"
+    },
+    {
+     "en": "explain",
+     "ru": "объяснять"
+    }
+   ],
+   "tipRu": "Используй вводные слова (Actually, Frankly) для связности."
+  },
+  "7": {
+   "plan": [
+    "Consulted a senior researcher",
+    "Explored artificial intelligence ethics",
+    "Conducted in a quiet study room",
+    "Shifted my research direction"
+   ],
+   "vocabulary": [
+    {
+     "en": "consult",
+     "ru": "консультироваться"
+    },
+    {
+     "en": "ethics",
+     "ru": "этика"
+    },
+    {
+     "en": "shift",
+     "ru": "изменять, сдвиг"
+    },
+    {
+     "en": "profound",
+     "ru": "глубокий"
+    },
+    {
+     "en": "thought-provoking",
+     "ru": "наводящий на размышления"
+    },
+    {
+     "en": "intellectual",
+     "ru": "интеллектуальный"
+    }
+   ],
+   "tipRu": "Используй академическую лексику и сложные грамматические структуры."
+  },
+  "5.5": {
+   "plan": [
+    "Talked to my university friend",
+    "Discussed my future career plans",
+    "It took place in a cafe",
+    "It was very helpful for me"
+   ],
+   "vocabulary": [
+    {
+     "en": "conversation",
+     "ru": "разговор"
+    },
+    {
+     "en": "career plans",
+     "ru": "планы на карьеру"
+    },
+    {
+     "en": "friendly",
+     "ru": "дружелюбный"
+    },
+    {
+     "en": "advice",
+     "ru": "совет"
+    },
+    {
+     "en": "future",
+     "ru": "будущее"
+    },
+    {
+     "en": "interesting",
+     "ru": "интересный"
+    }
+   ],
+   "tipRu": "Говори простыми предложениями, следи за временем (Past Simple)."
+  },
+  "6.5": {
+   "plan": [
+    "Engaged with a guest lecturer",
+    "Debated global economic challenges",
+    "Took place after a seminar",
+    "Broadened my academic outlook"
+   ],
+   "vocabulary": [
+    {
+     "en": "engage in",
+     "ru": "участвовать в"
+    },
+    {
+     "en": "challenge",
+     "ru": "проблема, вызов"
+    },
+    {
+     "en": "broaden",
+     "ru": "расширять"
+    },
+    {
+     "en": "outlook",
+     "ru": "мировоззрение"
+    },
+    {
+     "en": "insightful",
+     "ru": "познавательный"
+    },
+    {
+     "en": "stimulate",
+     "ru": "стимулировать"
+    }
+   ],
+   "tipRu": "Добавь больше прилагательных и избегай повторов слов."
+  },
+  "7.5": {
+   "plan": [
+    "Interacted with a keynote speaker",
+    "Analyzed renewable energy transitions",
+    "Occurred during a conference break",
+    "Provided profound academic breakthroughs"
+   ],
+   "vocabulary": [
+    {
+     "en": "interact",
+     "ru": "взаимодействовать"
+    },
+    {
+     "en": "transition",
+     "ru": "переход"
+    },
+    {
+     "en": "breakthrough",
+     "ru": "прорыв"
+    },
+    {
+     "en": "articulate",
+     "ru": "четко выражать мысли"
+    },
+    {
+     "en": "compelling",
+     "ru": "убедительный"
+    },
+    {
+     "en": "subtle",
+     "ru": "тонкий, едва уловимый"
+    }
+   ],
+   "tipRu": "Демонстрируй беглость, идиоматичные выражения и точные оттенки смысла."
+  }
+ },
+ "Describe a goal you would like to achieve in the future.": {
+  "6": {
+   "plan": [
+    "Get a master degree",
+    "To improve career prospects",
+    "Save money and apply",
+    "Proud and relieved"
+   ],
+   "vocabulary": [
+    {
+     "en": "master degree",
+     "ru": "степень магистра"
+    },
+    {
+     "en": "career prospects",
+     "ru": "карьерные перспективы"
+    },
+    {
+     "en": "save money",
+     "ru": "копить деньги"
+    },
+    {
+     "en": "apply for",
+     "ru": "подавать заявление"
+    },
+    {
+     "en": "proud of",
+     "ru": "гордиться"
+    },
+    {
+     "en": "achieve success",
+     "ru": "достичь успеха"
+    }
+   ],
+   "tipRu": "Используйте связки вроде 'firstly', 'furthermore', чтобы структурировать ответ."
+  },
+  "7": {
+   "plan": [
+    "Secure a fellowship abroad",
+    "Broaden academic horizons",
+    "Network and polish proposal",
+    "Thrilled and validated"
+   ],
+   "vocabulary": [
+    {
+     "en": "secure a fellowship",
+     "ru": "получить грант/стипендию"
+    },
+    {
+     "en": "broaden horizons",
+     "ru": "расширить кругозор"
+    },
+    {
+     "en": "build a network",
+     "ru": "создать сеть контактов"
+    },
+    {
+     "en": "polish a proposal",
+     "ru": "доработать предложение"
+    },
+    {
+     "en": "thrilled",
+     "ru": "в восторге"
+    },
+    {
+     "en": "lifelong ambition",
+     "ru": "стремление всей жизни"
+    }
+   ],
+   "tipRu": "Используйте идиомы и сложные грамматические конструкции, например инверсию."
+  },
+  "5.5": {
+   "plan": [
+    "Pass IELTS exam",
+    "Need it for university",
+    "Study English every day",
+    "I will feel very happy"
+   ],
+   "vocabulary": [
+    {
+     "en": "pass the exam",
+     "ru": "сдать экзамен"
+    },
+    {
+     "en": "study hard",
+     "ru": "усердно учиться"
+    },
+    {
+     "en": "important goal",
+     "ru": "важная цель"
+    },
+    {
+     "en": "feel happy",
+     "ru": "чувствовать себя счастливым"
+    },
+    {
+     "en": "future plan",
+     "ru": "план на будущее"
+    },
+    {
+     "en": "work hard",
+     "ru": "тяжело работать"
+    }
+   ],
+   "tipRu": "Говорите простыми предложениями, избегайте долгих пауз."
+  },
+  "6.5": {
+   "plan": [
+    "Publish a research paper",
+    "Contribute to my field",
+    "Conduct experiments and write",
+    "Deeply satisfied and accomplished"
+   ],
+   "vocabulary": [
+    {
+     "en": "research paper",
+     "ru": "научная статья"
+    },
+    {
+     "en": "contribute to",
+     "ru": "внести вклад в"
+    },
+    {
+     "en": "conduct experiments",
+     "ru": "проводить эксперименты"
+    },
+    {
+     "en": "academic field",
+     "ru": "академическая сфера"
+    },
+    {
+     "en": "sense of accomplishment",
+     "ru": "чувство выполненного долга"
+    },
+    {
+     "en": "overcome challenges",
+     "ru": "преодолевать трудности"
+    }
+   ],
+   "tipRu": "Добавьте больше академической лексики и избегайте повторения слов."
+  },
+  "7.5": {
+   "plan": [
+    "Spearhead an eco project",
+    "Combat climate change locally",
+    "Secure funding and volunteers",
+    "Deeply fulfilled by impact"
+   ],
+   "vocabulary": [
+    {
+     "en": "spearhead",
+     "ru": "возглавлять, быть инициатором"
+    },
+    {
+     "en": "combat climate change",
+     "ru": "бороться с изменением климата"
+    },
+    {
+     "en": "secure funding",
+     "ru": "обеспечить финансирование"
+    },
+    {
+     "en": "tangible impact",
+     "ru": "осязаемое влияние"
+    },
+    {
+     "en": "deeply fulfilled",
+     "ru": "глубоко удовлетворенный"
+    },
+    {
+     "en": "paramount importance",
+     "ru": "первостепенная важность"
+    }
+   ],
+   "tipRu": "Демонстрируйте беглость речи и точный подбор редких синонимов."
+  }
+ },
+ "Describe a healthy habit you have or would like to have.": {
+  "6": {
+   "plan": [
+    "morning jogging in the park",
+    "started at university",
+    "improves my physical endurance",
+    "reduces stress levels effectively"
+   ],
+   "vocabulary": [
+    {
+     "en": "regular exercise",
+     "ru": "регулярные упражнения"
+    },
+    {
+     "en": "reduce stress",
+     "ru": "снижать стресс"
+    },
+    {
+     "en": "improve health",
+     "ru": "улучшать здоровье"
+    },
+    {
+     "en": "fresh air",
+     "ru": "свежий воздух"
+    },
+    {
+     "en": "keep fit",
+     "ru": "поддерживать форму"
+    },
+    {
+     "en": "mental well-being",
+     "ru": "психическое благополучие"
+    }
+   ],
+   "tipRu": "Добавьте связки типа 'First of all' и 'As a result'."
+  },
+  "7": {
+   "plan": [
+    "practicing mindfulness meditation",
+    "adopted during the exam period",
+    "enhances my cognitive focus",
+    "promotes emotional resilience"
+   ],
+   "vocabulary": [
+    {
+     "en": "mindfulness meditation",
+     "ru": "медитация осознанности"
+    },
+    {
+     "en": "cognitive focus",
+     "ru": "познавательная концентрация"
+    },
+    {
+     "en": "emotional resilience",
+     "ru": "эмоциональная устойчивость"
+    },
+    {
+     "en": "integrate a habit",
+     "ru": "интегрировать привычку"
+    },
+    {
+     "en": "profound impact",
+     "ru": "глубокое влияние"
+    },
+    {
+     "en": "sustainable lifestyle",
+     "ru": "устойчивый образ жизни"
+    }
+   ],
+   "tipRu": "Используйте академическую лексику и сложные грамматические структуры (например, герундиальные обороты)."
+  },
+  "5.5": {
+   "plan": [
+    "drinking more water daily",
+    "started six months ago",
+    "makes me feel energized",
+    "good for my body"
+   ],
+   "vocabulary": [
+    {
+     "en": "healthy habit",
+     "ru": "полезная привычка"
+    },
+    {
+     "en": "daily routine",
+     "ru": "распорядок дня"
+    },
+    {
+     "en": "feel better",
+     "ru": "чувствовать себя лучше"
+    },
+    {
+     "en": "drink water",
+     "ru": "пить воду"
+    },
+    {
+     "en": "stay healthy",
+     "ru": "оставаться здоровым"
+    },
+    {
+     "en": "important for me",
+     "ru": "важно для меня"
+    }
+   ],
+   "tipRu": "Говорите простыми предложениями, используйте время Present Simple."
+  },
+  "6.5": {
+   "plan": [
+    "eating a balanced diet",
+    "started after reading a book",
+    "boosts my daily productivity",
+    "provides essential nutrients"
+   ],
+   "vocabulary": [
+    {
+     "en": "balanced diet",
+     "ru": "сбалансированное питание"
+    },
+    {
+     "en": "boost productivity",
+     "ru": "повышать продуктивность"
+    },
+    {
+     "en": "essential nutrients",
+     "ru": "необходимые питательные вещества"
+    },
+    {
+     "en": "incorporate into life",
+     "ru": "внедрить в жизнь"
+    },
+    {
+     "en": "long-term benefit",
+     "ru": "долгосрочная польза"
+    },
+    {
+     "en": "energy levels",
+     "ru": "уровень энергии"
+    }
+   ],
+   "tipRu": "Используйте синонимы вместо простых слов (например, 'boost' вместо 'make higher')."
+  },
+  "7.5": {
+   "plan": [
+    "maintaining strict sleep hygiene",
+    "initiated a year ago",
+    "optimizes my circadian rhythm",
+    "prevents chronic fatigue syndrome"
+   ],
+   "vocabulary": [
+    {
+     "en": "sleep hygiene",
+     "ru": "гигиена сна"
+    },
+    {
+     "en": "optimize circadian rhythm",
+     "ru": "оптимизировать циркадный ритм"
+    },
+    {
+     "en": "chronic fatigue",
+     "ru": "хроническая усталость"
+    },
+    {
+     "en": "instill a habit",
+     "ru": "привить привычку"
+    },
+    {
+     "en": "holistic approach",
+     "ru": "целостный подход"
+    },
+    {
+     "en": "vitality",
+     "ru": "жизненная сила, энергия"
+    }
+   ],
+   "tipRu": "Говорите бегло, без пауз, демонстрируя точное владение академическими идиомами."
+  }
+ }
+}

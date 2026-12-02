@@ -1,0 +1,317 @@
+{
+ "theme": "Health",
+ "sets": {
+  "opinion": [
+   {
+    "prompt": "Some people believe that governments should completely ban the sale of sugary drinks to reduce obesity rates. To what extent do you agree or disagree?",
+    "summaryRu": "Люди спорят о том, стоит ли властям полностью запретить продажу сладких напитков для борьбы с ожирением."
+   },
+   {
+    "prompt": "Maintaining public health should be the sole responsibility of individuals rather than the state. To what extent do you agree or disagree?",
+    "summaryRu": "Автор утверждает, что поддержание общественного здоровья — это личная ответственность человека, а не государства."
+   },
+   {
+    "prompt": "The rapid advancement of medical technology will soon make traditional doctors and hospitals obsolete. To what extent do you agree or disagree?",
+    "summaryRu": "Обсуждается вопрос о том, заменят ли медицинские технологии традиционных врачей и больницы в будущем."
+   },
+   {
+    "prompt": "Physical education classes should be mandatory every day in all schools to ensure children grow up healthy. To what extent do you agree or disagree?",
+    "summaryRu": "Нужно ли сделать уроки физкультуры ежедневными во всех школах ради здоровья детей."
+   },
+   {
+    "prompt": "Alternative medicine, such as herbal remedies and acupuncture, should be fully integrated into mainstream healthcare systems. To what extent do you agree or disagree?",
+    "summaryRu": "Следует ли полностью интегрировать альтернативную медицину в официальное здравоохранение."
+   },
+   {
+    "prompt": "Mental health issues are often given less attention than physical illnesses in modern society. To what extent do you agree or disagree?",
+    "summaryRu": "Правда ли, что в современном обществе ментальным проблемам уделяют меньше внимания, чем физическим болезням."
+   },
+   {
+    "prompt": "Living in large urban areas inevitably destroys a person's physical and mental well-being over time. To what extent do you agree or disagree?",
+    "summaryRu": "Ведет ли проживание в крупных городах к неизбежному ухудшению физического и психического здоровья."
+   },
+   {
+    "prompt": "Healthcare services should be completely free for all citizens, funded entirely by higher taxes. To what extent do you agree or disagree?",
+    "summaryRu": "Должна ли медицинская помощь быть полностью бесплатной для всех граждан за счет более высоких налогов."
+   },
+   {
+    "prompt": "Professional athletes who risk their severe injuries for entertainment earn too much money compared to healthcare workers. To what extent do you agree or disagree?",
+    "summaryRu": "Справедливо ли, что профессиональные спортсмены зарабатывают намного больше медицинских работников."
+   },
+   {
+    "prompt": "Animal testing is an essential method for developing life-saving drugs and treatments. To what extent do you agree or disagree?",
+    "summaryRu": "Являются ли эксперименты на животных необходимостью для создания спасающих жизни лекарств."
+   },
+   {
+    "prompt": "The increasing availability of fast food is the main threat to global public health today. To what extent do you agree or disagree?",
+    "summaryRu": "Является ли доступность фастфуда главной угрозой для здоровья людей в мире."
+   },
+   {
+    "prompt": "People who choose to live an unhealthy lifestyle should pay higher health insurance premiums. To what extent do you agree or disagree?",
+    "summaryRu": "Должны ли люди с нездоровым образом жизни платить более высокие страховые взносы за медицинское обслуживание."
+   },
+   {
+    "prompt": "Preventative medicine is far more important for a nation than building expensive high-tech hospitals. To what extent do you agree or disagree?",
+    "summaryRu": "Что важнее для нации: профилактика заболеваний или строительство дорогих высокотехнологичных больниц."
+   },
+   {
+    "prompt": "Elderly family members should always be cared for at home by their relatives rather than placed in specialized nursing facilities. To what extent do you agree or disagree?",
+    "summaryRu": "Должны ли пожилые родственники жить дома под опекой семьи, а не в специализированных домах престарелых."
+   },
+   {
+    "prompt": "Governments should heavily tax unhealthy food ingredients, such as trans fats and artificial additives, to protect consumers. To what extent do you agree or disagree?",
+    "summaryRu": "Следует ли властям облагать высокими налогами нездоровые пищевые добавки и трансжиры ради защиты покупателей."
+   }
+  ],
+  "discussion": [
+   {
+    "prompt": "Some people think that health education should be compulsory in schools, while others believe it is the responsibility of parents. Discuss both views and give your own opinion.",
+    "summaryRu": "Обсудите две точки зрения на то, кто должен отвечать за обучение детей основам здоровья: школа или родители."
+   },
+   {
+    "prompt": "Some argue that medical research should focus on curing chronic illnesses, whereas others believe prevention is more important. Discuss both views and give your opinion.",
+    "summaryRu": "Что важнее в медицинских исследованиях: поиск лекарств от хронических болезней или их профилактика."
+   },
+   {
+    "prompt": "Some people believe that intense competitive sports improve public health, while others argue they lead to unnecessary injuries and stress. Discuss both views and give your opinion.",
+    "summaryRu": "Улучшает ли массовый и соревновательный спорт здоровье людей или приносит лишь травмы и стресс."
+   },
+   {
+    "prompt": "Some feel that modern pharmaceuticals are the only effective way to treat illnesses, whereas others prefer natural remedies. Discuss both views and give your opinion.",
+    "summaryRu": "Сравните эффективность современных фармацевтических препаратов и природных средств лечения."
+   },
+   {
+    "prompt": "Some maintain that doctors should have the right to refuse treatment to patients who refuse to quit smoking or drinking. Others think medical care is a universal right. Discuss both views and give your opinion.",
+    "summaryRu": "Имеют ли врачи право отказывать в лечении пациентам с вредными привычками, учитывая право каждого на медицинскую помощь."
+   },
+   {
+    "prompt": "Some believe that fitness trackers and health apps encourage people to lead healthier lives, while others argue they create unhealthy obsession and anxiety. Discuss both views and give your opinion.",
+    "summaryRu": "Помогают ли фитнес-браслеты и приложения следить за здоровьем или вызывают ненужную тревожность."
+   },
+   {
+    "prompt": "Some people think that healthcare should be managed strictly by private companies for better efficiency. Others believe it must be state-controlled. Discuss both views and give your opinion.",
+    "summaryRu": "Какая система здравоохранения лучше: частная с высокой эффективностью или государственная."
+   },
+   {
+    "prompt": "Some argue that genetic engineering should be used extensively to eradicate hereditary diseases. Others fear it carries unpredictable risks. Discuss both views and give your opinion.",
+    "summaryRu": "Стоит ли использовать генную инженерию для искоренения наследственных болезней, учитывая возможные риски."
+   },
+   {
+    "prompt": "Some believe that government spending should prioritize mental health services over physical healthcare programs. Others disagree. Discuss both views and give your opinion.",
+    "summaryRu": "Что должно финансироваться в первую очередь: ментальное здоровье или физическое здравоохранение."
+   },
+   {
+    "prompt": "Some think that working long hours demonstrates dedication, while others argue it severely damages physical and mental health. Discuss both views and give your opinion.",
+    "summaryRu": "Является ли переработка признаком преданности делу или разрушительным фактором для здоровья."
+   },
+   {
+    "prompt": "Some people argue that cosmetic surgery should be freely available to anyone who wants to improve their appearance. Others believe it is a misuse of medical resources. Discuss both views and give your opinion.",
+    "summaryRu": "Доступна ли должна быть пластическая операция всем желающим или это нецелевое использование медицины."
+   },
+   {
+    "prompt": "Some feel that cities should be redesigned entirely to encourage walking and cycling for better public health. Others argue that car-centric infrastructure is still necessary. Discuss both views and give your opinion.",
+    "summaryRu": "Нужно ли перестраивать города в пользу пешеходов и велосипедистов ради здоровья или сохранять автоинфраструктуру."
+   },
+   {
+    "prompt": "Some believe that traditional healing practices passed down through generations are more effective than modern clinical treatments. Others disagree. Discuss both views and give your opinion.",
+    "summaryRu": "Эффективнее ли традиционные народные методы лечения современной клинической медицины."
+   },
+   {
+    "prompt": "Some argue that healthcare workers should be paid significantly higher salaries than corporate executives due to their social value. Others think salaries should follow market forces. Discuss both views and give your opinion.",
+    "summaryRu": "Должны ли медики получать больше корпоративных директоров из-за социальной значимости своей работы."
+   },
+   {
+    "prompt": "Some people think that all citizens should undergo routine health check-ups every year funded by the state. Others believe this wastes medical resources. Discuss both views and give your opinion.",
+    "summaryRu": "Нужны ли ежегодные обязательные медосмотры для всех граждан за счет государства или это пустая трата ресурсов."
+   }
+  ],
+  "advantages": [
+   {
+    "prompt": "More people are now choosing to follow strictly vegetarian or vegan diets for health reasons. What are the advantages and disadvantages of this trend?",
+    "summaryRu": "Каковы плюсы и минусы перехода людей на вегетарианскую или веганскую диету ради здоровья."
+   },
+   {
+    "prompt": "Many hospitals and clinics now offer online consultations where patients can speak to doctors via video call. Do the advantages of virtual healthcare outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли плюсы онлайн-консультаций с врачами их минусы."
+   },
+   {
+    "prompt": "Governments are increasingly using mobile phone tracking apps and biometric data to monitor and manage public health crises. What are the advantages and disadvantages of this approach?",
+    "summaryRu": "Плюсы и минусы использования государством мобильных приложений и биометрии для контроля эпидемий."
+   },
+   {
+    "prompt": "Many individuals now rely on online forums and self-diagnosis websites instead of visiting a doctor for minor illnesses. Do the advantages of internet health research outweigh the drawbacks?",
+    "summaryRu": "Преимущества и недостатки самостоятельной постановки диагноза с помощью интернета."
+   },
+   {
+    "prompt": "The popularity of 24-hour fitness centers has grown significantly in recent years. What are the advantages and disadvantages of having access to round-the-clock exercise facilities?",
+    "summaryRu": "Каковы плюсы и минусы круглосуточных фитнес-центров."
+   },
+   {
+    "prompt": "Some countries have introduced mandatory vaccination policies for children attending public schools. Do the advantages of this policy outweigh the disadvantages?",
+    "summaryRu": "Являются ли обязательные прививки для школьников полезной мерой или у нее больше минусов."
+   },
+   {
+    "prompt": "More offices are introducing standing desks and mandatory movement breaks during the working day. What are the advantages and disadvantages of this workplace trend?",
+    "summaryRu": "Плюсы и минусы внедрения стоячих столов и перерывов на разминку в офисах."
+   },
+   {
+    "prompt": "Pharmaceutical companies increasingly advertise prescription drugs directly to the general public through television and the internet. Do the advantages of direct-to-consumer drug advertising outweigh the disadvantages?",
+    "summaryRu": "Польза и вред прямой рекламы лекарств по рецепту для обычных потребителей."
+   },
+   {
+    "prompt": "Many people choose to purchase organic foods despite their significantly higher cost compared to conventionally grown products. What are the advantages and disadvantages of eating organic food?",
+    "summaryRu": "Каковы достоинства и недостатки употребления органических продуктов питания."
+   },
+   {
+    "prompt": "The trend of medical tourism, where patients travel abroad for cheaper surgeries and treatments, is expanding rapidly. Do the advantages of medical tourism outweigh the disadvantages?",
+    "summaryRu": "Стоит ли ездить за границу ради более дешевых медицинских операций."
+   },
+   {
+    "prompt": "More people are using wearable technology that continuously monitors their heart rate, sleep patterns, and stress levels. What are the advantages and disadvantages of constant health self-monitoring?",
+    "summaryRu": "Плюсы и минусы постоянного отслеживания показателей здоровья с помощью гаджетов."
+   },
+   {
+    "prompt": "Many countries rely heavily on international doctors and nurses trained abroad to fill staffing shortages in hospitals. Do the advantages of recruiting foreign medical staff outweigh the drawbacks?",
+    "summaryRu": "Преимущества и недостатки привлечения иностранных медицинских кадров для больниц."
+   },
+   {
+    "prompt": "The consumption of functional foods, such as yogurts with added vitamins and probiotic drinks, is becoming very common. What are the advantages and disadvantages of consuming fortified foods?",
+    "summaryRu": "Каковы плюсы и минусы употребления функциональных продуктов питания с добавками."
+   },
+   {
+    "prompt": "Some sports organizations have banned certain contact sports for children under a certain age to prevent brain injuries. Do the advantages of this restriction outweigh the disadvantages?",
+    "summaryRu": "Полезны ли запреты на контактные виды спорта для детей ради предотвращения травм головы."
+   },
+   {
+    "prompt": "More hospitals are integrating artificial intelligence algorithms to assist doctors in diagnosing complex medical conditions. What are the advantages and disadvantages of AI in medical diagnosis?",
+    "summaryRu": "Плюсы и минусы использования искусственного интеллекта для постановки сложных диагнозов."
+   }
+  ],
+  "problem": [
+   {
+    "prompt": "In many developed nations, childhood obesity rates are rising rapidly. What are the causes of this trend, and what measures can be taken to tackle it?",
+    "summaryRu": "Каковы причины детского ожирения в развитых странах и как решить эту проблему."
+   },
+   {
+    "prompt": "Stress levels among university students have increased significantly in recent years, affecting their academic performance and health. What are the causes of this issue and what solutions can be implemented?",
+    "summaryRu": "Почему студенты стали чаще испытывать стресс и как помочь им справиться с этой проблемой."
+   },
+   {
+    "prompt": "Many modern cities suffer from severe air pollution, which causes major respiratory problems for residents. What are the effects of this pollution on public health, and how can governments address this problem?",
+    "summaryRu": "Как загрязнение воздуха в городах влияет на здоровье людей и какие меры могут принять власти."
+   },
+   {
+    "prompt": "In several countries, rural areas face a severe shortage of qualified doctors and medical facilities. What problems does this cause, and what solutions are available?",
+    "summaryRu": "К каким проблемам приводит нехватка врачей в сельской местности и как это исправить."
+   },
+   {
+    "prompt": "The misuse and overprescription of antibiotics by medical professionals has led to the emergence of drug-resistant bacteria. What are the consequences of this issue, and how can it be resolved?",
+    "summaryRu": "Каковы последствия злоупотребления антибиотиками и пути решения проблемы устойчивости бактерий."
+   },
+   {
+    "prompt": "Sedentary lifestyles associated with office jobs and screen time are leading to chronic back and joint pain among adults. What are the causes of this phenomenon, and what measures can be taken to prevent it?",
+    "summaryRu": "Почему сидячая работа вызывает боли в спине и суставах и как предотвратить эти проблемы."
+   },
+   {
+    "prompt": "The aging population in many countries is placing an unprecedented financial and operational burden on healthcare systems. What problems does an aging society create, and how can governments solve them?",
+    "summaryRu": "С какими проблемами сталкивается здравоохранение из-за старения населения и как их преодолеть."
+   },
+   {
+    "prompt": "Many people in urban environments suffer from chronic sleep deprivation due to noise, light pollution, and work pressures. What are the effects of lack of sleep on health, and what can individuals and authorities do?",
+    "summaryRu": "Как хронический недосып влияет на здоровье горожан и что можно сделать для решения этой проблемы."
+   },
+   {
+    "prompt": "The consumption of processed foods high in sugar, salt, and fat is leading to a surge in preventable chronic diseases like type 2 diabetes. What are the causes of poor dietary habits, and what solutions can be introduced?",
+    "summaryRu": "Почему люди питаются вредной едой и как бороться с ростом числа хронических заболеваний."
+   },
+   {
+    "prompt": "Healthcare costs are rising so fast that many low-income families cannot afford basic medical treatments and medicines. What problems does this inequality cause, and how can governments ensure fair access?",
+    "summaryRu": "К чему приводит дороговизна медицины для бедных семей и как обеспечить равный доступ к лечению."
+   },
+   {
+    "prompt": "The prevalence of smoking and vaping among teenagers is becoming a major public health concern. What are the reasons behind this habit among youth, and what measures can be taken to stop it?",
+    "summaryRu": "Каковы причины курения и вейпинга среди подростков и как остановить эту тенденцию."
+   },
+   {
+    "prompt": "Mental health support services are often underfunded and have long waiting lists, leaving many patients without help. What are the effects of inadequate mental health care, and what solutions can be implemented?",
+    "summaryRu": "Каковы последствия нехватки финансирования психологической помощи и как улучшить ситуацию."
+   },
+   {
+    "prompt": "In some regions, tap water safety is compromised, forcing people to rely entirely on bottled water, which creates environmental and health issues. What are the causes of unsafe tap water, and how can this problem be solved?",
+    "summaryRu": "Почему водопроводная вода становится небезопасной и как решить эту проблему."
+   },
+   {
+    "prompt": "The rise of internet addiction and excessive screen time among young children is harming their physical and psychological development. What problems does this cause, and what steps should be taken by parents and schools?",
+    "summaryRu": "Как интернет-зависимость у детей вредит их развитию и что могут сделать родители и школы."
+   },
+   {
+    "prompt": "Many hospitals struggle with a lack of hygiene, leading to dangerous infections spreading among vulnerable patients. What are the causes of poor hospital hygiene, and what measures can be taken to eliminate these infections?",
+    "summaryRu": "Почему в некоторых больницах нарушается гигиена и как предотвратить распространение опасных инфекций."
+   }
+  ],
+  "twopart": [
+   {
+    "prompt": "Why are people living longer lives today than in the past? What impact does an aging population have on society?",
+    "summaryRu": "Почему люди стали жить дольше и каково влияние старения населения на общество?"
+   },
+   {
+    "prompt": "What factors influence people to choose fast food over healthy home-cooked meals? How can public awareness about nutrition be effectively improved?",
+    "summaryRu": "Что заставляет людей выбирать фастфуд и как улучшить осведомленность о питании?"
+   },
+   {
+    "prompt": "Why do some individuals ignore medical advice from professionals? What consequences can this have on their personal health and the wider community?",
+    "summaryRu": "Почему люди игнорируют советы врачей и к каким последствиям это приводит?"
+   },
+   {
+    "prompt": "What role does regular physical activity play in preventing chronic illnesses? How can workplaces encourage employees to be more active during the day?",
+    "summaryRu": "Какова роль физической активности в профилактике болезней и как офисы могут поощрять спорт?"
+   },
+   {
+    "prompt": "Why has mental health become such a prominent issue in the workplace today? What measures should employers take to support their workers' psychological well-being?",
+    "summaryRu": "Почему психическое здоровье стало острой проблемой на работе и как работодатели могут помочь?"
+   },
+   {
+    "prompt": "What are the main reasons why people choose alternative medicine over conventional treatments? Do you think alternative therapies will eventually replace modern medicine?",
+    "summaryRu": "Почему выбирают альтернативную медицину и заменит ли она традиционную?"
+   },
+   {
+    "prompt": "Why do many governments struggle to provide equal healthcare access to rural and remote populations? What can be done to improve medical services in these areas?",
+    "summaryRu": "Почему трудно обеспечить доступ к медицине в селах и как улучшить там услуги?"
+   },
+   {
+    "prompt": "What factors contribute to the high cost of prescription drugs in modern healthcare systems? How does this financial burden affect patients and their families?",
+    "summaryRu": "Почему лекарства стоят так дорого и как это влияет на семьи пациентов?"
+   },
+   {
+    "prompt": "Why are young people today experiencing higher levels of stress than previous generations? How does this stress manifest in their daily lives and physical health?",
+    "summaryRu": "Почему молодежь испытывает сильный стресс и как он влияет на здоровье?"
+   },
+   {
+    "prompt": "What causes the spread of unhealthy lifestyle habits among teenagers? What can parents and schools do to guide adolescents toward healthier choices?",
+    "summaryRu": "Каковы причины нездорового образа жизни подростков и как школа и семья могут помочь?"
+   },
+   {
+    "prompt": "Why do some people spend huge amounts of money on cosmetic procedures and anti-aging treatments? Is the desire to look youthful a positive or negative development?",
+    "summaryRu": "Почему тратят деньги на пластику и является ли желание выглядеть молодо позитивным?"
+   },
+   {
+    "prompt": "What are the main causes of sports injuries among amateur athletes and fitness enthusiasts? How can proper education prevent these physical injuries?",
+    "summaryRu": "Каковы причины спортивных травм у любителей и как их предотвратить?"
+   },
+   {
+    "prompt": "Why is health education often neglected in school curricula compared to academic subjects? What subjects should be included to ensure students grow up healthy?",
+    "summaryRu": "Почему здоровью уделяют мало внимания в школах и что нужно изменить в программах?"
+   },
+   {
+    "prompt": "What factors lead to sleep disorders in modern society? How important is a good night's sleep for overall productivity and long-term health?",
+    "summaryRu": "Что вызывает расстройства сна и насколько важен полноценный сон для здоровья?"
+   },
+   {
+    "prompt": "Why do some individuals choose not to vaccinate their children against preventable diseases? What are the potential risks of declining vaccination rates for public health?",
+    "summaryRu": "Почему родители отказываются от прививок и каковы риски для общества?"
+   }
+  ]
+ },
+ "model": "gemini-3.5-flash-lite",
+ "updated": "2026-12-01T11:57:35.303Z"
+}

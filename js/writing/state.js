@@ -40,8 +40,49 @@ export async function newEssay({ prompt, source, theme = '', type = '' }) {
 /** Timer helpers: elapsed ms including the running part. */
 export const elapsedMs = (timer) => timer.elapsed + (timer.startedAt ? Date.now() - timer.startedAt : 0);
 
+// ---------- Topic bank (data/writing/<theme>.json, made by tools/warm-cache.mjs --only topicbank) ----------
+
+const bankCache = new Map();
+export const themeFile = (theme) => `data/writing/${String(theme).toLowerCase().replace(/[^a-z0-9]+/g, '-')}.json`;
+
+async function bankTopics(theme, type) {
+  if (!bankCache.has(theme)) {
+    bankCache.set(theme, fetch(themeFile(theme)).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+  }
+  const bank = await bankCache.get(theme);
+  const list = bank?.sets?.[type];
+  return Array.isArray(list) ? list.filter((x) => x?.prompt) : [];
+}
+
+// Which page of three the student sees, and how many pages were shown since the first one.
+const POS_KEY = (theme, type) => `ielts.topicPos.${theme}.${type}`;
+const readPos = (k) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && Number.isInteger(v.page) && Number.isInteger(v.seen) ? v : null; } catch { return null; } };
+const writePos = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode: fine */ } };
+
+/**
+ * Three questions for a theme and type. From the bank first (instant, no AI request):
+ * the first visit opens a random page, "Other topics" (force) goes round all pages of the bank,
+ * and only when every page has been shown does the AI make new ones as before.
+ */
 export async function suggestTopics({ theme, type, force }) {
-  const data = await ai({ section: 'writing', task: essayTopics({ theme, type }), cacheKey: `topics:${theme}:${type}:${force ? Date.now() : today()}`, force, share: true, variants: 4 });
+  const bank = await bankTopics(theme, type);
+  const pages = Math.floor(bank.length / 3);
+  if (pages > 0) {
+    const k = POS_KEY(theme, type);
+    let st = readPos(k);
+    if (!st || st.page >= pages) st = { page: Math.floor(Math.random() * pages), seen: 1 };
+    else if (force) st = { page: (st.page + 1) % pages, seen: st.seen + 1 };
+    if (st.seen <= pages) {
+      writePos(k, st);
+      return bank.slice(st.page * 3, st.page * 3 + 3);
+    }
+    writePos(k, { page: st.page, seen: 0 }); // after the AI's turn the bank goes round once more
+  }
+  return aiTopics({ theme, type, force });
+}
+
+async function aiTopics({ theme, type, force }) {
+  const data = await ai({ section: 'writing', task: essayTopics({ theme, type }), cacheKey: `topics:${theme}:${type}:${force ? Date.now() : today()}`, force, share: true, variants: 5 }); // the server keeps 5 sets per theme + type (tools/warm-cache.mjs fills them)
   return data.topics;
 }
 

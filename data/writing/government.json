@@ -1,0 +1,317 @@
+{
+ "theme": "Government",
+ "sets": {
+  "opinion": [
+   {
+    "prompt": "Some people believe that governments should spend public funds only on national defense and infrastructure, rather than on cultural events and museums. To what extent do you agree or disagree?",
+    "summaryRu": "Должно ли правительство тратить деньги только на оборону и инфраструктуру, а не на культуру?"
+   },
+   {
+    "prompt": "Many citizens think that politicians should be required to pass strict competency tests before running for office. To what extent do you agree or disagree?",
+    "summaryRu": "Следует ли обязать политиков сдавать тесты на профпригодность перед выборами?"
+   },
+   {
+    "prompt": "Some argue that the government has a responsibility to provide free public transport for all citizens to reduce traffic congestion and pollution. To what extent do you agree or disagree?",
+    "summaryRu": "Должно ли правительство сделать общественный транспорт бесплатным для всех?"
+   },
+   {
+    "prompt": "Governments should ban all advertising of unhealthy food and sugary drinks to combat rising obesity rates. To what extent do you agree or disagree?",
+    "summaryRu": "Стоит ли правительству полностью запретить рекламу вредной еды и газировки?"
+   },
+   {
+    "prompt": "Some believe that local communities, rather than central government ministries, should make all decisions regarding urban development. To what extent do you agree or disagree?",
+    "summaryRu": "Должны ли решения о развитии городов принимать местные сообщества, а не центр?"
+   },
+   {
+    "prompt": "It is sometimes argued that governments should impose a heavy tax on companies that do not allow employees to work remotely. To what extent do you agree or disagree?",
+    "summaryRu": "Следует ли штрафовать налогами компании, которые не разрешают сотрудникам работать удаленно?"
+   },
+   {
+    "prompt": "Some people think that all historical buildings in major cities should be protected by law, even if this slows down modern economic development. To what extent do you agree or disagree?",
+    "summaryRu": "Нужно ли защищать законом все старые здания в ущерб экономическому развитию?"
+   },
+   {
+    "prompt": "Governments should guarantee a basic universal monthly income to every citizen regardless of their employment status. To what extent do you agree or disagree?",
+    "summaryRu": "Должно ли государство гарантировать базовый доход каждому гражданину?"
+   },
+   {
+    "prompt": "Some argue that public healthcare systems should deny expensive treatments to patients whose illnesses are caused by their own unhealthy lifestyle choices. To what extent do you agree or disagree?",
+    "summaryRu": "Стоит ли отказывать в дорогом лечении тем, чья болезнь вызвана нездоровым образом жизни?"
+   },
+   {
+    "prompt": "Many believe that the government should censor internet content that is considered socially harmful or misleading. To what extent do you agree or disagree?",
+    "summaryRu": "Должно ли правительство подвергать цензуре вредный или ложный контент в интернете?"
+   },
+   {
+    "prompt": "Some people think that prison sentences should be replaced with community service and rehabilitation programs for all non-violent crimes. To what extent do you agree or disagree?",
+    "summaryRu": "Стоит ли заменить тюрьмы общественными работами для ненасильственных преступников?"
+   },
+   {
+    "prompt": "Governments should allocate more financial support to elite Olympic athletes than to community sports programs. To what extent do you agree or disagree?",
+    "summaryRu": "Должны ли власти больше поддерживать олимпийцев, а не массовый спорт?"
+   },
+   {
+    "prompt": "Some argue that public universities should be completely free of charge for all domestic students. To what extent do you agree or disagree?",
+    "summaryRu": "Должно ли высшее образование для местных студентов быть абсолютно бесплатным?"
+   },
+   {
+    "prompt": "It is often suggested that governments should limit the number of tourists visiting historical landmarks to protect them from damage. To what extent do you agree or disagree?",
+    "summaryRu": "Стоит ли властям ограничивать число туристов для защиты исторических памятников?"
+   },
+   {
+    "prompt": "Some believe that governments should legally mandate that a certain percentage of corporate board members must be young professionals. To what extent do you agree or disagree?",
+    "summaryRu": "Нужно ли законодательно обязать компании включать молодежь в совет директоров?"
+   }
+  ],
+  "discussion": [
+   {
+    "prompt": "Some people think that governments should invest heavily in space exploration, while others believe this money would be better spent solving earthly problems like poverty and disease. Discuss both views and give your opinion.",
+    "summaryRu": "Стоит ли тратить деньги на космос вместо решения проблем на Земле?"
+   },
+   {
+    "prompt": "Some argue that international trade agreements signed by governments benefit the economy, while others believe they harm local manufacturing and jobs. Discuss both views and give your opinion.",
+    "summaryRu": "Полезны ли международные торговые соглашения для экономики и рабочих мест?"
+   },
+   {
+    "prompt": "Some people believe that governments should control the salaries of top executives in private corporations, while others argue that the free market should determine wages. Discuss both views and give your opinion.",
+    "summaryRu": "Должно ли государство регулировать зарплаты топ-менеджеров частных компаний?"
+   },
+   {
+    "prompt": "Some think that governments should ban the use of cash entirely and move towards a completely digital currency system. Others argue that this violates personal privacy and freedom. Discuss both views and give your opinion.",
+    "summaryRu": "Следует ли полностью отказаться от наличных денег в пользу цифровой валюты?"
+   },
+   {
+    "prompt": "Some believe that governments have a duty to preserve traditional languages and indigenous cultures, while others think that society should naturally adapt to a globalized culture. Discuss both views and give your opinion.",
+    "summaryRu": "Должно ли правительство защищать традиционные языки и культуры от глобализации?"
+   },
+   {
+    "prompt": "Some argue that public parks and natural reserves should be managed by private companies for better efficiency, while others believe they must remain strictly under government control. Discuss both views and give your opinion.",
+    "summaryRu": "Кто должен управлять парками и заповедниками: государство или частный бизнес?"
+   },
+   {
+    "prompt": "Some people think that voting in national elections should be made compulsory by law for all citizens. Others argue that voting should remain a matter of personal choice. Discuss both views and give your opinion.",
+    "summaryRu": "Должно ли участие в выборах быть обязательным для всех граждан?"
+   },
+   {
+    "prompt": "Some believe that governments should provide financial rewards to citizens who adopt eco-friendly habits, while others think that penalties should be used instead. Discuss both views and give your opinion.",
+    "summaryRu": "Что лучше для экологии: поощрять граждан деньгами или штрафовать?"
+   },
+   {
+    "prompt": "Some argue that governments should censor political opinions on social media to prevent social unrest, while others believe in absolute freedom of speech. Discuss both views and give your opinion.",
+    "summaryRu": "Стоит ли цензурировать политические мнения в соцсетях ради общественного порядка?"
+   },
+   {
+    "prompt": "Some people think that funding for scientific research should be decided exclusively by government panels, while others believe private investors should have the main say. Discuss both views and give your opinion.",
+    "summaryRu": "Кто должен решать, какие научные исследования финансировать: государство или частные инвесторы?"
+   },
+   {
+    "prompt": "Some argue that governments should introduce higher taxes on meat and dairy products to reduce greenhouse gas emissions. Others believe this would place an unfair financial burden on lower-income families. Discuss both views and give your opinion.",
+    "summaryRu": "Нужно ли облагать высоким налогом мясо и молоко ради снижения выбросов?"
+   },
+   {
+    "prompt": "Some believe that public museums and art galleries should charge high admission fees for tourists to generate government revenue. Others argue that culture should be accessible to everyone for free. Discuss both views and give your opinion.",
+    "summaryRu": "Должны ли музеи брать плату с туристов для пополнения бюджета?"
+   },
+   {
+    "prompt": "Some people think that governments should increase funding for public arts programs, whereas others argue that artists should rely entirely on commercial success. Discuss both views and give your opinion.",
+    "summaryRu": "Должно ли государство финансировать искусство или художники должны зарабатывать сами?"
+   },
+   {
+    "prompt": "Some argue that national governments should reduce military spending and redirect those funds toward education and healthcare. Others believe strong defense budgets are essential for national security. Discuss both views and give your opinion.",
+    "summaryRu": "Стоит ли сократить военный бюджет в пользу медицины и образования?"
+   },
+   {
+    "prompt": "Some believe that governments should implement strict laws to control urban noise pollution, while others argue that bustling cities naturally have high noise levels. Discuss both views and give your opinion.",
+    "summaryRu": "Должны ли власти строго наказывать за городской шум?"
+   }
+  ],
+  "advantages": [
+   {
+    "prompt": "In many countries, governments are starting to replace human civil servants with artificial intelligence systems to process public services and paperwork. What are the advantages and disadvantages of this trend?",
+    "summaryRu": "Каковы плюсы и минусы замены чиновников на системы искусственного интеллекта?"
+   },
+   {
+    "prompt": "Some governments offer generous financial subsidies to attract foreign multinational corporations to set up offices in their country. Do the advantages of this policy outweigh the disadvantages?",
+    "summaryRu": "Превосходят ли плюсы привлечения транснациональных корпораций их минусы?"
+   },
+   {
+    "prompt": "Many national governments are implementing high carbon taxes on fossil fuels to encourage a transition to renewable energy. What are the advantages and disadvantages of this economic measure?",
+    "summaryRu": "Каковы плюсы и минусы высоких налогов на углеродное топливо?"
+   },
+   {
+    "prompt": "Governments in several nations have introduced mandatory military service for all young adults. Do the advantages of this requirement outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли плюсы обязательной воинской службы ее минусы?"
+   },
+   {
+    "prompt": "Some cities are introducing congestion charging schemes, making drivers pay a fee to enter the city center during peak hours. What are the advantages and disadvantages of this urban policy?",
+    "summaryRu": "Каковы плюсы и минусы платного въезда в центр города в часы пик?"
+   },
+   {
+    "prompt": "Many local governments are banning cars from entering central shopping districts to create pedestrian-only zones. Do the advantages of this approach outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли плюсы создания пешеходных зон в центре города их минусы?"
+   },
+   {
+    "prompt": "Some governments provide free school meals to all children regardless of their family income. What are the advantages and disadvantages of this social program?",
+    "summaryRu": "Каковы плюсы и минусы бесплатного питания во всех школах за счет государства?"
+   },
+   {
+    "prompt": "Governments are increasingly relying on public-private partnerships to build major infrastructure projects like highways and bridges. Do the advantages of these partnerships outweigh the disadvantages?",
+    "summaryRu": "Выгодны ли государственно-частные партнерства при строительстве инфраструктуры?"
+   },
+   {
+    "prompt": "Some countries have lowered the legal voting age to sixteen for all local and national elections. What are the advantages and disadvantages of allowing teenagers to vote?",
+    "summaryRu": "Каковы плюсы и минусы снижения возраста избирателей до 16 лет?"
+   },
+   {
+    "prompt": "Many governments now offer tax incentives for companies that allow their employees to work a four-day week. Do the advantages of this policy outweigh the disadvantages?",
+    "summaryRu": "Стоят ли плюсы стимулирования четырехдневной рабочей недели ее минусов?"
+   },
+   {
+    "prompt": "Some national governments have banned the production and sale of single-use plastics entirely. What are the advantages and disadvantages of this environmental regulation?",
+    "summaryRu": "Каковы плюсы и минусы полного запрета одноразового пластика?"
+   },
+   {
+    "prompt": "Governments in some nations are providing direct financial grants to support local independent journalism. Do the advantages of funding the press outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли плюсы государственного финансирования независимой прессы ее минусы?"
+   },
+   {
+    "prompt": "Some cities have replaced traditional traffic police officers with automated camera surveillance systems. What are the advantages and disadvantages of this technological shift?",
+    "summaryRu": "Каковы плюсы и минусы замены дорожной полиции автоматическими камерами?"
+   },
+   {
+    "prompt": "Many governments are investing heavily in nationwide high-speed rail networks instead of expanding regional airports. Do the advantages of this transport policy outweigh the disadvantages?",
+    "summaryRu": "Выгоднее ли развивать скоростные поезда вместо региональных аэропортов?"
+   },
+   {
+    "prompt": "Some countries have introduced free national childcare programs funded by taxpayer money. What are the advantages and disadvantages of this initiative?",
+    "summaryRu": "Каковы плюсы и минусы бесплатных государственных детских садов?"
+   }
+  ],
+  "problem": [
+   {
+    "prompt": "In many urban areas, public transport systems are overcrowded and unreliable, leading more people to use private cars. What problems does this cause, and what measures can governments take to solve them?",
+    "summaryRu": "Какие проблемы вызывает перегруженный транспорт и как власти могут их решить?"
+   },
+   {
+    "prompt": "Corruption among government officials remains a major obstacle to economic development in many nations. What are the causes of this problem, and what solutions can be implemented?",
+    "summaryRu": "ковы причины коррупции среди чиновников и как с ней бороться?"
+   },
+   {
+    "prompt": "Many young people in modern cities cannot afford to buy or rent housing due to skyrocketing property prices. What problems does this housing crisis create, and how can governments address it?",
+    "summaryRu": "К каким проблемам приводит жилищный кризис и что может сделать правительство?"
+   },
+   {
+    "prompt": "Public healthcare systems in many countries are suffering from severe staff shortages and long waiting lists for medical procedures. What are the causes of this issue, and what measures can be taken?",
+    "summaryRu": "Каковы причины нехватки врачей в больницах и как решить эту проблему?"
+   },
+   {
+    "prompt": "Youth unemployment rates are exceptionally high in several developing and developed nations. What problems does this cause for society, and what solutions can governments provide?",
+    "summaryRu": "К чему ведет высокая безработица среди молодежи и как ее снизить?"
+   },
+   {
+    "prompt": "Many national governments are facing a crisis as their populations age rapidly, leading to shrinking workforces and strained pension funds. What problems does this demographic shift cause, and what solutions are available?",
+    "summaryRu": "Какие проблемы создает старение населения и как власти могут помочь пенсионной системе?"
+   },
+   {
+    "prompt": "Air pollution in major metropolitan areas is reaching hazardous levels due to industrial emissions and heavy traffic. What are the causes of this situation, and what measures should governments implement?",
+    "summaryRu": "Каковы причины сильного загрязнения воздуха в мегаполисах и как его уменьшить?"
+   },
+   {
+    "prompt": "In some regions, rural areas are being depopulated as young people migrate entirely to major cities. What problems does this trend create, and how can governments encourage people to stay in the countryside?",
+    "summaryRu": "К каким проблемам приводит отток молодежи из сел и как вернуть их обратно?"
+   },
+   {
+    "prompt": "Public schools in many disadvantaged neighborhoods lack adequate resources, modern technology, and qualified teachers. What problems does this educational inequality cause, and what solutions can be introduced?",
+    "summaryRu": "Каковы последствия неравенства в образовании и как улучшить школы в бедных районах?"
+   },
+   {
+    "prompt": "Many governments are struggling with massive national debts that limit their ability to invest in public services. What are the causes of this financial problem, and what measures can be taken to reduce debt?",
+    "summaryRu": "Каковы причины огромного госдолга и как правительства могут его сократить?"
+   },
+   {
+    "prompt": "The overuse of digital technologies and social media among teenagers is leading to mental health crises. What problems does this create for society, and what actions should governments take?",
+    "summaryRu": "Как гаджеты и соцсети влияют на психику подростков и что может предпринять правительство?"
+   },
+   {
+    "prompt": "Food waste is a growing concern in wealthy nations, while food insecurity affects vulnerable populations elsewhere. What are the causes of this issue, and what solutions can governments implement?",
+    "summaryRu": "Каковы причины пищевых отходов при наличии голодающих и как это исправить?"
+   },
+   {
+    "prompt": "Many historical monuments and archaeological sites are deteriorating rapidly due to tourism and lack of maintenance. What problems does this loss of heritage cause, and how can governments protect these sites?",
+    "summaryRu": "К чему ведет разрушение исторических памятников и как их защитить?"
+   },
+   {
+    "prompt": "Traffic accidents caused by distracted driving and speeding continue to claim thousands of lives annually. What are the causes of this road safety crisis, and what measures can governments take?",
+    "summaryRu": "Каковы причины аварий на дорогах и какие меры помогут спасти жизни?"
+   },
+   {
+    "prompt": "Water scarcity is becoming a critical issue in many arid regions around the world. What problems does this water shortage cause, and what solutions can governments put into practice?",
+    "summaryRu": "К каким проблемам приводит нехватка воды и как решить этот водный кризис?"
+   }
+  ],
+  "twopart": [
+   {
+    "prompt": "In many countries, voter turnout in elections is steadily decreasing, especially among younger generations. Why are young people losing interest in politics, and what can governments do to encourage greater civic participation?",
+    "summaryRu": "Почему молодежь не ходит на выборы и как вовлечь ее в политику?"
+   },
+   {
+    "prompt": "Governments often spend large amounts of money on hosting international sports events like the Olympics. Why do cities compete to host these events, and do you think the benefits outweigh the costs?",
+    "summaryRu": "Зачем города борются за проведение Олимпиад и окупаются ли эти затраты?"
+   },
+   {
+    "prompt": "Many governments are increasing investments in renewable energy sources such as wind and solar power. Why is this transition necessary, and what challenges do governments face in implementing it?",
+    "summaryRu": "Почему необходим переход на зеленую энергетику и с какими трудностями сталкиваются власти?"
+   },
+   {
+    "prompt": "Public spending on arts and culture is often criticized when basic public services like healthcare are underfunded. Why do governments fund the arts, and should cultural budgets be reduced to support essential services?",
+    "summaryRu": "Зачем финансировать культуру при проблемах в медицине и стоит ли сокращать эти расходы?"
+   },
+   {
+    "prompt": "In some nations, the gap between the rich and the poor is widening significantly. What factors contribute to this growing inequality, and how can government tax policies address the issue?",
+    "summaryRu": "Почему растет пропасть между богатыми и бедными и как налоги могут это исправить?"
+   },
+   {
+    "prompt": "Many governments monitor internet traffic and collect digital data on citizens to enhance national security. Why is state surveillance increasing, and what are the implications for individual privacy?",
+    "summaryRu": "Зачем усиливается слежка в интернете и что это значит для частной жизни?"
+   },
+   {
+    "prompt": "Some citizens choose to move abroad for better career opportunities, resulting in a brain drain for their home countries. Why do skilled workers leave, and what can governments do to persuade them to stay?",
+    "summaryRu": "Почему квалифицированные кадры уезжают за границу и как вернуть их на родину?"
+   },
+   {
+    "prompt": "Governments in several developed countries are introducing policies to encourage higher birth rates. Why are birth rates declining in these societies, and how effective are government incentives likely to be?",
+    "summaryRu": "Почему падает рождаемость и помогут ли государственные стимулы?"
+   },
+   {
+    "prompt": "The cost of higher education is rising rapidly, forcing many students to graduate with significant debt. Why has university education become so expensive, and what role should the government play in funding it?",
+    "summaryRu": "Почему учеба в вузе стала такой дорогой и должно ли государство ее оплачивать?"
+   },
+   {
+    "prompt": "Many national governments are implementing strict regulations on foreign technology companies operating within their borders. Why are these regulations being introduced, and what impact do they have on the economy?",
+    "summaryRu": "Зачем вводят жесткие правила для ИТ-компаний и как это влияет на экономику?"
+   },
+   {
+    "prompt": "Tourism has become a major source of revenue for many developing countries, but it also creates cultural and environmental challenges. Why is tourism so important to local economies, and how can governments manage its negative impacts?",
+    "summaryRu": "Почему туризм важен для экономики и как властям бороться с его негативными последствиями?"
+   },
+   {
+    "prompt": "Some governments provide financial assistance to struggling farmers to ensure food security. Why is agricultural support necessary, and what problems might this form of state intervention cause?",
+    "summaryRu": "Зачем поддерживать фермеров деньгами и какие проблемы это может вызвать?"
+   },
+   {
+    "prompt": "In modern society, many people choose to work well past the traditional retirement age. Why is this trend occurring, and how should governments adjust pension policies to accommodate older workers?",
+    "summaryRu": "Почему люди продолжают работать после пенсионного возраста и как изменить пенсий?"
+   },
+   {
+    "prompt": "Governments frequently implement advertising campaigns to promote healthy lifestyles and disease prevention. Why do authorities rely on public health campaigns, and how successful are they in changing behavior?",
+    "summaryRu": "Зачем нужны социальные кампании о здоровье и насколько они эффективны?"
+   },
+   {
+    "prompt": "Many cities around the world are investing in extensive bicycle lane networks. Why are local authorities encouraging cycling, and what difficulties do they face when redesigning urban streets?",
+    "summaryRu": "Зачем города развивают сеть велодорожек и с какими трудностями сталкиваются власти?"
+   }
+  ]
+ },
+ "model": "gemini-3.5-flash-lite",
+ "updated": "2026-12-01T12:15:54.454Z"
+}

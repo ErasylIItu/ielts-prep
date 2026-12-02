@@ -1,0 +1,313 @@
+{
+ "theme": "Cities",
+ "sets": {
+  "opinion": [
+   {
+    "prompt": "Many modern cities are replacing traditional green spaces with high-rise residential buildings. To what extent do you agree or disagree that urban housing needs are more important than preserving city parks?",
+    "summaryRu": "Согласны ли вы, что потребности в жилье важнее сохранения городских парков?"
+   },
+   {
+    "prompt": "Some people believe that private cars should be completely banned from the downtown areas of major cities to reduce pollution and traffic. To what extent do you agree or disagree?",
+    "summaryRu": "Согласны ли вы с полным запретом личных автомобилей в центрах крупных городов?"
+   },
+   {
+    "prompt": "With the rise of remote work, living in large metropolitan areas is no longer necessary for many career professionals. To what extent do you agree or disagree that people will abandon mega-cities in the near future?",
+    "summaryRu": "Согласны ли вы, что люди скоро перестанут жить в мегаполисах из-за удаленной работы?"
+   },
+   {
+    "prompt": "Some city planners argue that historical buildings should be demolished to make way for modern, efficient infrastructure. To what extent do you agree or disagree with this approach?",
+    "summaryRu": "Согласны ли вы с тем, что исторические здания следует сносить ради современной инфраструктуры?"
+   },
+   {
+    "prompt": "Public transport within major urban centers should be entirely free of charge for all residents, funded by higher municipal taxes. To what extent do you agree or disagree?",
+    "summaryRu": "Согласны ли вы, что общественный транспорт в городах должен быть бесплатным за счет налогов?"
+   },
+   {
+    "prompt": "Living in a large city offers children better educational and cultural opportunities than growing up in the countryside. To what extent do you agree or disagree?",
+    "summaryRu": "Согласны ли вы, что жизнь в большом городе дает детям лучшие возможности, чем деревня?"
+   },
+   {
+    "prompt": "Governments should invest heavily in smart city technologies to monitor citizens and improve public safety. To what extent do you agree or disagree with increasing digital surveillance in urban areas?",
+    "summaryRu": "Согласны ли вы с усилением цифрового наблюдения в городах ради общественной безопасности?"
+   },
+   {
+    "prompt": "Some argue that skyscrapers damage the traditional aesthetic and identity of historic cities. To what extent do you agree or disagree that high-rise construction should be strictly limited?",
+    "summaryRu": "Согласны ли вы, что строительство высоток нужно строго ограничивать для сохранения облика городов?"
+   },
+   {
+    "prompt": "Urban areas are becoming too noisy, fast-paced, and stressful for human well-being. To what extent do you agree or disagree that city life has a predominantly negative impact on mental health?",
+    "summaryRu": "Согласны ли вы, что городская жизнь в основном негативно влияет на психическое здоровье?"
+   },
+   {
+    "prompt": "To solve housing shortages, cities should focus on building upward with skyscrapers rather than expanding outward into surrounding rural land. To what extent do you agree or disagree?",
+    "summaryRu": "Согласны ли вы, что города должны расти вверх, а не вширь, для решения жилищного кризиса?"
+   },
+   {
+    "prompt": "Some believe that municipal governments should financially subsidize local independent shops to protect them from large supermarket chains in city centers. To what extent do you agree or disagree?",
+    "summaryRu": "Согласны ли вы, что власти должны субсидировать мелкие магазины в городах?"
+   },
+   {
+    "prompt": "Pedestrianizing all shopping streets in city centers is the most effective way to encourage healthier lifestyles and reduce emissions. To what extent do you agree or disagree?",
+    "summaryRu": "Согласны ли вы, что пешеходные зоны в центрах городов эффективнее всего улучшают экологию?"
+   },
+   {
+    "prompt": "As cities grow denser, pet ownership should be restricted in high-rise apartment buildings. To what extent do you agree or disagree with this regulation?",
+    "summaryRu": "Согласны ли вы с ограничением содержания домашних животных в многоэтажках?"
+   },
+   {
+    "prompt": "The development of massive entertainment complexes and shopping malls ruins the community spirit of traditional neighborhoods. To what extent do you agree or disagree?",
+    "summaryRu": "Согласны ли вы, что крупные ТРЦ разрушают общинный дух традиционных районов?"
+   },
+   {
+    "prompt": "Municipal authorities should prioritize the construction of bicycle lanes over the creation of additional parking spaces for cars. To what extent do you agree or disagree?",
+    "summaryRu": "Согласны ли вы, что власти должны строить велодорожки вместо парковок для машин?"
+   }
+  ],
+  "discussion": [
+   {
+    "prompt": "Some people think that living in high-rise apartment blocks is the best solution for growing urban populations. Others believe that living in suburban houses with gardens is a better choice. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите оба варианта жилья в городе: высотки против загородных домов с садом."
+   },
+   {
+    "prompt": "Some believe that cities should spend budget on expanding public transport networks, while others argue that upgrading roads and building flyovers for cars is more important. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите мнение о развитии общественного транспорта против улучшения дорог для машин."
+   },
+   {
+    "prompt": "Some people think that cultural events and museums should be free for all city residents, whereas others believe that visitors should pay admission fees to maintain these facilities. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите, должны ли музеи и культурные события быть бесплатными для горожан."
+   },
+   {
+    "prompt": "Some argue that urban regeneration projects should focus on building modern commercial centers, while others think restoring old architecture is more vital for a city's identity. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите два подхода к обновлению городов: современные бизнес-центры или реставрация старины."
+   },
+   {
+    "prompt": "Some people believe that street art and graffiti should be officially encouraged and given designated public spaces in cities, while others argue it is vandalism that ruins urban aesthetics. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите разные мнения о граффити и уличном искусстве в городской среде."
+   },
+   {
+    "prompt": "Some think that city authorities should ban stray animals from the streets and place them in shelters, while others believe that communities should care for them outdoors. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите два подхода к проблеме бродячих животных на улицах городов."
+   },
+   {
+    "prompt": "Some people argue that large cities offer better career opportunities that outweigh the high cost of living, while others believe small towns provide a better quality of life. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите сравнение карьерных возможностей в мегаполисе и качества жизни в малых городах."
+   },
+   {
+    "prompt": "Some believe that automated traffic cameras are the best way to enforce road safety in cities, whereas others argue that a visible police presence is more effective. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите эффективность автоматических камер на дорогах против работы дорожной полиции."
+   },
+   {
+    "prompt": "Some people think that cities should expand outward to accommodate new residents, while others argue they should grow denser by building upward and saving surrounding land. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите расширение городов вширь по сравнению с увеличением их плотности и высотности."
+   },
+   {
+    "prompt": "Some argue that private companies should manage public urban parks to ensure cleanliness and modern facilities, while others believe parks must remain under government control. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите управление городскими парками частными компаниями или государством."
+   },
+   {
+    "prompt": "Some people believe that high-density cities encourage creativity and economic growth, while others argue that such environments cause social isolation and stress. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите влияние высокой плотности населения на инновации и психологическое состояние."
+   },
+   {
+    "prompt": "Some think that historic city centers should be completely closed to modern motor vehicles, whereas others believe this would harm local businesses. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите закрытие исторических центров городов для транспорта ради сохранения архитектуры и экологии."
+   },
+   {
+    "prompt": "Some argue that urban populations should rely more on smart technologies for daily navigation, while others believe this reduces people's natural sense of direction and awareness. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите зависимость горожан от умных навигационных технологий."
+   },
+   {
+    "prompt": "Some people believe that local councils should build more sports complexes and gyms for residents, while others think funding should go to green outdoor parks for general recreation. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите приоритет крытых спорткомплексов против зеленых парков на открытом воздухе."
+   },
+   {
+    "prompt": "Some argue that bright neon advertisements and digital billboards make cities vibrant and modern, while others believe they cause light pollution and distraction. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите влияние яркой наружной рекламы и экранов на облик и безопасность ночного города."
+   }
+  ],
+  "advantages": [
+   {
+    "prompt": "In many cities, old industrial zones are being converted into modern residential and creative spaces. What are the advantages and disadvantages of urban regeneration projects?",
+    "summaryRu": "Каковы плюсы и минусы превращения старых промышленных зон в жилые районы?"
+   },
+   {
+    "prompt": "More and more people choose to rent or buy apartments in gated communities within large cities. What are the advantages and disadvantages of living in a gated residential community?",
+    "summaryRu": "Каковы преимущества и недостатки проживания в закрытых жилых комплексах?"
+   },
+   {
+    "prompt": "Many cities are introducing congestion charges for motorists entering downtown areas. What are the advantages and disadvantages of charging drivers to enter city centers?",
+    "summaryRu": "Каковы плюсы и минусы платы за въезд автомобилей в центр города?"
+   },
+   {
+    "prompt": "The development of vertical farming inside skyscraper buildings is becoming popular in some metropolitan areas. What are the advantages and disadvantages of growing food within cities?",
+    "summaryRu": "Каковы преимущества и недостатки выращивания продуктов питания внутри городов?"
+   },
+   {
+    "prompt": "Many municipalities are installing extensive public Wi-Fi networks across entire urban districts. What are the advantages and disadvantages of providing free city-wide internet access?",
+    "summaryRu": "Каковы плюсы и минусы бесплатного городского Wi-Fi на всей территории?"
+   },
+   {
+    "prompt": "Some cities are banning large chain stores from local neighborhoods to support small family-owned businesses. What are the advantages and disadvantages of restricting multinational retailers?",
+    "summaryRu": "Каковы преимущества и недостатки запрета на открытие крупных сетевых магазинов?"
+   },
+   {
+    "prompt": "Shared electric scooters are now common forms of micro-mobility on city streets. What are the advantages and disadvantages of using shared e-scooters for urban transport?",
+    "summaryRu": "Каковы плюсы и минусы использования арендованных электросамокатов в городе?"
+   },
+   {
+    "prompt": "Many modern apartments in mega-cities are built with very small square meters to reduce property prices. What are the advantages and disadvantages of living in tiny urban apartments?",
+    "summaryRu": "Каковы преимущества и недостатки проживания в очень маленьких городских квартирах?"
+   },
+   {
+    "prompt": "Night-time economies, including 24-hour shops and cafes, are expanding in large cities. What are the advantages and disadvantages of a 24-hour city lifestyle?",
+    "summaryRu": "Каковы плюсы и минусы круглосуточного режима работы городской инфраструктуры?"
+   },
+   {
+    "prompt": "More cities are organizing car-free weekends where central streets are closed to all motor vehicles. What are the advantages and disadvantages of car-free city initiatives?",
+    "summaryRu": "Каковы преимущества и недостатки инициатив по проведению дней без автомобилей в городах?"
+   },
+   {
+    "prompt": "Urban councils are increasingly outsourcing public services, such as waste management and park maintenance, to private companies. What are the advantages and disadvantages of privatizing municipal services?",
+    "summaryRu": "Каковы плюсы и минусы передачи городских служб в управление частным компаниям?"
+   },
+   {
+    "prompt": "Some cities use advanced facial recognition systems in public spaces to catch criminals and reduce crime rates. What are the advantages and disadvantages of widespread facial recognition in cities?",
+    "summaryRu": "Каковы преимущества и недостатки систем распознавания лиц в общественных местах городов?"
+   },
+   {
+    "prompt": "The transformation of urban rooftops into community gardens and green spaces is on the rise. What are the advantages and disadvantages of developing rooftop gardens?",
+    "summaryRu": "Каковы плюсы и минусы обустройства садов на крышах зданий в городах?"
+   },
+   {
+    "prompt": "Many metropolitan governments are offering financial incentives for companies to move their headquarters to smaller regional cities. What are the advantages and disadvantages of decentralizing business hubs?",
+    "summaryRu": "Каковы преимущества и недостатки переноса бизнес-центров в региональные города?"
+   },
+   {
+    "prompt": "The construction of underground pedestrian walkways and shopping concourses is common in freezing northern cities. What are the advantages and disadvantages of extensive underground city networks?",
+    "summaryRu": "Каковы плюсы и минусы подземных пешеходных и торговых сетей в северных городах?"
+   }
+  ],
+  "problem": [
+   {
+    "prompt": "Traffic congestion in major cities is worsening every year, leading to lost time and increased air pollution. What are the causes of this problem and what measures can be taken to solve it?",
+    "summaryRu": "Каковы причины автомобильных пробок в городах и как их решить?"
+   },
+   {
+    "prompt": "Housing affordability has become a major crisis in many metropolitan areas, making it difficult for young people to buy or rent a home. What are the reasons behind this issue and what solutions can be implemented?",
+    "summaryRu": "Каковы причины жилищного кризиса в городах и какие меры могут помочь?"
+   },
+   {
+    "prompt": "In many growing cities, the amount of household waste generated daily is overwhelming municipal disposal systems. What problems does this cause and what solutions can governments and citizens apply?",
+    "summaryRu": "Какие проблемы создает рост мусора в городах и как с этим бороться?"
+   },
+   {
+    "prompt": "Many residents in modern cities experience feelings of isolation and loneliness despite living close to thousands of other people. What causes this social disconnection and how can communities overcome it?",
+    "summaryRu": "Почему жители мегаполисов чувствуют себя одинокими и как решить эту проблему?"
+   },
+   {
+    "prompt": "Noise pollution from traffic, construction, and nightlife is severely impacting the quality of life in cities. What problems does chronic urban noise cause, and how can authorities reduce it?",
+    "summaryRu": "Как городской шум влияет на жизнь людей и какие меры помогут снизить его уровень?"
+   },
+   {
+    "prompt": "Public transport systems in many cities are overcrowded and unreliable during peak commuting hours. What are the causes of this issue and what improvements can be made?",
+    "summaryRu": "Каковы причины перегруженности общественного транспорта и как повысить его надежность?"
+   },
+   {
+    "prompt": "The lack of adequate parking spaces in busy urban areas creates daily frustration for drivers. What problems does this shortage cause and what solutions can city planners introduce?",
+    "summaryRu": "Какие проблемы вызывает нехватка парковок в городах и как ее решить?"
+   },
+   {
+    "prompt": "Many historic neighborhoods in major cities are losing their unique character due to rapid commercialization and tourism. What are the effects of this trend and how can local heritage be protected?",
+    "summaryRu": "К чему приводит коммерциализация исторических районов и как защитить культурное наследие?"
+   },
+   {
+    "prompt": "Light pollution from street lamps and illuminated signs is becoming a severe issue in modern cities. What problems does excessive artificial lighting cause and how can it be controlled?",
+    "summaryRu": "Какие проблемы создает световое загрязнение в городах и как его контролировать?"
+   },
+   {
+    "prompt": "Poverty and homelessness are increasingly visible problems in the downtown areas of wealthy global cities. What are the underlying causes of urban homelessness and what measures can solve it?",
+    "summaryRu": "Каковы причины бездомности в городах и какие меры помогут её искоренить?"
+   },
+   {
+    "prompt": "Many urban schools are struggling with severe overcrowding due to rapid population growth in city centers. What problems does this create for students and teachers, and what solutions are available?",
+    "summaryRu": "Какие трудности создает переполненность городских школ и как их преодолеть?"
+   },
+   {
+    "prompt": "Rainwater drainage systems in many old cities fail during heavy storms, causing widespread flooding. What are the causes of urban flooding and what infrastructural solutions can prevent it?",
+    "summaryRu": "Каковы причины городских наводнений во время дождей и как их предотвратить?"
+   },
+   {
+    "prompt": "The rapid expansion of cities often leads to the destruction of local wildlife habitats and loss of biodiversity. What problems arise from this loss of nature, and how can cities become more eco-friendly?",
+    "summaryRu": "Какие последствия имеет уничтожение природы при росте городов и как сделать их экологичнее?"
+   },
+   {
+    "prompt": "Vandalism and petty crime in public parks and transit stations reduce safety for urban residents. What causes people to commit such acts in cities and how can safety be improved?",
+    "summaryRu": "Каковы причины вандализма в общественных местах и как повысить безопасность в городе?"
+   }
+  ],
+  "twopart": [
+   {
+    "prompt": "More people are moving from rural areas to large cities in search of a better life. Why is this trend happening, and what impact does it have on the development of rural regions?",
+    "summaryRu": "Почему люди переезжают из сел в города и как это влияет на развитие деревень?"
+   },
+   {
+    "prompt": "City centers are becoming increasingly commercialized, with traditional shops replaced by international franchises. Why is this happening, and is it a positive or negative development?",
+    "summaryRu": "Почему местные магазины в центрах заменяются франшизами и хорошо ли это?"
+   },
+   {
+    "prompt": "Many governments spend large amounts of money on hosting international events like the Olympics in major cities. Why do cities want to host such events, and who benefits the most from them?",
+    "summaryRu": "Зачем города борются за проведение масштабных мировых событий и кто от этого выигрывает?"
+   },
+   {
+    "prompt": "Living costs in global metropolitan areas have risen dramatically in recent years. What factors contribute to this high cost of living, and how does it affect the daily lives of ordinary workers?",
+    "summaryRu": "Какие факторы вызывают рост стоимости жизни в мегаполисах и как это влияет на работников?"
+   },
+   {
+    "prompt": "Urban green spaces such as parks and botanical gardens are frequently being reduced to make room for new buildings. Why is this happening, and what effect does a lack of greenery have on city residents?",
+    "summaryRu": "Почему парки застраивают зданиями и как дефицит зелени влияет на горожан?"
+   },
+   {
+    "prompt": "Bicycles are becoming a popular alternative to cars in many modern cities. Why has this trend grown, and what challenges do cyclists face on urban roads?",
+    "summaryRu": "Почему велосипеды стали популярны в городах и с какими трудностями сталкиваются велосипедисты?"
+   },
+   {
+    "prompt": "Skyscrapers are dominating the skylines of major cities around the world. Why are high-rise buildings becoming so common, and do they improve or worsen the quality of urban life?",
+    "summaryRu": "Почему небоскребы заполонили города и улучшают ли они качество жизни?"
+   },
+   {
+    "prompt": "Many cities are introducing smart technologies to manage traffic, energy, and waste. What are the main features of a smart city, and how do they change the way citizens live?",
+    "summaryRu": "Каковы особенности умных городов и как они меняют жизнь граждан?"
+   },
+   {
+    "prompt": "Tourism has become a major source of income for many historic cities, but it also causes significant disruption. Why do tourists flock to certain cities, and how can local authorities balance tourism with residents' needs?",
+    "summaryRu": "Почему туристы едут в определенные города и как властям соблюдать баланс интересов?"
+   },
+   {
+    "prompt": "Public art, such as sculptures and murals, is frequently funded by city councils. Why do authorities invest in public art, and how do citizens generally respond to these installations?",
+    "summaryRu": "Зачем власти финансируют уличное искусство и как на это реагируют жители?"
+   },
+   {
+    "prompt": "Urban sprawl causes cities to expand over vast areas of land. What drives this horizontal expansion, and what are the main consequences for people's daily commutes?",
+    "summaryRu": "Что движет горизонтальным расширением городов и каковы последствия для поездок на работу?"
+   },
+   {
+    "prompt": "Many traditional markets in city centers are being replaced by modern shopping malls. Why is this shift occurring, and is it losing an important part of local culture?",
+    "summaryRu": "Почему традиционные рынки заменяются ТРЦ и теряется ли при этом культура?"
+   },
+   {
+    "prompt": "Some large cities suffer from severe water shortages during dry seasons. What causes these water crises in urban areas, and how can citizens be encouraged to conserve water?",
+    "summaryRu": "Каковы причины нехватки воды в городах и как приучить жителей к экономии?"
+   },
+   {
+    "prompt": "Municipal libraries and community centers are facing budget cuts in many cities. Why are these public institutions losing funding, and why are they still important for local communities?",
+    "summaryRu": "Почему библиотеки теряют финансирование и почему они важны для общества?"
+   },
+   {
+    "prompt": "Many urban neighborhoods are experiencing rapid gentrification, where wealthier residents move in and housing prices soar. What causes gentrification to occur, and what are the consequences for original residents?",
+    "summaryRu": "Каковы причины джентрификации и каковы её последствия для коренных жителей?"
+   }
+  ]
+ },
+ "model": "gemini-3.5-flash-lite",
+ "updated": "2026-12-01T12:17:33.166Z"
+}

@@ -9,7 +9,7 @@ import { PHRASES, NUDGES, phraseList, phraseKey } from '../data/speaking-phrases
 import { startRecording, getMic, releaseMic } from '../speaking/recorder.js';
 import { speak, stopSpeaking, canSpeak, unlockAudio } from '../speaking/voice.js';
 import { LINES, part1Intro, part3Intro } from '../data/examiner-lines.js';
-import { analyzeAnswer, AnalysisQueue, finalReport, saveAttempt, getTarget, getPlan, getTopicVocab } from '../speaking/state.js';
+import { analyzeAnswer, analyzeGroup, GROUP_BYTES, AnalysisQueue, finalReport, saveAttempt, getTarget, getPlan, getTopicVocab } from '../speaking/state.js';
 import { answerFeedback } from '../speaking/ui.js';
 import { topicById } from '../data/speaking-topics.js';
 import { today } from '../dates.js';
@@ -42,6 +42,27 @@ export async function render(host, _p, query) {
 
   const answers = [];
   const queue = new AnalysisQueue();
+  // Test mode: answers are sent in groups (one request per ~8 MB of audio) instead of one by one.
+  let group = [], groupBytes = 0;
+  const flushGroup = () => {
+    if (!group.length) return;
+    const batch = group;
+    group = []; groupBytes = 0;
+    queue.add(() => analyzeGroup({ entries: batch.map((a) => ({ item: a, rec: a.rec })), targetBand: target })).then((res) => {
+      batch.forEach((a, i) => { if (res.ok) a.analysis = res.value[i]; else a.error = res.error; });
+    });
+  };
+  /** Analyse failed answers again, together in as few requests as possible. */
+  const retryFailed = async (list) => {
+    for (let i = 0; i < list.length;) {
+      const batch = [];
+      for (let bytes = 0; i < list.length && (!batch.length || bytes + list[i].rec.blob.size <= GROUP_BYTES); i++) { batch.push(list[i]); bytes += list[i].rec.blob.size; }
+      try {
+        const res = await analyzeGroup({ entries: batch.map((a) => ({ item: a, rec: a.rec })), targetBand: target });
+        batch.forEach((a, j) => { a.analysis = res[j]; a.error = null; });
+      } catch (err) { batch.forEach((a) => { a.error = err; }); }
+    }
+  };
   let idx = 0, rec = null, destroyed = false, started = false, finished = false;
   let timers = [];
   let repeatsLeft = 1;
@@ -260,9 +281,10 @@ export async function render(host, _p, query) {
     const answer = { ...item, targetBand: target, durationSec: r.durationSec, rec: r, audioUrl, analysis: null };
     answers[idx] = answer;
     if (mode === 'test') {
-      queue.add(() => analyzeAnswer({ item, rec: r, mode, targetBand: target })).then((res) => {
-        if (res.ok) answer.analysis = res.value; else answer.error = res.error;
-      });
+      if (group.length && groupBytes + r.blob.size > GROUP_BYTES) flushGroup();
+      group.push(answer);
+      groupBytes += r.blob.size;
+      if (idx >= items.length - 1) flushGroup();
       idx++;
       next();
     } else feedback(answer);
@@ -306,23 +328,21 @@ export async function render(host, _p, query) {
       const draw = (msg) => mount(root, html`${head(t('Results'))}<div class="card card--hero stack">
         <p class="card__title">${t('That is the end of the speaking test.')}</p>
         <p class="small muted" data-msg>${msg}</p>${skeleton(3, { card: false })}</div>`);
-      draw(t('Analysing your answers: {a} of {b}…', { a: queue.done, b: queue.total }));
-      const tick = every(() => { const m = root.querySelector('[data-msg]'); if (m && queue.done < queue.total) m.textContent = t('Analysing your answers: {a} of {b}…', { a: queue.done, b: queue.total }); }, 700);
+      flushGroup(); // the test was ended early: send what is left
+      const ready = () => done.filter((a) => a.analysis || a.error).length;
+      draw(t('Analysing your answers: {a} of {b}…', { a: ready(), b: done.length }));
+      const tick = every(() => { const m = root.querySelector('[data-msg]'); if (m && ready() < done.length) m.textContent = t('Analysing your answers: {a} of {b}…', { a: ready(), b: done.length }); }, 700);
       await queue.all();
       clearInterval(tick);
       // Retry failed answers once
-      for (const a of done) {
-        if (!a.analysis) {
-          try { a.analysis = await analyzeAnswer({ item: a, rec: a.rec, mode, targetBand: target }); a.error = null; } catch (err) { a.error = err; }
-        }
-      }
+      await retryFailed(done.filter((a) => !a.analysis));
       const runReport = async () => {
         const failed = done.filter((a) => !a.analysis);
         if (failed.length) {
           const box = root.querySelector('.card');
           renderError(box, failed[0].error || { message: t('Some answers could not be analysed.') }, async () => {
             draw(t('Trying again…'));
-            for (const a of failed) { try { a.analysis = await analyzeAnswer({ item: a, rec: a.rec, mode, targetBand: target }); } catch (err) { a.error = err; } }
+            await retryFailed(failed);
             runReport();
           });
           return;

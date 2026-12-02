@@ -1,0 +1,309 @@
+{
+ "theme": "Technology",
+ "sets": {
+  "opinion": [
+   {
+    "prompt": "Some people believe that modern technology has made our lives too complex and stressful, while others feel it brings peace of mind. To what extent do you agree or disagree?",
+    "summaryRu": "Согласны ли вы с тем, что современные технологии делают нашу жизнь слишком сложной и стрессовой?"
+   },
+   {
+    "prompt": "Artificial intelligence will eventually replace human teachers in the classroom entirely. To what extent do you agree or disagree?",
+    "summaryRu": "Согласны ли вы с тем, что искусственный интеллект со временем полностью заменит учителей?"
+   },
+   {
+    "prompt": "Governments should heavily tax companies that produce single-use electronic devices to reduce environmental damage. To what extent do you agree or disagree?",
+    "summaryRu": "Должны ли правительства облагать тяжелыми налогами компании, производящие одноразовую электронику?"
+   },
+   {
+    "prompt": "The increasing reliance on smartphones for communication has destroyed genuine human relationships. To what extent do you agree or disagree?",
+    "summaryRu": "Разрушила ли возросшая зависимость от смартфонов настоящие человеческие отношения?"
+   },
+   {
+    "prompt": "Space exploration is a waste of financial resources that should instead be spent on solving technology-related problems on Earth. To what extent do you agree or disagree?",
+    "summaryRu": "Является ли освоение космоса пустой тратой ресурсов, которые лучше потратить на проблемы Земли?"
+   },
+   {
+    "prompt": "Online shopping has completely ruined traditional retail stores and local communities. To what extent do you agree or disagree?",
+    "summaryRu": "Полностью ли онлайн-покупки разрушили традиционную розничную торговлю и местные сообщества?"
+   },
+   {
+    "prompt": "Children under the age of ten should be strictly prohibited from using tablets and smartphones for entertainment. To what extent do you agree or disagree?",
+    "summaryRu": "Следует ли строго запретить детям до десяти лет пользоваться гаджетами для развлечений?"
+   },
+   {
+    "prompt": "Working from home using digital technology reduces productivity and damages team spirit. To what extent do you agree or disagree?",
+    "summaryRu": "Снижает ли удаленная работа с использованием цифровых технологий производительность и командный дух?"
+   },
+   {
+    "prompt": "Biometric data collection by tech giants is a necessary security measure rather than an invasion of privacy. To what extent do you agree or disagree?",
+    "summaryRu": "Является ли сбор биометрических данных необходимой мерой безопасности, а не вторжением в частную жизнь?"
+   },
+   {
+    "prompt": "Printed books will completely disappear within the next twenty years because of e-readers and audiobooks. To what extent do you agree or disagree?",
+    "summaryRu": "Исчезнут ли печатные книги полностью в ближайшие двадцать лет из-за электронных?"
+   },
+   {
+    "prompt": "Social media algorithms that dictate what news people see are a major threat to democracy. To what extent do you agree or disagree?",
+    "summaryRu": "Являются ли алгоритмы социальных сетей, определяющие новости, угрозой для демократии?"
+   },
+   {
+    "prompt": "Technological advancements in agriculture have brought more harm than good to the natural ecosystem. To what extent do you agree or disagree?",
+    "summaryRu": "Принесли ли технологические достижения в сельском хозяйстве больше вреда, чем пользы?"
+   },
+   {
+    "prompt": "Driverless cars will never be safe enough to replace human drivers on public roads. To what extent do you agree or disagree?",
+    "summaryRu": "Станут ли беспилотные автомобили достаточно безопасными, чтобы заменить водителей?"
+   },
+   {
+    "prompt": "The rapid pace of technological change creates a permanent gap between older and younger generations. To what extent do you agree or disagree?",
+    "summaryRu": "Создает ли быстрый темп технологических изменений пропасть между поколениями?"
+   },
+   {
+    "prompt": "Virtual reality will soon replace real-world travel and tourism for the majority of people. To what extent do you agree or disagree?",
+    "summaryRu": "Заменит ли виртуальная реальность реальные путешествия для большинства людей?"
+   }
+  ],
+  "discussion": [
+   {
+    "prompt": "Some people think that scientific research should focus on curing diseases, while others argue that space technology deserves more funding. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите оба мнения: следует ли науке фокусироваться на лечении болезней или на космосе?"
+   },
+   {
+    "prompt": "Some argue that online learning is superior to traditional classroom education, whereas others believe face-to-face interaction is irreplaceable. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите оба мнения: лучше ли онлайн-обучение традиционному?"
+   },
+   {
+    "prompt": "While some believe that robots will create more jobs than they destroy, others fear widespread long-term unemployment. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите оба мнения: создадут ли роботы больше рабочих мест или вызовут безработицу?"
+   },
+   {
+    "prompt": "Some people feel that digital footprints left on the internet should be permanently erasable, while others think history must be preserved. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите оба мнения: нужно ли разрешить стирать цифровой след в интернете?"
+   },
+   {
+    "prompt": "Some experts claim that nuclear energy is the best high-tech solution for future power needs, but others argue it remains too dangerous. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите оба мнения: является ли ядерная энергетика лучшим решением энергетических проблем?"
+   },
+   {
+    "prompt": "Some believe that smart home technology makes life significantly easier, while others think it makes residents lazy and vulnerable to hackers. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите оба мнения: делает ли технология 'умного дома' жизнь проще или опаснее?"
+   },
+   {
+    "prompt": "Some argue that museums should adopt virtual reality exhibits to attract younger visitors, whereas others prefer authentic physical artifacts. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите оба мнения: стоит ли музеям внедрять виртуальную реальность ради молодежи?"
+   },
+   {
+    "prompt": "While some think that digital currency will completely replace physical cash, others believe paper money will always be necessary. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите оба мнения: заменит ли цифровая валюта наличные деньги полностью?"
+   },
+   {
+    "prompt": "Some feel that modern video games improve problem-solving skills, while others claim they promote violence and laziness. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите оба мнения: развивают ли видеоигры навыки или пропагандируют насилие?"
+   },
+   {
+    "prompt": "Some argue that social media influencers play a positive role in modern product marketing, but others view them as a manipulative influence. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите оба мнения: играют ли инфлюенсеры положительную роль в маркетинге?"
+   },
+   {
+    "prompt": "Some people believe that technology companies should be held legally responsible for illegal content posted by users, while others disagree. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите оба мнения: должны ли IT-компании отвечать за контент пользователей?"
+   },
+   {
+    "prompt": "While some argue that wearable health trackers encourage a healthier lifestyle, others believe they cause unnecessary health anxiety. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите оба мнения: стимулируют ли фитнес-трекеры здоровый образ жизни или вызывают тревогу?"
+   },
+   {
+    "prompt": "Some claim that modern translation software makes learning foreign languages pointless, whereas others disagree. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите оба мнения: делает ли программы-переводчики изучение языков бессмысленным?"
+   },
+   {
+    "prompt": "Some believe that automated manufacturing lowers product quality, while others think machines ensure higher precision than humans. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите оба мнения: снижает ли автоматизация качество товаров?"
+   },
+   {
+    "prompt": "Some argue that high-tech security cameras in public places infringe on personal freedom, while others view them as essential for public safety. Discuss both views and give your opinion.",
+    "summaryRu": "Обсудите оба мнения: нарушают ли камеры наблюдения свободу или защищают безопасность?"
+   }
+  ],
+  "advantages": [
+   {
+    "prompt": "More and more companies are monitoring their employees' computer activity and keystrokes during work hours. Do the advantages of this practice outweigh the disadvantages?",
+    "summaryRu": "Превышают ли преимущества мониторинга активности сотрудников их недостатки?"
+   },
+   {
+    "prompt": "3D printing technology is increasingly used to manufacture construction parts and even medical equipment. Do the advantages of 3D printing outweigh the disadvantages?",
+    "summaryRu": "Превышают ли преимущества 3D-печати ее недостатки?"
+   },
+   {
+    "prompt": "Many hospitals now use telemedicine platforms to diagnose and treat patients remotely. Do the advantages of telemedicine outweigh the disadvantages?",
+    "summaryRu": "Превышают ли преимущества телемедицины ее недостатки?"
+   },
+   {
+    "prompt": "Algorithmic hiring systems are frequently employed by human resources departments to screen job applicants. Do the advantages of AI recruitment outweigh the disadvantages?",
+    "summaryRu": "Превышают ли преимущества автоматизированного найма персонала его недостатки?"
+   },
+   {
+    "prompt": "Cloud computing allows businesses to store and share all their documents online rather than in physical offices. Do the advantages of cloud storage outweigh the disadvantages?",
+    "summaryRu": "Превышают ли преимущества облачного хранения данных его недостатки?"
+   },
+   {
+    "prompt": "Genetically modified crops are heavily reliant on advanced biotechnology to increase global food production. Do the advantages of genetically modified food outweigh the disadvantages?",
+    "summaryRu": "Превышают ли преимущества генно-модифицированных культур их недостатки?"
+   },
+   {
+    "prompt": "Schools are increasingly replacing traditional paper exams with computer-based standardized testing. Do the advantages of digital testing outweigh the disadvantages?",
+    "summaryRu": "Превышают ли преимущества компьютерного тестирования его недостатки?"
+   },
+   {
+    "prompt": "Drones are now widely used for commercial deliveries and agricultural monitoring. Do the advantages of commercial drone use outweigh the disadvantages?",
+    "summaryRu": "Превышают ли преимущества коммерческого использования дронов их недостатки?"
+   },
+   {
+    "prompt": "Facial recognition technology is being implemented at airports, railway stations, and public streets. Do the advantages of facial recognition outweigh the disadvantages?",
+    "summaryRu": "Превышают ли преимущества технологии распознавания лиц ее недостатки?"
+   },
+   {
+    "prompt": "Online streaming platforms have largely replaced traditional movie theaters and cable television. Do the advantages of streaming services outweigh the disadvantages?",
+    "summaryRu": "Превышают ли преимущества стриминговых сервисов их недостатки?"
+   },
+   {
+    "prompt": "Advanced industrial robots are taking over manual labor tasks in factories across the world. Do the advantages of industrial automation outweigh the disadvantages?",
+    "summaryRu": "Превышают ли преимущества промышленной автоматизации ее недостатки?"
+   },
+   {
+    "prompt": "Many universities now offer massive open online courses to students worldwide without geographical restrictions. Do the advantages of online higher education outweigh the disadvantages?",
+    "summaryRu": "Превышают ли преимущества массовых онлайн-курсов их недостатки?"
+   },
+   {
+    "prompt": "Smartphones allow people to access the internet and work from virtually anywhere at any time. Do the advantages of constant connectivity outweigh the disadvantages?",
+    "summaryRu": "Превышают ли преимущества постоянной доступности через смартфон ее недостатки?"
+   },
+   {
+    "prompt": "Algorithms on social media and news sites automatically tailor content to match individual user preferences. Do the advantages of personalized content curation outweigh the disadvantages?",
+    "summaryRu": "Превышают ли преимущества персонализированных алгоритмов новостей их недостатки?"
+   },
+   {
+    "prompt": "Electronic voting systems are being tested or implemented in several democratic countries to speed up elections. Do the advantages of electronic voting outweigh the disadvantages?",
+    "summaryRu": "Превышают ли преимущества электронного голосования его недостатки?"
+   }
+  ],
+  "problem": [
+   {
+    "prompt": "The massive growth of electronic waste has become a severe environmental crisis globally. What are the main causes of this problem and what measures can be taken to solve it?",
+    "summaryRu": "Каковы причины роста электронных отходов и как решить эту проблему?"
+   },
+   {
+    "prompt": "Cybercrime and online fraud are increasing rapidly, targeting vulnerable internet users. What problems does this cause and what solutions can be implemented?",
+    "summaryRu": "Какие проблемы вызывает киберпреступность и как с ней бороться?"
+   },
+   {
+    "prompt": "Many teenagers spend excessive amounts of time playing video games, which negatively affects their academic performance and social life. What are the causes of this issue and how can it be resolved?",
+    "summaryRu": "Каковы причины игровой зависимости у подростков и каковы пути ее решения?"
+   },
+   {
+    "prompt": "Deepfake technology is frequently used to create misleading videos and damage individual reputations. What problems are associated with this and what measures should governments take?",
+    "summaryRu": "Какие проблемы создают дипфейки и какие меры должны принять правительства?"
+   },
+   {
+    "prompt": "People are becoming increasingly dependent on GPS navigation and digital maps, leading to a decline in basic orientation skills. What are the effects of this trend and how can people overcome it?",
+    "summaryRu": "Каковы последствия зависимости от цифровых карт и как это исправить?"
+   },
+   {
+    "prompt": "Many traditional manufacturing workers are losing their jobs due to the introduction of advanced machinery. What problems does this create for society and what solutions can governments offer?",
+    "summaryRu": "Какие проблемы создает вытеснение рабочих машинами и каковы пути их решения?"
+   },
+   {
+    "prompt": "Excessive screen time and poor posture while using digital devices are causing an increase in health problems among young people. What are the causes of this and what solutions are available?",
+    "summaryRu": "Каковы причины ухудшения здоровья молодежи из-за гаджетов и как это исправить?"
+   },
+   {
+    "prompt": "Constant notifications and digital distractions at the workplace lead to lower concentration and inefficiency. What problems does this cause and how can employees manage it?",
+    "summaryRu": "Какие проблемы вызывают цифровые отвлечения на работе и как с ними справляться?"
+   },
+   {
+    "prompt": "The rapid obsolescence of digital devices forces consumers to constantly buy new hardware. What environmental effects does this have and what measures can manufacturers take?",
+    "summaryRu": "Каковы экологические последствия быстрого устаревания гаджетов и решения производителей?"
+   },
+   {
+    "prompt": "Data breaches and online tracking mean that personal privacy is rarely guaranteed on the internet. What are the causes of weak cybersecurity and what solutions can protect users?",
+    "summaryRu": "Каковы причины слабой кибербезопасности и как защитить данные пользователей?"
+   },
+   {
+    "prompt": "The digital divide between urban and rural areas leaves many remote communities without proper internet access. What problems does this cause and how can it be solved?",
+    "summaryRu": "Какие проблемы вызывает цифровое неравенство между городом и селом и как его устранить?"
+   },
+   {
+    "prompt": "Algorithms on social networks often create isolated filter bubbles where users only see opinions they already agree with. What are the negative consequences of this and what can be done?",
+    "summaryRu": "Каковы негативные последствия 'пузырей фильтров' в соцсетях и как их преодолеть?"
+   },
+   {
+    "prompt": "Artificial intelligence tools are sometimes used by students to cheat on academic essays and exams. What problems does this cause for education systems and what solutions can be applied?",
+    "summaryRu": "Каковы проблемы использования ИИ для академического мошенничества и как с этим бороться?"
+   },
+   {
+    "prompt": "The overuse of automated customer service chatbots instead of human representatives frustrates consumers. What are the reasons behind this shift and how can companies improve customer care?",
+    "summaryRu": "Каковы причины перехода на чат-ботов и как улучшить клиентский сервис?"
+   }
+  ],
+  "twopart": [
+   {
+    "prompt": "Technology has changed the way people spend their leisure time. What activities did people enjoy in the past and how has technology altered these habits?",
+    "summaryRu": "Как технологии изменили досуг людей по сравнению с прошлым?"
+   },
+   {
+    "prompt": "Many scientific breakthroughs are funded by private corporations rather than governments. Why has this shift occurred and is it a positive or negative development?",
+    "summaryRu": "Почему частные компании финансируют науку и хорошо ли это?"
+   },
+   {
+    "prompt": "With the rise of online communication, people write more text messages than ever before, but some say writing skills are deteriorating. Why is this happening and what impact does it have on communication?",
+    "summaryRu": "Почему письменная грамотность ухудшается из-за текстовых сообщений и каково влияние на общение?"
+   },
+   {
+    "prompt": "Smart cities use sensors and data collection to manage traffic and energy consumption. How do these technologies function and what challenges do city planners face in implementing them?",
+    "summaryRu": "Как работают технологии 'умного города' и с какими трудностями сталкиваются планировщики?"
+   },
+   {
+    "prompt": "Many museums now offer digital tours and online exhibitions alongside physical visits. Why are they doing this and do you think digital exhibitions can replace physical ones?",
+    "summaryRu": "Зачем музеи предлагают онлайн-туры и могут ли они заменить реальные визиты?"
+   },
+   {
+    "prompt": "The cost of advanced medical technology is extremely high, making it inaccessible to many hospitals. Why is this equipment so expensive and how can healthcare systems afford it?",
+    "summaryRu": "Почему медицинские технологии такие дорогие и как системы здравоохранения могут их себе позволить?"
+   },
+   {
+    "prompt": "Social media platforms have changed how news and information spread globally. How do people get their news today compared to the past and what are the consequences?",
+    "summaryRu": "Как изменилось получение новостей сегодня по сравнению с прошлым и каковы последствия?"
+   },
+   {
+    "prompt": "Many traditional crafts and manufacturing methods are being replaced by automated industrial machines. Why is this happening and what is lost when traditional skills disappear?",
+    "summaryRu": "Почему традиционные ремесла вытесняются машинами и что теряется при исчезновении навыков?"
+   },
+   {
+    "prompt": "Biotechnology allows scientists to modify genetic material in plants and animals. What are the main applications of this technology and should there be strict ethical limits?",
+    "summaryRu": "Каковы применения биотехнологий и нужны ли им строгие этические ограничения?"
+   },
+   {
+    "prompt": "The development of renewable energy technology is crucial for combating climate change. What recent advancements have been made in this field and what hinders their widespread adoption?",
+    "summaryRu": "Какие достижения есть в сфере возобновляемой энергетики и что мешает их внедрению?"
+   },
+   {
+    "prompt": "Online shopping has reduced the need for physical retail stores in city centers. How has this transformed urban shopping districts and what does the future hold for them?",
+    "summaryRu": "Как онлайн-покупки изменили городские торговые районы и каково их будущее?"
+   },
+   {
+    "prompt": "Space technology requires vast amounts of financial investment. Why do countries invest in space exploration and is it money well spent?",
+    "summaryRu": "Почему страны инвестируют в космос и оправданы ли эти траты?"
+   },
+   {
+    "prompt": "Digital devices are being integrated into classrooms at increasingly younger ages. How is technology used in modern education and does it genuinely improve learning outcomes?",
+    "summaryRu": "Как технологии используются в образовании и улучшают ли они результаты учебы?"
+   },
+   {
+    "prompt": "The expansion of high-speed internet allows more people to work remotely from rural areas. What factors enable this lifestyle change and what effects does it have on small towns?",
+    "summaryRu": "Что позволяет людям работать удаленно из деревень и как это влияет на малые города?"
+   }
+  ]
+ },
+ "model": "gemini-3.5-flash-lite",
+ "updated": "2026-12-01T12:14:35.397Z"
+}

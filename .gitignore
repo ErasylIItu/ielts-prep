@@ -14,3 +14,6 @@ ielts-prep-backup-*.json
 .wrangler/
 server/.wrangler/
 audio/examiner-sample/
+video/audio*/samples/
+tools/.reading-quality.json
+tools/.reading-rejected.json

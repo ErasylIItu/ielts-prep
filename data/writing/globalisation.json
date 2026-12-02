@@ -1,0 +1,313 @@
+{
+ "theme": "Globalisation",
+ "sets": {
+  "opinion": [
+   {
+    "prompt": "Globalisation has made it easier for people to move to other countries for work and study. To what extent do you agree or disagree that this freedom of movement benefits developing nations?",
+    "summaryRu": "Влияет ли свобода перемещения людей на развивающиеся страны положительно?"
+   },
+   {
+    "prompt": "With the rise of international media and global brands, local cultures are slowly disappearing. To what extent do you agree or disagree that globalisation destroys cultural diversity?",
+    "summaryRu": "Уничтожает ли глобализация культурное разнообразие в мире?"
+   },
+   {
+    "prompt": "Many people believe that international trade agreements between large corporations improve the global economy. To what extent do you agree or disagree?",
+    "summaryRu": "Улучшают ли международные торговые соглашения мировую экономику?"
+   },
+   {
+    "prompt": "Globalisation encourages the widespread use of English as a universal language in business and science. To what extent do you agree or disagree that this threatens native languages?",
+    "summaryRu": "Угрожает ли доминирование английского языка родному языку?"
+   },
+   {
+    "prompt": "Online learning platforms allow students anywhere in the world to access education from top global universities. To what extent do you agree or disagree that this will replace traditional local universities?",
+    "summaryRu": "Заменят ли онлайн-платформы ведущих университетов традиционные местные вузы?"
+   },
+   {
+    "prompt": "International corporations often bring modern technology and jobs to developing regions. To what extent do you agree or disagree that foreign investment always helps local communities?",
+    "summaryRu": "Всегда ли иностранные инвестиции помогают местным сообществам?"
+   },
+   {
+    "prompt": "Global tourism allows millions of people to experience different cultures firsthand. To what extent do you agree or disagree that the negative impacts of tourism outweigh the economic benefits?",
+    "summaryRu": "Перевешивают ли негативные последствия туризма экономическую пользу?"
+   },
+   {
+    "prompt": "As international trade grows, the transportation of goods across the globe increases pollution. To what extent do you agree or disagree that global commerce is the main threat to the environment?",
+    "summaryRu": "Является ли мировая торговля главной угрозой экологии из-за транспортировки?"
+   },
+   {
+    "prompt": "Globalisation allows consumers to buy products manufactured anywhere in the world at any time. To what extent do you agree or disagree that this encourages a wasteful consumer culture?",
+    "summaryRu": "Способствует ли доступность товаров развитию общества чрезмерного потребления?"
+   },
+   {
+    "prompt": "Access to international news and social media connects citizens to global political movements. To what extent do you agree or disagree that this weakens national political identity?",
+    "summaryRu": "Ослабляет ли глобальный поток информации национальную политическую идентичность?"
+   },
+   {
+    "prompt": "Global food supply chains mean that exotic fruits and vegetables are available in supermarkets all year round. To what extent do you agree or disagree that this improves people's diets?",
+    "summaryRu": "Улучшает ли доступность импортных продуктов питания рацион людей?"
+   },
+   {
+    "prompt": "International cooperation is essential to solve global health crises like pandemics. To what extent do you agree or disagree that national governments should focus only on their own citizens during health emergencies?",
+    "summaryRu": "Должны ли правительства фокусироваться только на своих гражданах во время кризисов?"
+   },
+   {
+    "prompt": "The standardisation of architecture and city design worldwide makes urban areas look identical. To what extent do you agree or disagree that global architecture lacks local soul?",
+    "summaryRu": "Теряют ли современные города свою индивидуальность из-за глобализации?"
+   },
+   {
+    "prompt": "Digital nomadism allows professionals to work remotely from any country in the world. To what extent do you agree or disagree that this trend benefits host countries?",
+    "summaryRu": "Полезна ли тенденция цифрового кочевничества для принимающих стран?"
+   },
+   {
+    "prompt": "Globalisation has created a borderless job market where talent can be hired from anywhere. To what extent do you agree or disagree that this increases competition for local graduates?",
+    "summaryRu": "Увеличивает ли глобальный рынок труда конкуренцию для местных выпускников?"
+   }
+  ],
+  "discussion": [
+   {
+    "prompt": "Some people think that globalisation brings different cultures closer together, while others believe it causes the loss of unique traditions. Discuss both views and give your own opinion.",
+    "summaryRu": "Сближает ли глобализация культуры или уничтожает уникальные традиции?"
+   },
+   {
+    "prompt": "Some argue that international trade benefits developing countries by creating jobs, while others claim it exploits local workers. Discuss both views and give your opinion.",
+    "summaryRu": "Помогает ли международная торговля развивающимся странам или эксплуатирует их работников?"
+   },
+   {
+    "prompt": "Some people believe that a single global language is necessary for international business, whereas others think it threatens regional linguistic diversity. Discuss both views and give your opinion.",
+    "summaryRu": "Нужен ли единый мировой язык для бизнеса или он угрожает языковому разнообразию?"
+   },
+   {
+    "prompt": "Some think that global food brands and fast food chains improve food availability, while others argue they damage traditional diets and health. Discuss both views and give your opinion.",
+    "summaryRu": "Улучшают ли мировые бренды питания ассортимент или портят здоровье и традиции?"
+   },
+   {
+    "prompt": "Some argue that global tourism fosters international understanding, while others believe it destroys historical sites and local ecosystems. Discuss both views and give your opinion.",
+    "summaryRu": "Способствует ли глобальный туризм взаимопониманию или разрушает памятники и экосистемы?"
+   },
+   {
+    "prompt": "Some people feel that multinational companies improve the infrastructure of developing nations, while others think they drain local resources. Discuss both views and give your opinion.",
+    "summaryRu": "Улучшают ли транснациональные компании инфраструктуру или истощают ресурсы?"
+   },
+   {
+    "prompt": "Some believe that global media and internet platforms unite people globally, whereas others argue they isolate individuals within their own digital bubbles. Discuss both views and give your opinion.",
+    "summaryRu": "Объединяют ли мировые СМИ людей или изолируют их в цифровых пузырях?"
+   },
+   {
+    "prompt": "Some argue that international education standards prepare students for a global workforce, while others believe they ignore local educational needs. Discuss both views and give your opinion.",
+    "summaryRu": "Готовят ли международные стандарты образования студентов к глобальному рынку или игнорируют местные нужды?"
+   },
+   {
+    "prompt": "Some people think that free movement of capital between countries strengthens the world economy, whereas others claim it causes financial instability in poorer nations. Discuss both views and give your opinion.",
+    "summaryRu": "Укрепляет ли свободное движение капитала экономику или вызывает нестабильность в бедных странах?"
+   },
+   {
+    "prompt": "Some argue that global pop culture brings joy and modern entertainment to youth everywhere, while others believe it promotes shallow values. Discuss both views and give your opinion.",
+    "summaryRu": "Несет ли мировая поп-культура радость молодежи или пропагандирует поверхностные ценности?"
+   },
+   {
+    "prompt": "Some believe that online global shopping helps consumers save money, whereas others argue it harms small local shopkeepers. Discuss both views and give your opinion.",
+    "summaryRu": "Помогает ли глобальный онлайн-шопинг покупателям или вредит мелким местным лавкам?"
+   },
+   {
+    "prompt": "Some think that foreign direct investment is the best way to modernise a nation, while others argue it leads to a loss of economic independence. Discuss both views and give your opinion.",
+    "summaryRu": "Являются ли иностранные инвестиции лучшим способом модернизации или ведут к потере независимости?"
+   },
+   {
+    "prompt": "Some people argue that global sports events like the Olympics unite nations, while others believe they are too expensive and wasteful. Discuss both views and give your opinion.",
+    "summaryRu": "Объединяют ли мировые спортивные события нации или они слишком дороги и расточительны?"
+   },
+   {
+    "prompt": "Some believe that a multicultural society resulting from globalisation is enriching, whereas others think it creates social tension. Discuss both views and give your opinion.",
+    "summaryRu": "Обогащает ли мультикультурное общество жизнь граждан или создает социальное напряжение?"
+   },
+   {
+    "prompt": "Some argue that international scientific cooperation solves major global issues, while others claim countries should solve their own problems first. Discuss both views and give your opinion.",
+    "summaryRu": "Должны ли страны сотрудничать в науке для решения глобальных проблем или решать их по отдельности?"
+   }
+  ],
+  "advantages": [
+   {
+    "prompt": "Globalisation allows companies to outsource manufacturing and services to countries with lower operational costs. What are the advantages and disadvantages of this business practice?",
+    "summaryRu": "Каковы плюсы и минусы аутсорсинга производства и услуг в страны с низкими затратами?"
+   },
+   {
+    "prompt": "The internet connects people across the globe instantly, enabling remote work and international communication. What are the advantages and disadvantages of living in a hyper-connected global village?",
+    "summaryRu": "Каковы плюсы и минусы жизни в гиперсвязанной глобальной деревне?"
+   },
+   {
+    "prompt": "Global supply chains mean that consumers can buy products from anywhere in the world at cheap prices. Do the advantages of cheap global goods outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли преимущества дешевых мировых товаров их недостатки?"
+   },
+   {
+    "prompt": "Many students now choose to pursue higher education abroad in multicultural international universities. What are the advantages and disadvantages of studying in a foreign country?",
+    "summaryRu": "Каковы плюсы и минусы обучения в зарубежном вузе в другой стране?"
+   },
+   {
+    "prompt": "Globalisation has led to the dominance of international English in science, aviation, and diplomacy. What are the advantages and disadvantages of having a single dominant global language?",
+    "summaryRu": "Каковы плюсы и минусы наличия одного доминирующего мирового языка?"
+   },
+   {
+    "prompt": "International tourism brings foreign revenue and employment to remote natural and historical destinations. Do the advantages of global tourism outweigh the disadvantages for local communities?",
+    "summaryRu": "Перевешивают ли плюсы глобального туризма его минусы для местных жителей?"
+   },
+   {
+    "prompt": "Global entertainment companies and streaming services distribute films and music to every corner of the earth. What are the advantages and disadvantages of a shared global entertainment culture?",
+    "summaryRu": "Каковы плюсы и минусы единой мировой индустрии развлечений?"
+   },
+   {
+    "prompt": "Multinational corporations offer career opportunities in different countries, encouraging skilled workers to migrate. What are the advantages and disadvantages of this global talent mobility?",
+    "summaryRu": "Каковы плюсы и минусы международной мобильности квалифицированных кадров?"
+   },
+   {
+    "prompt": "Global financial markets operate continuously, allowing investments to move freely across borders. What are the advantages and disadvantages of a globally integrated financial system?",
+    "summaryRu": "Каковы плюсы и минусы глобально интегрированной финансовой системы?"
+   },
+   {
+    "prompt": "Globalisation encourages the standardisation of food and retail brands in cities worldwide. Do the advantages of familiar international brands outweigh the disadvantages for city identity?",
+    "summaryRu": "Перевешивают ли плюсы знакомых мировых брендов их вред для индивидуальности города?"
+   },
+   {
+    "prompt": "International agreements allow countries to share medical research and pharmaceutical innovations quickly. What are the advantages and disadvantages of a global approach to healthcare development?",
+    "summaryRu": "Каковы плюсы и минусы глобального подхода к развитию здравоохранения?"
+   },
+   {
+    "prompt": "The expansion of global logistics networks allows fresh food to be delivered worldwide regardless of seasons. What are the advantages and disadvantages of year-round availability of all foods?",
+    "summaryRu": "Каковы плюсы и минусы доступности любых продуктов питания круглый год?"
+   },
+   {
+    "prompt": "Globalisation enables remote project management where teams collaborate from different time zones. What are the advantages and disadvantages of working in international virtual teams?",
+    "summaryRu": "Каковы плюсы и минусы работы в международных виртуальных командах?"
+   },
+   {
+    "prompt": "International fashion trends spread rapidly through social media platforms, creating uniform global styles. Do the advantages of global fashion trends outweigh the disadvantages?",
+    "summaryRu": "Перевешивают ли преимущества мировых модных тенденций их недостатки?"
+   },
+   {
+    "prompt": "Access to global news channels keeps citizens informed about international political events in real-time. What are the advantages and disadvantages of constant exposure to global news?",
+    "summaryRu": "Каковы плюсы и минусы постоянного доступа к мировым новостям?"
+   }
+  ],
+  "problem": [
+   {
+    "prompt": "Globalisation has caused many local traditions and native languages to disappear as western culture spreads. What are the causes of this issue, and what solutions can you suggest?",
+    "summaryRu": "Каковы причины исчезновения местных традиций из-за глобализации и как это исправить?"
+   },
+   {
+    "prompt": "The rapid growth of global trade and international shipping has significantly increased carbon emissions and environmental damage. What problems does this cause, and what measures can be taken to solve them?",
+    "summaryRu": "Какие проблемы создает рост международной торговли для экологии и как их решить?"
+   },
+   {
+    "prompt": "Many developing countries suffer from a brain drain as skilled professionals move to richer nations for better salaries. What are the effects of this trend, and how can governments address this problem?",
+    "summaryRu": "Каковы последствия утечки умов для развивающихся стран и как государства могут это остановить?"
+   },
+   {
+    "prompt": "Global consumerism driven by international brands leads to massive amounts of packaging waste and discarded goods. What problems are associated with this, and what solutions can be implemented?",
+    "summaryRu": "Какие проблемы связаны с глобальным потребительством и мусором, и как их решить?"
+   },
+   {
+    "prompt": "Economic crises in one major country can quickly spread across the globe due to integrated financial markets. What causes this global financial vulnerability, and what solutions are available?",
+    "summaryRu": "В чем причины уязвимости мировых рынков к кризисам и каковы пути их решения?"
+   },
+   {
+    "prompt": "Mass tourism driven by cheap international flights damages fragile historical monuments and natural ecosystems. What problems does this cause, and how can authorities tackle this issue?",
+    "summaryRu": "Какой ущерб наносит массовый туризм памятникам природы и как властям справиться с этим?"
+   },
+   {
+    "prompt": "The standardisation of global diets has led to rising rates of health issues like obesity in many developing nations. What are the causes of this trend, and what measures can governments take?",
+    "summaryRu": "Каковы причины роста ожирения из-за изменения рациона питания и что могут сделать власти?"
+   },
+   {
+    "prompt": "Global supply chains can easily be disrupted by international conflicts or pandemics, causing shortages of vital goods. What problems arise from this reliance, and how can countries solve this vulnerability?",
+    "summaryRu": "Какие проблемы возникают из-за зависимости от глобальных цепочек поставок и как снизить риски?"
+   },
+   {
+    "prompt": "The dominance of global English and foreign media makes young people lose interest in learning their national history and literature. What are the effects of this cultural shift, and what can be done?",
+    "summaryRu": "Каковы последствия потери интереса молодежи к национальной культуре и как это исправить?"
+   },
+   {
+    "prompt": "International corporations sometimes exploit cheap labour in developing countries with poor safety regulations. What problems does this create, and what solutions can international organisations introduce?",
+    "summaryRu": "К каким проблемам приводит эксплуатация дешевого труда и какие меры могут принять организации?"
+   },
+   {
+    "prompt": "Unregulated digital globalisation allows cybercriminals to commit financial fraud across international borders easily. What are the consequences of this issue, and how can global cybersecurity be improved?",
+    "summaryRu": "Каковы последствия киберпреступности через границы и как улучшить мировую кибербезопасность?"
+   },
+   {
+    "prompt": "The influx of foreign investment and expatriates can drive up housing prices, making homes unaffordable for locals. What causes this housing crisis in global cities, and what solutions can be applied?",
+    "summaryRu": "Что вызывает рост цен на жилье в глобальных городах из-за экспатов и как решить проблему?"
+   },
+   {
+    "prompt": "Globalisation has increased the gap in wealth between rich developed nations and poorer developing countries. What problems does this economic inequality cause, and how can it be reduced?",
+    "summaryRu": "Какие проблемы создает разрыв в благосостоянии стран и как его уменьшить?"
+   },
+   {
+    "prompt": "Fast fashion trends promoted globally result in millions of tons of discarded clothing sent to landfills each year. What are the environmental effects of this, and what solutions can reduce textile waste?",
+    "summaryRu": "Каковы эко-последствия быстрой моды и как сократить текстильные отходы?"
+   },
+   {
+    "prompt": "The spread of misinformation through global social media platforms creates political instability in various countries. What problems does this cause, and what measures can be taken to control it?",
+    "summaryRu": "Какие проблемы создает дезинформация в мировых соцсетях и как с ней бороться?"
+   }
+  ],
+  "twopart": [
+   {
+    "prompt": "In many parts of the world, traditional local businesses are struggling to compete with international online retailers. Why is this happening, and what impact does it have on local communities?",
+    "summaryRu": "Почему местные магазины проигрывают интернет-гигантам и как это влияет на общество?"
+   },
+   {
+    "prompt": "More and more people are travelling and working internationally due to globalisation. Why has international mobility increased so much, and is this trend positive or negative?",
+    "summaryRu": "Почему выросла международная мобильность людей и хорошо это или плохо?"
+   },
+   {
+    "prompt": "Globalisation has made products from around the world easily accessible to consumers everywhere. Why do people prefer foreign products over local ones, and does this trend benefit the global economy?",
+    "summaryRu": "Почему люди предпочитают импортные товары и выгодно ли это мировой экономике?"
+   },
+   {
+    "prompt": "English has become the dominant language of international business, science, and the internet. Why is a single global language necessary, and what are the drawbacks for non-native speakers?",
+    "summaryRu": "Почему необходим мировой язык и каковы минусы этого для не носителей?"
+   },
+   {
+    "prompt": "International corporations play a massive role in shaping the modern global economy. How do these companies influence local cultures, and should governments regulate their activities more strictly?",
+    "summaryRu": "Как корпорации влияют на культуры и должны ли власти строже их регулировать?"
+   },
+   {
+    "prompt": "Many students prefer to study at universities in other countries rather than in their homeland. What attracts students to foreign universities, and how does studying abroad change a person's career prospects?",
+    "summaryRu": "Что привлекает студентов в зарубежных вузах и как это меняет карьеру?"
+   },
+   {
+    "prompt": "Global media and the internet have created a shared youth culture across different continents. What are the characteristics of this global youth culture, and is it replacing traditional family values?",
+    "summaryRu": "Каковы черты молодежной культуры мира и вытесняет ли она семейные ценности?"
+   },
+   {
+    "prompt": "Urban areas around the world are starting to look very similar due to the presence of the same international shops and architecture. Why is urban architecture becoming standardised, and can cities retain their unique identity?",
+    "summaryRu": "Почему города становятся одинаковыми и могут ли они сохранить свою идентичность?"
+   },
+   {
+    "prompt": "Globalisation allows professionals to move freely between countries for better job opportunities. What motivates skilled workers to leave their home countries, and how does this affect developing nations?",
+    "summaryRu": "Что движет мигрирующими специалистами и как это сказывается на их родине?"
+   },
+   {
+    "prompt": "International tourism has grown exponentially over the last few decades. Why has tourism become so popular, and how can destinations protect themselves from over-tourism?",
+    "summaryRu": "Почему туризм стал столь популярен и как защитить места отдыха от толп?"
+   },
+   {
+    "prompt": "Global food supply chains mean that people can eat any type of food regardless of season or geography. How has our relationship with food changed, and are there health consequences to this?",
+    "summaryRu": "Как изменилось отношение к еде из-за глобализации и есть ли последствия для здоровья?"
+   },
+   {
+    "prompt": "Multinational companies often invest in infrastructure in developing nations. Why do these companies choose to invest abroad, and how does it impact the economic development of those countries?",
+    "summaryRu": "Зачем компании инвестируют за рубеж и как это влияет на экономику стран?"
+   },
+   {
+    "prompt": "Globalisation has made it easier to share cultural products such as films, music, and art internationally. Why do people enjoy foreign cultural products, and does this threaten domestic art industries?",
+    "summaryRu": "Почему людям нравится зарубежная культура и угрожает ли это местному искусству?"
+   },
+   {
+    "prompt": "Global sports events like the FIFA World Cup attract billions of viewers worldwide. Why do international sports have such a strong appeal, and do these events promote genuine global unity?",
+    "summaryRu": "Почему мировые спорт-события так популярны и способствуют ли они реальному единству?"
+   }
+  ]
+ },
+ "model": "gemini-3.5-flash-lite",
+ "updated": "2026-12-01T12:16:54.337Z"
+}

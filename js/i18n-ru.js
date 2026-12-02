@@ -644,6 +644,8 @@ export default {
   'Delete this text? Your results stay in the statistics.': 'Удалить этот текст? Результаты останутся в статистике.',
   'Close': 'Закрыть',
   'Already in Vocab': 'Уже в словаре',
+  'General meaning from the dictionary.': 'Общее значение из словаря.',
+  'Meaning in this sentence': 'Значение в этом предложении',
   'Add to Vocab': 'Добавить в словарь',
   'Creating the card…': 'Создаю карточку…',
   'Added to Vocab: {w}': 'Добавлено в словарь: {w}',
