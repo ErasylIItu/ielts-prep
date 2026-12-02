@@ -578,7 +578,7 @@ export default {
   'Simple Wikipedia': 'Simple Wikipedia',
   'Wikipedia': 'Wikipedia',
   'Wikinews': 'Wikinews',
-  'Auto: Simple English Wikipedia for A2–B1, English Wikipedia for B2.': 'Авто: Simple English Wikipedia для A2–B1, английская Wikipedia для B2.',
+  'Auto: Simple English Wikipedia for A2–B1, English Wikipedia for B2–C1.': 'Авто: Simple English Wikipedia для A2–B1, английская Wikipedia для B2–C1.',
   'Find a text': 'Найти текст',
   'Science': 'Наука',
   'Environment': 'Экология',

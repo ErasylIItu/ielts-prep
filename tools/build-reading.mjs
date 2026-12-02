@@ -28,7 +28,14 @@ globalThis.fetch = async (url, init = {}) => {
     const gap = 1500 - (Date.now() - lastWiki);
     if (gap > 0) await sleep(gap);
     lastWiki = Date.now();
-    const res = await nativeFetch(url, opts);
+    let res;
+    try { res = await nativeFetch(url, opts); } catch (e) {
+      // No connection for a moment (e.g. the laptop just woke up): wait and try again.
+      if (attempt >= 5) throw e;
+      console.log(`\n    no connection to Wikipedia: waiting ${30 * (attempt + 1)} s`);
+      await sleep(30000 * (attempt + 1));
+      continue;
+    }
     if ((res.status !== 429 && res.status < 500) || attempt >= 5) return res;
     const wait = Math.min(300, Number(res.headers.get('retry-after')) || 30 * (attempt + 1));
     console.log(`\n    Wikipedia ${res.status}: waiting ${wait} s`);
@@ -40,7 +47,7 @@ const P = await load('prompts.js');
 const { validate } = await load('ai/validate.js');
 const { findArticle, SITES, TOPICS, autoSite } = await load('reading/wiki.js');
 
-const LEVELS = opt('level', 'A2,B1,B2').split(',').map((s) => s.trim().toUpperCase());
+const LEVELS = opt('level', 'A2,B1,B2,C1').split(',').map((s) => s.trim().toUpperCase());
 const ONLY_TOPICS = opt('topic', Object.keys(TOPICS).join(',')).split(',').map((s) => s.trim());
 const PER_SEED = Math.max(1, Number(opt('per-seed', '1')));
 const DIR = path.join(root, 'data', 'reading');
@@ -57,7 +64,7 @@ async function writeBank(level, topic, list) {
 const GROUP = Math.max(1, Number(opt('group', '2'))); // articles per request (same level)
 const itemSchema = P.readingSet({ title: '', paragraphs: [], level: 'B1', siteName: '' }).schema;
 /** Everything wrong with one adapted text (schema, the app's checks, the bank's stricter checks), or null. */
-const textProblem = (data) => (data ? validate(data, itemSchema) || P.readingSet({ title: '', paragraphs: [], level: 'B1', siteName: '' }).check(data) || P.readingBankProblem(data) : 'no JSON');
+const textProblem = (data, level) => (data ? validate(data, itemSchema) || P.readingSet({ title: '', paragraphs: [], level: 'B1', siteName: '' }).check(data) || P.readingBankProblem(data, level) : 'no JSON');
 const quality = []; // per text: position in its request and the numbers for the analysis (tools/.reading-quality.json)
 const rejected = []; // texts that failed the checks, for the analysis (tools/.reading-rejected.json)
 let repairedQuotes = 0;
@@ -87,7 +94,7 @@ async function single(job, art) {
   const task = P.readingSet({ title: art.title, paragraphs: art.paragraphs, level: job.level, siteName: SITES[job.site].name });
   for (let attempt = 0; attempt < 2; attempt++) {
     const data = prepare((await send(task, { 'x-share': 'gen', ...(attempt ? { 'x-share-mode': 'replace' } : {}) })).data);
-    const problem = textProblem(data);
+    const problem = textProblem(data, job.level);
     note(job, data, 1, 1, problem);
     if (!problem) return data;
     console.log(`    single "${art.title}": ${problem}`);
@@ -119,7 +126,7 @@ async function makeGroup(jobs) {
   for (const [i, { job, art }] of ready.entries()) {
     let data = prepare(texts[i] || null);
     if (ready.length > 1) {
-      const problem = textProblem(data);
+      const problem = textProblem(data, job.level);
       note(job, data, i + 1, ready.length, problem);
       if (problem) { console.log(`    text ${i + 1}/${ready.length} "${art.title}": ${problem} → making it alone`); data = null; }
     }
@@ -153,7 +160,9 @@ try {
           if (bank.filter((x) => x.seed === seed).length > round) continue; // already there
           jobs.push({ level, topic, seed, site: autoSite(level), exclude: new Set(bank.map((x) => `${x.site}:${x.source.title}`)) });
         }
-        for (let j = 0; j < jobs.length && added < LIMIT_TEXTS; j += GROUP) added += await makeGroup(jobs.slice(j, j + GROUP));
+        // C1: one article per request. In pairs the model shortens the long C1 passages too much (checked 2026-12-02).
+        const size = level === 'C1' ? 1 : GROUP;
+        for (let j = 0; j < jobs.length && added < LIMIT_TEXTS; j += size) added += await makeGroup(jobs.slice(j, j + size));
       }
     }
   }

@@ -18,7 +18,7 @@ export const SITES = {
 };
 
 /** Which site to use for "Auto": simpler texts for lower levels. */
-export const autoSite = (level) => (level === 'B2' ? 'en' : 'simple');
+export const autoSite = (level) => (level === 'B2' || level === 'C1' ? 'en' : 'simple');
 
 // Search seeds per topic — typical IELTS Academic subjects.
 export const TOPICS = {

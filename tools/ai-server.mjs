@@ -62,9 +62,18 @@ export async function send(task, shareHeaders = {}) {
   for (let attempt = 0; ; attempt++) {
     // x-keepalive: the server answers at once and keeps the connection alive while the model writes
     // (long answers would otherwise hit Cloudflare's 100-second limit); errors then arrive inside the JSON.
-    const res = await fetch(`${SERVER}/v1beta/models/${encodeURIComponent(MODEL)}:generateContent`, {
-      method: 'POST', headers: headers({ 'x-keepalive': '1', ...shareHeaders }), body: bodyOf(task),
-    });
+    let res;
+    try {
+      res = await fetch(`${SERVER}/v1beta/models/${encodeURIComponent(MODEL)}:generateContent`, {
+        method: 'POST', headers: headers({ 'x-keepalive': '1', ...shareHeaders }), body: bodyOf(task),
+      });
+    } catch (e) {
+      // No connection for a moment (e.g. the laptop just woke up): wait and try again.
+      if (attempt >= 5) throw e;
+      console.log(`  no connection to the AI server: waiting ${30 * (attempt + 1)} s`);
+      await sleep(30000 * (attempt + 1));
+      continue;
+    }
     const cached = res.headers.get('x-cache') === 'HIT';
     const text = await res.text();
     let json = null;

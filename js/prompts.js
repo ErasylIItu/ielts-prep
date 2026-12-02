@@ -282,7 +282,7 @@ ${topics.map((t) => `- ${t.id}: ${t.title} (${t.level})`).join('\n')}`,
 
 // ---------- Reading ----------
 
-const WORDS_BY_LEVEL = { A2: '380–480', B1: '480–650', B2: '620–800' };
+const WORDS_BY_LEVEL = { A2: '380–480', B1: '480–650', B2: '620–800', C1: '750–900' };
 const TFNG = ['TRUE', 'FALSE', 'NOT GIVEN'];
 
 /**
@@ -333,7 +333,7 @@ Every text is complete and equally careful: the last one gets the same length, t
     schema: S('OBJECT', { properties: { texts: S('ARRAY', { items: READING_SET }) }, required: ['texts'] }),
     check: (d) => {
       if (d.texts.length !== n) return `expected ${n} texts, got ${d.texts.length}`;
-      for (const [i, x] of d.texts.entries()) { const p = readingCheck(x) || readingBankProblem(x); if (p) return `text ${i + 1}: ${p}`; }
+      for (const [i, x] of d.texts.entries()) { const p = readingCheck(x) || readingBankProblem(x, level); if (p) return `text ${i + 1}: ${p}`; }
       return null;
     },
     temperature: 0.5,
@@ -375,7 +375,12 @@ const normText = (s) => String(s || '').toLowerCase().replace(/[’']/g, "'").re
  * Stricter checks for texts that go into the bank (shown to every student): quotes really come from
  * the paragraph, gap answers are in the passage, all three TFNG answers and one heading per paragraph.
  */
-export function readingBankProblem(d) {
+// Shortest passage the bank accepts per level (only C1 so far: the model tends to over-shorten long passages).
+const MIN_BANK_WORDS = { C1: 650 };
+
+export function readingBankProblem(d, level) {
+  const words = d.paragraphs.join(' ').split(/\s+/).length;
+  if (MIN_BANK_WORDS[level] && words < MIN_BANK_WORDS[level]) return `${level} passage too short (${words} words, need ${MIN_BANK_WORDS[level]}+)`;
   const paras = d.paragraphs.map(normText);
   const all = paras.join(' ');
   const qs = d.questions;
@@ -436,9 +441,11 @@ function readingTasks(level) {
   return `Tasks:
 1. "cefr": estimate the CEFR level of the ORIGINAL article (A2, B1, B2, C1 or C2).
 2. Rewrite it as a reading passage for a ${level} learner:
-   - ${WORDS_BY_LEVEL[level] || '500–700'} words in 4–6 paragraphs ("paragraphs" array, plain text, no letters or headings).
+   - ${WORDS_BY_LEVEL[level] || '500–700'} words in ${level === 'C1' ? '5–7' : '4–6'} paragraphs ("paragraphs" array, plain text, no letters or headings).
    - Shorten and simplify where needed, but use ONLY facts that are in the source. Do not invent numbers, names or dates.
-   - Keep an academic, neutral style. "title": a short title for the passage.
+   - Keep an academic, neutral style. "title": a short title for the passage.${level === 'C1' ? `
+   - C1 = the level of a real IELTS Academic passage: keep the academic vocabulary, complex sentences and hedging ("is thought to", "appears to"); do not simplify the ideas.
+   - Length matters at C1: the passage MUST have 750–900 words (a real exam passage is this long). Keep almost all the facts, details and examples of the source; do not summarise it.` : ''}
 3. "questions": original IELTS-style questions about YOUR passage, in this order:
    - 5 "tfng": statements. Include at least one TRUE, one FALSE and one NOT GIVEN. options = ["TRUE","FALSE","NOT GIVEN"], answer = one of them.
      NOT GIVEN means the passage does not say it (not the same as FALSE).
@@ -450,7 +457,9 @@ function readingTasks(level) {
    - "quote": the exact words (5–25 words) copied from that paragraph that prove the answer. For NOT GIVEN, quote the most related sentence.
      Copy the quote word for word from YOUR rewritten passage ("paragraphs"), never from the source article: the student sees only your passage.
    - "explanationRu" / "explanationKz": 1–2 short sentences why the answer is correct (for NOT GIVEN: what is missing in the text).
-   - "accepted": [] unless type is "gap".`;
+   - "accepted": [] unless type is "gap".${level === 'C1' ? `
+   For C1 make the questions as hard as in the real exam: statements and options paraphrase the passage instead of repeating its words,
+   wrong options are plausible (they use words from the passage but change the meaning), and FALSE vs NOT GIVEN needs careful reading.` : ''}`;
 }
 
 /** Tapped word in a reading text → short meaning in context. */

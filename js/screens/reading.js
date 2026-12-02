@@ -2,7 +2,7 @@
 // and writes IELTS-style questions. Also: accuracy by question type and saved texts (offline).
 import { html, mount, ic, header, skeleton, emptyState, renderError, pct } from '../ui/components.js';
 import { createText, listTexts, readingStats } from '../reading/state.js';
-import { TOPICS, SITES } from '../reading/wiki.js';
+import { TOPICS, SITES, autoSite } from '../reading/wiki.js';
 import { formatDay } from '../dates.js';
 import { inFlow, flowLabel } from '../flow.js';
 import { t } from '../i18n.js';
@@ -37,7 +37,7 @@ export async function render(host, _p, query) {
       <div>
         <p class="label">${t('Level')}</p>
         <div class="seg" role="group" aria-label="${t('Level')}">
-          ${['A2', 'B1', 'B2'].map((l) => html`<button data-level="${l}" aria-pressed="${p.level === l}">${l}</button>`)}
+          ${['A2', 'B1', 'B2', 'C1'].map((l) => html`<button data-level="${l}" aria-pressed="${p.level === l}">${l}</button>`)}
         </div>
       </div>
       <div>
@@ -51,7 +51,7 @@ export async function render(host, _p, query) {
         <div class="chips wrap-chips" role="group" aria-label="${t('Source')}">
           ${sites.map(([k, l]) => html`<button class="chip" data-site="${k}" aria-pressed="${p.site === k}">${t(l)}</button>`)}
         </div>
-        <p class="hint">${t('Auto: Simple English Wikipedia for A2–B1, English Wikipedia for B2.')}</p>
+        <p class="hint">${t('Auto: Simple English Wikipedia for A2–B1, English Wikipedia for B2–C1.')}</p>
       </div>
       <button class="btn btn--primary btn--block" data-find>${ic('search', 18)} ${t('Find a text')}</button>
       <div data-progress aria-live="polite"></div>
@@ -103,7 +103,7 @@ export async function render(host, _p, query) {
       mount(progress, html`<div class="stack-s">${steps.map((s, i) => html`<p class="small ${i < steps.length - 1 ? 'faint' : ''}">${i < steps.length - 1 ? ic('check', 14) : ic('clock', 14)} ${s}</p>`)}</div>${skeleton(2, { card: false })}`);
     };
     const onStatus = (step, detail) => {
-      if (step === 'search') show(t('Searching {site} for "{q}"…', { site: SITES[p.site === 'auto' ? (p.level === 'B2' ? 'en' : 'simple') : p.site].name, q: detail }));
+      if (step === 'search') show(t('Searching {site} for "{q}"…', { site: SITES[p.site === 'auto' ? autoSite(p.level) : p.site].name, q: detail }));
       else if (step === 'load') show(t('Loading "{x}"…', { x: detail }));
       else if (step === 'ai') show(t('Adapting the text and writing questions with Gemini…'));
       else if (step === 'status') show(detail);
