@@ -21,7 +21,7 @@ const P = await load('prompts.js');
 const { library } = await load('data/wordlist.js');
 const { CATALOG } = await load('grammar-topics.js');
 const { PART1_TOPICS, PART23_TOPICS } = await load('data/speaking-topics.js');
-const TARGETS = [5.5, 6, 6.5, 7, 7.5]; // = TARGETS in js/speaking/state.js (that module needs a browser)
+const TARGETS = [5.5, 6, 6.5, 7, 7.5, 8, 8.5]; // = TARGETS in js/speaking/state.js (that module needs a browser)
 const THEMES = ['Education', 'Technology', 'Environment', 'Health', 'Work', 'Society', 'Government', 'Crime', 'Media', 'Globalisation', 'Culture', 'Cities']; // = js/screens/writing.js
 
 const ONLY = new Set(opt('only', 'cards,lessons,topicbank,speakbank').split(',').map((s) => s.trim()));

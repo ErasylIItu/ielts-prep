@@ -13,7 +13,7 @@ import { blobToBase64 } from './recorder.js';
 import { settings, setSetting } from '../settings.js';
 
 export const CRITERIA = [['fc', 'Fluency & Coherence'], ['lr', 'Lexical Resource'], ['gra', 'Grammatical Range & Accuracy'], ['p', 'Pronunciation']];
-export const TARGETS = [5.5, 6, 6.5, 7, 7.5];
+export const TARGETS = [5.5, 6, 6.5, 7, 7.5, 8, 8.5];
 export const getTarget = () => settings().speakingTarget || 6.5;
 export const setTarget = (b) => setSetting('speakingTarget', b);
 

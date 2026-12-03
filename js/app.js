@@ -29,6 +29,7 @@ const ROUTES = [
   ['/reading/text/:id', () => import('./screens/reading-text.js')],
   ['/writing', () => import('./screens/writing.js')],
   ['/writing/essay/:id', () => import('./screens/essay.js')],
+  ['/writing/guide', () => import('./screens/writing-guide.js')],
   ['/speaking', () => import('./screens/speaking.js')],
   ['/speaking/session', () => import('./screens/speaking-session.js')],
   ['/speaking/result/:id', () => import('./screens/speaking-result.js')],

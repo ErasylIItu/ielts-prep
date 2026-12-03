@@ -625,7 +625,48 @@ const BAND = S('OBJECT', { properties: { band: S('NUMBER'), commentRu: STR, comm
  * Examiner-style feedback on a Task 2 essay.
  * topics: [{id, title}] from the grammar catalog so each mistake can be linked to a topic for spaced review.
  */
-export function essayFeedback({ prompt, essay, words, topics }) {
+export function essayFeedback({ prompt, essay, words, topics, guided = null }) {
+  // Essay with help: the learner followed a plan for a target band; also return a corrected essay and a structure check.
+  const target = guided ? Math.min(9, guided.level + 0.5) : 7;
+  const schema = {
+    criteria: S('OBJECT', { properties: { tr: BAND, cc: BAND, lr: BAND, gra: BAND }, required: ['tr', 'cc', 'lr', 'gra'] }),
+    summaryRu: STR,
+    strengthsRu: STR_ARR,
+    errors: S('ARRAY', {
+      items: S('OBJECT', {
+        properties: {
+          original: STR, correction: STR, explanationRu: STR, explanationKz: STR,
+          category: S('STRING', { enum: ERROR_CATEGORIES }), topicId: STR, // one of the ids below or "none" (checked in the app)
+        },
+        required: ['original', 'correction', 'explanationRu', 'explanationKz', 'category', 'topicId'],
+      }),
+    }),
+    upgrades: S('ARRAY', {
+      items: S('OBJECT', {
+        properties: { original: STR, better: STR, level: S('STRING', { enum: ['B2', 'C1'] }), noteRu: STR },
+        required: ['original', 'better', 'level', 'noteRu'],
+      }),
+    }),
+    improvedParagraph: S('OBJECT', {
+      properties: { index: S('INTEGER'), original: STR, improved: STR, changesRu: STR_ARR },
+      required: ['index', 'original', 'improved', 'changesRu'],
+    }),
+  };
+  if (guided) {
+    schema.correctedEssay = STR;
+    schema.structure = S('ARRAY', {
+      items: S('OBJECT', { properties: { part: STR, ok: S('BOOLEAN'), noteRu: STR }, required: ['part', 'ok', 'noteRu'] }),
+    });
+  }
+  const guidedTask = guided ? `
+The learner wrote this essay WITH HELP: essay type "${guided.typeTitle}", plan "${guided.planTitle}", target band ${guided.level}.
+Planned paragraphs: ${guided.parts.join(' → ')}.
+Also return:
+- "correctedEssay": the whole essay with every language mistake fixed and the weak wording raised to about band ${target}.
+  Keep the learner's ideas, arguments, examples and paragraph order; do not add new arguments. Paragraphs separated by an empty line.
+- "structure": one item per planned paragraph, in order. "part" = the paragraph name as listed above,
+  "ok" = true if the paragraph does its job in this plan (and the essay answers every part of the question),
+  "noteRu" = one short sentence: what is good or what is missing (e.g. no clear opinion, no example, the second question is not answered).` : '';
   return {
     system: `You are an experienced IELTS Writing examiner and teacher. Use the official public IELTS Task 2 band descriptors
 (Task Response, Coherence and Cohesion, Lexical Resource, Grammatical Range and Accuracy). Be honest and consistent; do not inflate bands.
@@ -647,37 +688,11 @@ Return:
   "original" = exact words from the essay, "better" = the improved word or phrase (a short phrase, not a full sentence),
   "level" = "B2" or "C1", "noteRu" = when to use it.
 - "improvedParagraph": choose the weakest body paragraph. "index" = its 0-based number among the essay paragraphs,
-  "original" = that paragraph copied exactly, "improved" = the same ideas rewritten at Band 7+, "changesRu" = 2–3 short notes on what changed.
+  "original" = that paragraph copied exactly, "improved" = the same ideas rewritten at Band ${target}+, "changesRu" = 2–3 short notes on what changed.${guidedTask}
 
 Grammar topic ids by group (pick the best id for "topicId"):
 ${topicIndex(topics)}`,
-    schema: S('OBJECT', {
-      properties: {
-        criteria: S('OBJECT', { properties: { tr: BAND, cc: BAND, lr: BAND, gra: BAND }, required: ['tr', 'cc', 'lr', 'gra'] }),
-        summaryRu: STR,
-        strengthsRu: STR_ARR,
-        errors: S('ARRAY', {
-          items: S('OBJECT', {
-            properties: {
-              original: STR, correction: STR, explanationRu: STR, explanationKz: STR,
-              category: S('STRING', { enum: ERROR_CATEGORIES }), topicId: STR, // one of the ids below or "none" (checked in the app)
-            },
-            required: ['original', 'correction', 'explanationRu', 'explanationKz', 'category', 'topicId'],
-          }),
-        }),
-        upgrades: S('ARRAY', {
-          items: S('OBJECT', {
-            properties: { original: STR, better: STR, level: S('STRING', { enum: ['B2', 'C1'] }), noteRu: STR },
-            required: ['original', 'better', 'level', 'noteRu'],
-          }),
-        }),
-        improvedParagraph: S('OBJECT', {
-          properties: { index: S('INTEGER'), original: STR, improved: STR, changesRu: STR_ARR },
-          required: ['index', 'original', 'improved', 'changesRu'],
-        }),
-      },
-      required: ['criteria', 'summaryRu', 'strengthsRu', 'errors', 'upgrades', 'improvedParagraph'],
-    }),
+    schema: S('OBJECT', { properties: schema, required: Object.keys(schema) }),
     check: (d) => {
       for (const k of ['tr', 'cc', 'lr', 'gra']) {
         const b = d.criteria[k].band;

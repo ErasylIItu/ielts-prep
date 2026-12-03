@@ -8,6 +8,7 @@ import { CATALOG } from '../grammar-topics.js';
 import { updateLog, logError } from '../log.js';
 import { enqueueMistake, getTopics } from '../grammar/state.js';
 import { cardToWord, addWord, allWords, normKey } from '../words.js';
+import { ESSAY_GUIDE, PART_TITLE, variantsFor } from '../data/essay-guide.js';
 
 export const TIME_LIMIT_MS = 40 * 60 * 1000;
 export const TARGET_WORDS = 250;
@@ -26,10 +27,12 @@ export const getEssay = (id) => get('writing_attempts', id);
 export async function saveEssay(e) { e.updatedAt = Date.now(); await put('writing_attempts', e); return e; }
 export const deleteEssay = (id) => del('writing_attempts', id);
 
-export async function newEssay({ prompt, source, theme = '', type = '' }) {
+export async function newEssay({ prompt, source, theme = '', type = '', guided = null }) {
   const e = {
     id: uid('e'), date: today(), createdAt: Date.now(), updatedAt: Date.now(),
     prompt, source, theme, type, text: '',
+    // Essay with help: target band, chosen plan, idea notes and one text per paragraph.
+    guided: guided ? { level: guided.level, variant: guided.variant || '', theme: guided.theme || '', ideas: guided.ideas || ['', ''], paras: guided.paras || ['', '', '', ''] } : null,
     timer: { elapsed: 0, startedAt: null },
     status: 'draft', words: 0, feedback: null, bands: null, model: null, saved: null,
   };
@@ -90,10 +93,13 @@ async function aiTopics({ theme, type, force }) {
 export async function assess(essay, { onStatus, force } = {}) {
   const topics = CATALOG.map((x) => ({ id: x.id, group: x.group }));
   const words = countWords(essay.text);
+  const g = essay.guided;
+  const variant = g && ESSAY_GUIDE[essay.type] ? (variantsFor(essay.type, g.level).find((v) => v.id === g.variant) || variantsFor(essay.type, g.level)[0]) : null;
+  const guided = variant ? { level: g.level, typeTitle: ESSAY_GUIDE[essay.type].title, planTitle: variant.title, parts: variant.parts.map((x) => PART_TITLE[x.key]) } : null;
   const fb = await ai({
     section: 'writing',
-    task: essayFeedback({ prompt: essay.prompt, essay: essay.text, words, topics }),
-    cacheKey: `essay:${hashKey(essay.prompt + '|' + essay.text)}`,
+    task: essayFeedback({ prompt: essay.prompt, essay: essay.text, words, topics, guided }),
+    cacheKey: `essay:${guided ? `g${g.level}:${variant.id}:` : ''}${hashKey(essay.prompt + '|' + essay.text)}`,
     force, onStatus,
   });
   for (const k of ['tr', 'cc', 'lr', 'gra']) fb.criteria[k].band = Math.round(fb.criteria[k].band * 2) / 2;

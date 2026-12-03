@@ -5,14 +5,22 @@ import { ESSAY_TYPES } from '../prompts.js';
 import { formatDay } from '../dates.js';
 import { inFlow, flowLabel } from '../flow.js';
 import { t } from '../i18n.js';
+import { GUIDE_LEVELS } from '../data/essay-guide.js';
+import { levelSeg } from '../ui/essay-help.js';
 
 const THEMES = ['Education', 'Technology', 'Environment', 'Health', 'Work', 'Society', 'Government', 'Crime', 'Media', 'Globalisation', 'Culture', 'Cities'];
 export const TYPE_LABEL = {
   opinion: 'Opinion', discussion: 'Discussion', advantages: 'Advantages / disadvantages', problem: 'Problem / solution', twopart: 'Two-part question',
 };
 const PREF_KEY = 'ielts.writingPrefs';
-const loadPrefs = () => { try { return { mode: 'suggest', theme: 'Education', type: 'opinion', ...JSON.parse(localStorage.getItem(PREF_KEY) || '{}') }; } catch { return { mode: 'suggest', theme: 'Education', type: 'opinion' }; } };
-const savePrefs = (p) => { try { localStorage.setItem(PREF_KEY, JSON.stringify(p)); } catch { /* ignore */ } };
+const DEFAULT_PREFS = { mode: 'suggest', theme: 'Education', type: 'opinion', assist: 'help', level: 6.5 };
+export const loadPrefs = () => {
+  let p;
+  try { p = { ...DEFAULT_PREFS, ...JSON.parse(localStorage.getItem(PREF_KEY) || '{}') }; } catch { p = { ...DEFAULT_PREFS }; }
+  if (!GUIDE_LEVELS.includes(p.level)) p.level = DEFAULT_PREFS.level;
+  return p;
+};
+export const savePrefs = (p) => { try { localStorage.setItem(PREF_KEY, JSON.stringify(p)); } catch { /* ignore */ } };
 
 export async function render(host, _p, query) {
   const root = document.createElement('div');
@@ -27,8 +35,25 @@ export async function render(host, _p, query) {
   mount(root, html`
     ${header(t('Writing'), { subtitle: flow ? flowLabel() : t('Task 2 · 40 minutes · {n}+ words', { n: TARGET_WORDS }) })}
 
-    <section class="card card--hero stack">
+    <a class="card list-row" href="#/writing/guide">
+      <span class="task__icon">${ic('list')}</span>
+      <div class="list-row__main"><p class="list-row__title">${t('How to write')}</p>
+        <p class="list-row__sub">${t('Plans for every essay type, phrases and words for your band')}</p></div>
+      ${ic('chevronRight', 18)}
+    </a>
+
+    <section class="card card--hero stack mt-m">
       <p class="card__title">${t('New essay')}</p>
+      <div class="seg" role="group" aria-label="${t('Mode')}">
+        <button data-assist="help" aria-pressed="${p.assist === 'help'}">${t('With help')}</button>
+        <button data-assist="exam" aria-pressed="${p.assist === 'exam'}">${t('Exam mode')}</button>
+      </div>
+      <div data-help-opts ${p.assist === 'help' ? '' : 'hidden'} class="stack-s">
+        <p class="label">${t('Target band')}</p>
+        ${levelSeg(GUIDE_LEVELS, p.level)}
+        <p class="small muted">${t('A plan for your essay type, a field for each paragraph with phrases and topic words for this band. The check shows a corrected version of the whole essay.')}</p>
+      </div>
+      <p data-exam-note class="small muted" ${p.assist === 'exam' ? '' : 'hidden'}>${t('One field, 40 minutes, no hints — as in the exam.')}</p>
       <div class="seg" role="group" aria-label="${t('Topic')}">
         <button data-mode="suggest" aria-pressed="${p.mode === 'suggest'}">${t('Suggest a topic')}</button>
         <button data-mode="own" aria-pressed="${p.mode === 'own'}">${t('My own topic')}</button>
@@ -72,7 +97,10 @@ export async function render(host, _p, query) {
   const press = (sel, key, val) => root.querySelectorAll(sel).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[key] === val)));
 
   const start = async (prompt, source) => {
-    const e = await newEssay({ prompt, source, theme: source === 'ai' ? p.theme : '', type: source === 'ai' ? p.type : '' });
+    const e = await newEssay({
+      prompt, source, theme: source === 'ai' ? p.theme : '', type: source === 'ai' ? p.type : '',
+      guided: p.assist === 'help' ? { level: p.level } : null,
+    });
     location.hash = `#/writing/essay/${encodeURIComponent(e.id)}${flowQ}`;
   };
 
@@ -96,9 +124,14 @@ export async function render(host, _p, query) {
   };
 
   root.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-mode], [data-theme-pick], [data-type], [data-act="suggest"]');
+    const b = e.target.closest('[data-mode], [data-assist], [data-level], [data-theme-pick], [data-type], [data-act="suggest"]');
     if (!b) return;
-    if (b.dataset.mode) {
+    if (b.dataset.assist) {
+      p.assist = b.dataset.assist; press('[data-assist]', 'assist', p.assist);
+      root.querySelector('[data-help-opts]').hidden = p.assist !== 'help';
+      root.querySelector('[data-exam-note]').hidden = p.assist !== 'exam';
+    } else if (b.dataset.level) { p.level = Number(b.dataset.level); press('[data-level]', 'level', String(p.level)); }
+    else if (b.dataset.mode) {
       p.mode = b.dataset.mode; press('[data-mode]', 'mode', p.mode);
       root.querySelector('[data-suggest]').hidden = p.mode !== 'suggest';
       root.querySelector('[data-own]').hidden = p.mode !== 'own';
