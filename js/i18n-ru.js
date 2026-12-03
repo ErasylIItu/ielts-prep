@@ -455,6 +455,7 @@ export default {
   'Back to topics': 'К темам',
   'Read the explanation again': 'Перечитать объяснение',
   'Preparing the lesson with Gemini… (saved for offline use)': 'Готовлю урок с Gemini… (сохранится для офлайна)',
+  'Preparing new exercises…': 'Готовлю новые упражнения…',
   "Set as today's topic": 'Назначено темой дня',
   'This topic will be the next topic of the day': 'Эта тема станет следующей темой дня',
   'Unpinned': 'Откреплено',

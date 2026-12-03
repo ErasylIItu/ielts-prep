@@ -228,6 +228,41 @@ The same vocabulary limit applies to the examples, exercises, test and the Engli
   };
 }
 
+/**
+ * A fresh practice set for a repeated topic: 10 exercises + a 5-question test, new sentences each round.
+ * The round number is part of the prompt, so every round is a different shared answer (made once, served to all learners).
+ */
+const PRACTICE_THEMES = ['shopping and money', 'sport and health', 'travel and transport', 'school and university', 'work and jobs',
+  'food and cooking', 'technology and the internet', 'nature and the environment', 'cities and buildings', 'film, music and art',
+  'history and inventions', 'family and friends', 'science and medicine', 'news and media', 'weather and seasons', 'hobbies and free time'];
+
+export function grammarPractice(topic, round, avoid = []) {
+  // Different situations every round, and the questions of the previous set to stay away from.
+  const themes = [0, 5, 11].map((k) => PRACTICE_THEMES[(round * 3 + k) % PRACTICE_THEMES.length]).join('; ');
+  return {
+    system: `You are an experienced IELTS grammar teacher for Russian- and Kazakh-speaking students.\n${LEARNER}\n${STYLE}`,
+    user: `Grammar topic: "${topic.title}" (level ${topic.level}). ${topic.desc || ''}
+The learner has already studied this topic. Write practice set number ${round + 1}: completely NEW sentences and situations (not the usual textbook examples), so a learner who repeats the topic never sees the same questions.
+Take the situations mainly from these themes: ${themes}. Avoid the classic textbook sentences (e.g. "English is spoken…", "The house was built…").
+${avoid.length ? `The learner has already done these questions. Do not repeat them or their sentences:\n${avoid.map((q) => `- ${q}`).join('\n')}\n\n` : ''}1. exercises: exactly 10, mixing all types (at least 3 mc, 2 gap, 2 correct, 1 rewrite, 2 contrast). Order from easier to harder.
+2. test: exactly 5 questions for a mini-test (types mc, gap or contrast), different from the exercises.
+
+${EXERCISE_RULES}
+
+${vocabRule(topic.level)}`,
+    schema: S('OBJECT', {
+      properties: { exercises: S('ARRAY', { items: EXERCISE }), test: S('ARRAY', { items: EXERCISE }) },
+      required: ['exercises', 'test'],
+    }),
+    check: (d) => {
+      if (d.exercises.length < 8) return 'too few exercises';
+      if (d.test.length < 4) return 'too few test questions';
+      return checkExercises(d.exercises) || checkExercises(d.test);
+    },
+    temperature: 0.8,
+  };
+}
+
 /** Spaced review: new exercises that target the same points as past mistakes. */
 export function grammarReview(topic, mistakes) {
   return {

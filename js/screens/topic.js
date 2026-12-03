@@ -2,7 +2,7 @@
 import { html, mount, ic, header, skeleton, renderError, emptyState, toast, confirmDialog, confetti, doneMark, pct } from '../ui/components.js';
 import { runExercises } from '../ui/exercise.js';
 import { tappable, bindWordTaps } from '../ui/word-lookup.js';
-import { getTopic, loadLesson, recordAnswer, finishSession, setStatus, setTopicOfDay, nextReviewMap, deleteCustomTopic, statusFromAccuracy } from '../grammar/state.js';
+import { getTopic, loadLesson, loadPractice, recordAnswer, finishSession, setStatus, setTopicOfDay, nextReviewMap, deleteCustomTopic, statusFromAccuracy } from '../grammar/state.js';
 import { groupTitle } from '../grammar-topics.js';
 import { setSetting, settings } from '../settings.js';
 import { relativeDay } from '../dates.js';
@@ -73,7 +73,18 @@ export async function render(host, { id }, query) {
   };
 
   // ----- Exercises → mini-test → summary -----
-  const practise = (c, withExercises) => {
+  const practise = async (lesson, withExercises) => {
+    // A repeat attempt gets new exercises and a new test (the explanation stays the same).
+    let c;
+    if (topic.timesDone) {
+      mount(body, html`<p class="small muted" data-status aria-live="polite">${t('Preparing new exercises…')}</p>${skeleton(4)}`);
+      try {
+        c = await loadPractice(topic, lesson, { onStatus: (m) => { const s = body.querySelector('[data-status]'); if (s) s.textContent = m; } });
+      } catch (err) {
+        renderError(body, err, () => practise(lesson, withExercises));
+        return;
+      }
+    } else c = lesson;
     const all = [];
     const onAnswer = (item, ok, given) => recordAnswer(topic, item, ok, given);
     const runTest = () => {
@@ -103,7 +114,7 @@ export async function render(host, { id }, query) {
           <button class="btn btn--ghost btn--block" data-review-lesson>${t('Read the explanation again')}</button>
         </div></div>`);
       body.querySelector('[data-next-step]')?.addEventListener('click', flowNext);
-      body.querySelector('[data-review-lesson]').addEventListener('click', () => showLesson(c));
+      body.querySelector('[data-review-lesson]').addEventListener('click', () => showLesson(lesson));
     };
     if (withExercises) {
       runExercises(body, c.exercises, { label: t('Practice'), onAnswer, onDone: (r) => { all.push(...r); runTest(); } });

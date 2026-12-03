@@ -6,7 +6,7 @@ import { CATALOG } from '../grammar-topics.js';
 import { updateLog, logError, getLog } from '../log.js';
 import { settings, setSetting } from '../settings.js';
 import { ai, hashKey } from '../ai/gemini.js';
-import { grammarLesson, grammarReview } from '../prompts.js';
+import { grammarLesson, grammarReview, grammarPractice } from '../prompts.js';
 
 const META = ['title', 'group', 'level', 'desc', 'err'];
 const REVIEW_OFFSETS = [2, 5, 10]; // days after the mistake
@@ -102,6 +102,29 @@ export async function loadLesson(topic, { force = false, onStatus } = {}) {
   topic.generatedAt = Date.now();
   await saveTopic(topic);
   return content;
+}
+
+const practiceKey = (topic, round) => `practice${LESSON_V}:${topic.id}:${round}:${hashKey(topic.title)}`;
+
+/**
+ * Exercises + mini-test for the next attempt. The first attempt uses the lesson's own set;
+ * every repeat gets a new set (round = finished attempts), shared by all learners and kept offline.
+ */
+export async function loadPractice(topic, lesson, { onStatus } = {}) {
+  const round = topic.timesDone || 0;
+  if (!round) return { exercises: lesson.exercises, test: lesson.test, round };
+  // The set before this one (the lesson's own for round 1), so the model does not repeat it.
+  // Only from this device's cache: never an extra request just to find out what to avoid.
+  const prev = round === 1 ? lesson : (await get('ai_cache', `grammar:${practiceKey(topic, round - 1)}`))?.data;
+  const avoid = prev ? [...prev.exercises, ...prev.test].map((e) => e.question) : [];
+  const data = await ai({
+    section: 'grammar',
+    task: grammarPractice(topic, round, avoid),
+    cacheKey: practiceKey(topic, round),
+    share: true,
+    onStatus,
+  });
+  return { exercises: data.exercises, test: data.test, round };
 }
 
 // ---------- Answers, mistakes and spaced review ----------
