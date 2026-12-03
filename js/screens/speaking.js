@@ -66,6 +66,13 @@ export async function render(host, _p, query) {
       ${ic('chevronRight', 20)}
     </a>
 
+    <a class="card card-link row gap-m mt-m" href="#/speaking/guide">
+      <span class="task__icon">${ic('list')}</span>
+      <span class="grow"><span class="strong" style="display:block">${t('How to speak')}</span>
+        <span class="small muted">${t('Answer formulas, Part 2 plans, phrases and topic words for your band')}</span></span>
+      ${ic('chevronRight', 20)}
+    </a>
+
     <h2 class="section-title">${t('Target band')}</h2>
     <div class="seg" role="group" aria-label="${t('Target band')}">
       ${TARGETS.map((b) => html`<button data-target="${b}" aria-pressed="${target === b}">${b}</button>`)}

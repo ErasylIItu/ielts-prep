@@ -5,7 +5,8 @@
 //   mode=daily     the question of the day (practice-style, one question)
 import { html, mount, ic, header, emptyState, renderError, skeleton, confirmDialog, toast } from '../ui/components.js';
 import { buildTest, buildPractice, dailyQuestion } from '../data/speaking-topics.js';
-import { PHRASES, NUDGES, phraseList, phraseKey } from '../data/speaking-phrases.js';
+import { NUDGES, phraseList, phraseKey } from '../data/speaking-phrases.js';
+import { partPhrases, guideLevel, CARD_TYPES, cardType } from '../data/speaking-guide.js';
 import { startRecording, getMic, releaseMic } from '../speaking/recorder.js';
 import { speak, stopSpeaking, canSpeak, unlockAudio } from '../speaking/voice.js';
 import { LINES, part1Intro, part3Intro } from '../data/examiner-lines.js';
@@ -85,9 +86,17 @@ export async function render(host, _p, query) {
     return item.part === 2 ? t('Part 2 · cue card') : t('Part {p} · question {a} of {b}', { p: item.part, a: same.indexOf(item) + 1, b: same.length });
   };
   const vocabChips = () => vocab?.length ? html`<p class="xsmall muted">${t('Topic words')}</p><div class="tag-list">${vocab.map((v) => html`<span class="tag" title="${v.ru}">${v.en} <span class="muted">· ${v.ru}</span></span>`)}</div>` : '';
-  const phrasePanel = (part) => html`<aside class="phrase-panel" aria-label="${t('Useful phrases')}">
-    <p class="ex-type">${ic('sparkle', 14)} ${t('Useful phrases')}</p>
-    ${PHRASES[part].map((g) => html`<div class="phrase-group"><p class="xsmall muted">${t(g.stage)}</p>
+  // Phrases for the target band (data/speaking-guide.js); Part 2 also gets a plan for the card type.
+  const cardPlan = (cue) => {
+    const ct = CARD_TYPES[cardType(cue?.task)];
+    return html`<div class="phrase-group"><p class="xsmall muted">${t('Plan: {type}', { type: ct.title })}</p>
+      <ol class="small plan-list">${ct.steps.map((s) => html`<li>${s}</li>`)}</ol>
+      <div class="tag-list mt-s">${ct.words[guideLevel(target)].map((w) => html`<span class="tag phrase" lang="en">${w}</span>`)}</div></div>`;
+  };
+  const phrasePanel = (part, cue) => html`<aside class="phrase-panel" aria-label="${t('Useful phrases')}">
+    <p class="ex-type">${ic('sparkle', 14)} ${t('Useful phrases')} · ${guideLevel(target)}</p>
+    ${part === 2 && cue ? cardPlan(cue) : ''}
+    ${partPhrases(part, target).map((g) => html`<div class="phrase-group"><p class="xsmall muted">${t(g.stage)}</p>
       <div class="tag-list">${g.items.map((p) => html`<span class="tag phrase" lang="en">${p}</span>`)}</div></div>`)}
     <div data-vocab class="phrase-group">${vocabChips()}</div>
   </aside>`;
@@ -193,7 +202,7 @@ export async function render(host, _p, query) {
             <button class="btn btn--primary btn--block" data-act="speak-now">${ic('mic', 18)} ${t('Start speaking now')}</button>
           </div>
         </div>
-        ${practiceLike ? phrasePanel(2) : ''}
+        ${practiceLike ? phrasePanel(2, item.cue) : ''}
       </div>`);
     if (canSpeak()) speak(LINES.part2Intro, { rate: 1 });
     const tick = every(() => {
@@ -237,7 +246,7 @@ export async function render(host, _p, query) {
             ${practiceLike && item.part !== 2 && canSpeak() ? html`<button class="link-btn center-text" data-act="repeat">${ic('volume', 14)} ${t('Listen to the question again')}</button>` : ''}
           </div>
         </div>
-        ${practiceLike ? phrasePanel(item.part) : ''}
+        ${practiceLike ? phrasePanel(item.part, item.cue) : ''}
       </div>`);
 
     const t0 = Date.now();
@@ -305,7 +314,8 @@ export async function render(host, _p, query) {
     }
     if (destroyed) return;
     const tr = (answer.analysis.transcript || '').toLowerCase().replace(/[’]/g, "'");
-    answer.usedPhrases = phraseList(item.part).filter((p) => tr.includes(phraseKey(p)));
+    const known = [...new Set([...phraseList(item.part), ...partPhrases(item.part, target).flatMap((g) => g.items)])];
+    answer.usedPhrases = known.filter((p) => phraseKey(p).includes(' ') && tr.includes(phraseKey(p)));
     const last = idx >= items.length - 1;
     mount(root, html`${head(progressText(item))}
       <div class="card stack">

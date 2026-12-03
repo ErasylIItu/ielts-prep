@@ -2,7 +2,7 @@
 // (network-first with cache fallback, used in stage 3). Gemini requests are never cached here —
 // AI answers are cached in IndexedDB by the app itself.
 // Bump VERSION whenever any file changes so users get the update prompt.
-const VERSION = 'v1.16.1';
+const VERSION = 'v1.17.0';
 const SHELL = `shell-${VERSION}`;
 const TEXTS = 'texts-v1';
 // Recorded examiner clips: kept across app versions, downloaded when first played.
@@ -26,7 +26,7 @@ const ASSETS = [
   'js/screens/review.js', 'js/screens/practice.js',
   'js/screens/grammar.js', 'js/screens/topic.js', 'js/screens/grammar-review.js', 'js/screens/diagnostic.js', 'js/screens/topic-add.js',
   'js/screens/reading.js', 'js/screens/reading-text.js', 'js/reading/wiki.js', 'js/reading/state.js',
-  'js/screens/writing.js', 'js/screens/essay.js', 'js/writing/state.js', 'js/screens/writing-guide.js', 'js/ui/essay-help.js', 'js/ui/access-code.js', 'js/data/essay-guide.js',
+  'js/screens/writing.js', 'js/screens/essay.js', 'js/writing/state.js', 'js/screens/writing-guide.js', 'js/ui/essay-help.js', 'js/ui/access-code.js', 'js/screens/speaking-guide.js', 'js/data/speaking-guide.js', 'js/data/essay-guide.js',
   'js/screens/speaking.js', 'js/screens/speaking-session.js', 'js/screens/speaking-result.js',
   'js/speaking/state.js', 'js/speaking/recorder.js', 'js/speaking/voice.js', 'js/speaking/ui.js',
   'js/data/speaking-topics.js', 'js/data/speaking-phrases.js', 'js/data/examiner-lines.js', 'js/data/examiner-audio.js',

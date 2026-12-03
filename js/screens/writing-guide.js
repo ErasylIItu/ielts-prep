@@ -11,7 +11,7 @@ const TABS = [['types', 'Essay types'], ['phrases', 'Phrases'], ['linkers', 'Lin
 
 /** Save a topic phrase to Vocab without an AI request (word + translation). */
 export async function addGuideWord(en, ru) {
-  const r = await addWord(cardToWord({ word: en, ru, academic: true, note: t('From the Writing guide') }, 'guide'));
+  const r = await addWord(cardToWord({ word: en, ru, academic: true, note: t('From the guide') }, 'guide'));
   toast(r.duplicate ? t('Already in Vocab') : t('Added to Vocab: {w}', { w: en }));
 }
 
