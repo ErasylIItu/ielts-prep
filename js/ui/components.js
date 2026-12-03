@@ -72,7 +72,7 @@ export function emptyState({ iconName = 'info', title, text, action }) {
 /** Render a friendly error with a Retry button into el. */
 export function renderError(el, err, onRetry, { extra } = {}) {
   const code = err?.code || 'unknown';
-  const iconName = code === 'offline' ? 'wifiOff' : code === 'no-key' || code === 'bad-key' ? 'key' : 'alert';
+  const iconName = code === 'offline' ? 'wifiOff' : code === 'no-key' || code === 'bad-key' || code === 'access-code' ? 'key' : 'alert';
   mount(el, html`<div class="card error-box" role="alert">
     <div class="error-box__icon">${ic(iconName, 24)}</div>
     <div class="error-box__body">
@@ -81,11 +81,17 @@ export function renderError(el, err, onRetry, { extra } = {}) {
       <div class="row gap-s wrap">
         ${onRetry ? html`<button class="btn btn--primary btn--sm" data-retry>${ic('refresh', 18)} ${t('Retry')}</button>` : ''}
         ${code === 'no-key' || code === 'bad-key' ? html`<a class="btn btn--ghost btn--sm" href="#/settings">${t('Open Settings')}</a>` : ''}
+        ${code === 'access-code' ? html`<button class="btn btn--primary btn--sm" data-enter-code>${ic('key', 18)} ${t('Enter access code')}</button>` : ''}
         ${extra || ''}
       </div>
     </div>
   </div>`);
   el.querySelector('[data-retry]')?.addEventListener('click', onRetry);
+  // Wrong or missing access code: ask for it right here, then try again.
+  el.querySelector('[data-enter-code]')?.addEventListener('click', async () => {
+    const { askAccessCode } = await import('./access-code.js');
+    if (await askAccessCode()) onRetry?.();
+  });
 }
 
 // ---------- Toast ----------

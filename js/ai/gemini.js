@@ -24,7 +24,9 @@ export class AIError extends Error {
 
 const E = {
   noKey: () => new AIError('no-key', t('AI is not set up'), t('Add your own Gemini key in Settings, or ask the app owner to connect the AI server.')),
-  denied: (m) => new AIError('server-denied', t('The AI server refused the request'), m && /access code/i.test(m) ? t('Enter the correct access code in Settings.') : t('This website is not allowed on the AI server. Ask the app owner.')),
+  denied: (m) => (m && /access code/i.test(m)
+    ? new AIError('access-code', t('Access code needed'), t('AI on this site works with an access code. Enter the code from the site owner.'))
+    : new AIError('server-denied', t('The AI server refused the request'), t('This website is not allowed on the AI server. Ask the app owner.'))),
   serverSetup: (m) => new AIError('server', t('AI server is not ready'), /api key/i.test(m || '') ? t('The API key on the server is invalid. The app owner needs to update it.') : t('The app owner has not finished setting up the AI server yet.')),
   badKey: () => new AIError('bad-key', t('API key was rejected'), t('Check the key in Settings — it may be wrong, expired or restricted.')),
   offline: () => new AIError('offline', t('No internet connection'), t('AI features need internet. Your saved words and topics still work offline.')),

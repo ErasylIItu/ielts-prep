@@ -945,4 +945,13 @@ export default {
   "Your ideas with the mistakes fixed and the wording raised to about band {b}.": "Ваши идеи с исправленными ошибками и формулировками примерно на band {b}.",
   "Corrected": "Исправлено",
   "Band {b}+ version": "Версия на band {b}+",
+  "Access code needed": "Нужен код доступа",
+  "AI on this site works with an access code. Enter the code from the site owner.": "ИИ на этом сайте работает по коду доступа. Введите код от владельца сайта.",
+  "Enter access code": "Ввести код доступа",
+  "Access code removed": "Код доступа удалён",
+  "Wrong access code": "Неверный код доступа",
+  "Access code saved — AI works": "Код сохранён — ИИ работает",
+  "Access code saved (could not check it now)": "Код сохранён (сейчас проверить не удалось)",
+  "AI on this site works with an access code. Ask the site owner for it and enter it once on this device.": "ИИ на этом сайте работает по коду доступа. Попросите код у владельца сайта и введите его один раз на этом устройстве.",
+  "A code is saved on this device.": "Код сохранён на этом устройстве.",
 };

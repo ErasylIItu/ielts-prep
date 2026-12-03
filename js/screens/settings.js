@@ -7,6 +7,16 @@ import { syncTopics } from '../grammar/state.js';
 import { t, getLang, setLang, LANGS, locale } from '../i18n.js';
 import { accountsEnabled, signInMethods, currentUser, signInWithGoogle, sendEmailLink, verifyEmailCode, signOut } from '../auth.js';
 import { syncNow, syncStatus, onSyncStatus, markAllChanged } from '../sync.js';
+import { OWNER_EMAIL_SHA256 } from '../config.js';
+import { serverNeedsCode, saveCode } from '../ui/access-code.js';
+
+async function isOwner(user) {
+  const email = String(user?.email || '').trim().toLowerCase();
+  if (!email || !crypto?.subtle) return false;
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email));
+  const hex = [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, '0')).join('');
+  return OWNER_EMAIL_SHA256.includes(hex);
+}
 
 /** One line about the sync state: "Synced 14:05", "Syncing…", "Offline: …". */
 function syncLine(st) {
@@ -72,8 +82,9 @@ export async function render(host, params = {}, query = {}) {
   const root = document.createElement('div');
   host.replaceChildren(root);
   const rerender = () => render(host, params, query);
-  // AI connection and model settings are for the app owner only: #/settings?owner=1
-  const owner = query.owner === '1';
+  // AI connection and model settings are for the app owner only: #/settings?owner=1,
+  // or automatically when signed in with the owner's account.
+  const owner = query.owner === '1' || await isOwner(accountsEnabled() ? currentUser() : null);
   const s = settings();
   const key = getApiKey();
   const conn = aiConnection();
@@ -130,6 +141,8 @@ export async function render(host, params = {}, query = {}) {
       ${LANGS.map(([v, l]) => html`<button data-lang="${v}" aria-pressed="${lang === v}" lang="${v}">${l}</button>`)}
     </div>
     <p class="hint">${t('AI explanations and translations are always in Russian and Kazakh.')}</p>
+
+    ${!owner && proxy ? html`<div data-code-box></div>` : ''}
 
     ${owner ? html`
     <!-- Owner-only block (open Settings with #/settings?owner=1). Regular users never see AI setup. -->
@@ -257,6 +270,32 @@ export async function render(host, params = {}, query = {}) {
   const keyInput = root.querySelector('#api-key');
   const status = root.querySelector('[data-key-status]');
 
+  // Access code for everyone: shown when the AI server asks for one (or a code is already saved here).
+  const codeBox = root.querySelector('[data-code-box]');
+  if (codeBox) {
+    const drawCodeBox = () => mount(codeBox, html`
+      <h2 class="section-title">${t('Access code')}</h2>
+      <form class="card stack-s" data-code-form>
+        <p class="small muted">${t('AI on this site works with an access code. Ask the site owner for it and enter it once on this device.')}</p>
+        <div class="row gap-s">
+          <input class="input grow" name="code" autocomplete="off" autocapitalize="off" spellcheck="false" value="${getAccessCode()}" placeholder="${t('Access code')}" aria-label="${t('Access code')}">
+          <button class="btn btn--primary btn--sm" type="submit">${t('Save')}</button>
+        </div>
+        ${getAccessCode() ? html`<p class="small row gap-s" style="color:var(--success)">${ic('check', 14)}<span>${t('A code is saved on this device.')}</span></p>` : ''}
+      </form>`);
+    (getAccessCode() ? Promise.resolve(true) : serverNeedsCode()).then((need) => {
+      if (!need || !codeBox.isConnected) return;
+      drawCodeBox();
+      codeBox.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const form = e.target.closest('[data-code-form]');
+        const btn = form.querySelector('[type="submit"]');
+        btn.disabled = true;
+        if (await saveCode(form.code.value)) drawCodeBox(); else btn.disabled = false;
+      });
+    });
+  }
+
   root.addEventListener('click', async (e) => {
     const btn = e.target.closest('[data-act], [data-theme], [data-lang], [data-rday], [data-wday]');
     if (!btn) return;
@@ -346,9 +385,7 @@ export async function render(host, params = {}, query = {}) {
         break;
       }
       case 'save-code':
-        setAccessCode(root.querySelector('#access-code').value);
-        toast(t('Access code saved'));
-        rerender();
+        await saveCode(root.querySelector('#access-code').value);
         break;
       case 'save-proxy': {
         const v = root.querySelector('#proxy-url').value.trim();
