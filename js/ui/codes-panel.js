@@ -85,15 +85,15 @@ export function drawCodes(el) {
     <h2 class="section-title">${t('Access codes')}</h2>
     <form class="card stack-s" data-create>
       <p class="small muted">${t('Each code works for one account only. Send one code to one student: after they activate it, nobody else can use it.')}</p>
-      <div class="grid-2">
+      <div class="grid-2 codes-form">
         <label class="field"><span class="label">${t('How many codes')}</span>
           <input class="input" name="count" type="number" inputmode="numeric" min="1" max="50" value="1"></label>
         <label class="field"><span class="label">${t('Valid for days')}</span>
-          <input class="input" name="days" type="number" inputmode="numeric" min="0" max="3650" value="0"></label>
-        <label class="field"><span class="label">${t('Note (who it is for)')}</span>
-          <input class="input" name="note" maxlength="60" autocomplete="off" placeholder="${t('e.g. Aru, group 2')}"></label>
+          <input class="input" name="days" type="number" inputmode="numeric" min="0" max="3650" value="0">
+          <span class="hint">${t('0 = no expiry. Days are counted from activation.')}</span></label>
       </div>
-      <p class="hint">${t('0 = no expiry. Days are counted from activation.')}</p>
+      <label class="field"><span class="label">${t('Note (who it is for)')}</span>
+        <input class="input" name="note" maxlength="60" autocomplete="off" placeholder="${t('e.g. Aru, group 2')}"></label>
       <button class="btn btn--primary btn--sm" type="submit">${ic('plus', 18)} ${t('Create codes')}</button>
     </form>
     <div class="card stack-s mt-s">

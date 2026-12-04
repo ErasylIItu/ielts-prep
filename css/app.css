@@ -144,6 +144,8 @@ img, svg { display: block; }
 /* ============ Forms ============ */
 .field { display: block; }
 .field + .field { margin-top: var(--sp-4); }
+.codes-form { align-items: start; }
+.codes-form > .field { margin-top: 0; }
 .label { display: block; font-size: var(--fs-s); font-weight: 600; margin-bottom: 6px; }
 .hint { font-size: var(--fs-xs); color: var(--text-muted); margin-top: 6px; }
 .input, .textarea, .select {
