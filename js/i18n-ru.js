@@ -1031,4 +1031,9 @@ export default {
   "AI is on on this device": "AI работает на этом устройстве",
   "This device uses the earlier general access code. On a new device you will need a personal code from the site owner.": "На этом устройстве сохранён прежний общий код доступа. На новом устройстве понадобится личный код от владельца сайта.",
   "0 = no expiry. Days are counted from activation.": "0 = бессрочно. Дни считаются с момента активации.",
+  "Access period": "Срок доступа",
+  "{n} mo": "{n} мес.",
+  "No limit": "Без срока",
+  "Counted from the day the student enters the code.": "Считается с дня, когда ученик введёт код.",
+  "{n} mo after activation": "{n} мес. после активации",
 };

@@ -7,6 +7,8 @@ import { myAccess, codesCall, codeForm, redeemCode, showCode } from './access-co
 import { t, locale } from '../i18n.js';
 
 const fmtDate = (ms) => new Date(ms).toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric' });
+const MONTHS = [1, 2, 3, 6, 12, 0];
+const monthDays = (m) => Math.round(m * 30.44); // 1 month ≈ 30 days, 12 months = 365 days
 const mono = 'font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em';
 
 /** Student: AI access of this account. */
@@ -57,6 +59,7 @@ export function drawCodes(el) {
   let codes = null;
   let filter = 'all';
   let fresh = new Set(); // just created: highlighted
+  let months = 1; // access period of new codes, from activation (0 = no limit)
 
   const row = (c) => {
     const [st, label] = codeState(c);
@@ -73,7 +76,7 @@ export function drawCodes(el) {
         ${st === 'used' ? html`<span class="muted"> · ${t('today {u}', { u: c.used || 0 })}</span>` : ''}</p>
       <p class="xsmall muted">${[
         c.note,
-        c.days ? (c.expires ? t('until {d}', { d: fmtDate(c.expires) }) : t('{n} days after activation', { n: c.days })) : t('no expiry'),
+        c.days ? (c.expires ? t('until {d}', { d: fmtDate(c.expires) }) : (c.days % 30 && c.days !== monthDays(Math.round(c.days / 30.44)) ? t('{n} days after activation', { n: c.days }) : t('{n} mo after activation', { n: Math.round(c.days / 30.44) }))) : t('no expiry'),
       ].filter(Boolean).join(' · ')}</p>
     </div>`;
   };
@@ -88,12 +91,16 @@ export function drawCodes(el) {
       <div class="grid-2 codes-form">
         <label class="field"><span class="label">${t('How many codes')}</span>
           <input class="input" name="count" type="number" inputmode="numeric" min="1" max="50" value="1"></label>
-        <label class="field"><span class="label">${t('Valid for days')}</span>
-          <input class="input" name="days" type="number" inputmode="numeric" min="0" max="3650" value="0">
-          <span class="hint">${t('0 = no expiry. Days are counted from activation.')}</span></label>
+        <label class="field"><span class="label">${t('Note (who it is for)')}</span>
+          <input class="input" name="note" maxlength="60" autocomplete="off" placeholder="${t('e.g. Aru, group 2')}"></label>
       </div>
-      <label class="field"><span class="label">${t('Note (who it is for)')}</span>
-        <input class="input" name="note" maxlength="60" autocomplete="off" placeholder="${t('e.g. Aru, group 2')}"></label>
+      <div class="field">
+        <p class="label">${t('Access period')}</p>
+        <div class="seg" role="group" aria-label="${t('Access period')}">
+          ${MONTHS.map((m) => html`<button type="button" data-months="${m}" aria-pressed="${m === months}">${m ? t('{n} mo', { n: m }) : t('No limit')}</button>`)}
+        </div>
+        <p class="hint">${t('Counted from the day the student enters the code.')}</p>
+      </div>
       <button class="btn btn--primary btn--sm" type="submit">${ic('plus', 18)} ${t('Create codes')}</button>
     </form>
     <div class="card stack-s mt-s">
@@ -124,7 +131,7 @@ export function drawCodes(el) {
     const btn = f.querySelector('[type="submit"]');
     btn.disabled = true;
     try {
-      const r = await codesCall('/v1/codes/create', { count: f.count.value, days: f.days.value, note: f.note.value });
+      const r = await codesCall('/v1/codes/create', { count: f.count.value, days: monthDays(months), note: f.note.value });
       fresh = new Set(r.codes);
       filter = 'all';
       await load();
@@ -133,8 +140,13 @@ export function drawCodes(el) {
   });
 
   el.addEventListener('click', async (e) => {
-    const b = e.target.closest('[data-copy], [data-toggle], [data-remove], [data-filter], [data-copy-free]');
+    const b = e.target.closest('[data-copy], [data-toggle], [data-remove], [data-filter], [data-copy-free], [data-months]');
     if (!b) return;
+    if (b.dataset.months !== undefined) {
+      months = Number(b.dataset.months);
+      el.querySelectorAll('[data-months]').forEach((x) => x.setAttribute('aria-pressed', String(Number(x.dataset.months) === months)));
+      return;
+    }
     if (b.dataset.filter) { filter = b.dataset.filter; draw(); return; }
     if (b.dataset.copy) { await copy(showCode(b.dataset.copy), t('Copied: {c}', { c: showCode(b.dataset.copy) })); return; }
     if (b.hasAttribute('data-copy-free')) {
