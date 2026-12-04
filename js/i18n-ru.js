@@ -1036,4 +1036,9 @@ export default {
   "No limit": "Без срока",
   "Counted from the day the student enters the code.": "Считается с дня, когда ученик введёт код.",
   "{n} mo after activation": "{n} мес. после активации",
+  "Actions": "Действия",
+  "New codes": "Новые коды",
+  "Nothing found.": "Ничего не найдено.",
+  "Show more ({n})": "Показать ещё ({n})",
+  "Find by email, note or code": "Найти по почте, заметке или коду",
 };

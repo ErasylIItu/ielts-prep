@@ -146,6 +146,11 @@ img, svg { display: block; }
 .field + .field { margin-top: var(--sp-4); }
 .codes-form { align-items: start; }
 .codes-form > .field { margin-top: 0; }
+.code-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 4px 12px; align-items: center; padding: 8px 4px; border-bottom: 1px solid var(--border); }
+.code-row:last-child { border-bottom: 0; }
+.code-row.is-fresh { background: var(--primary-soft); border-radius: 8px; }
+.code-row__info p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 480px) { .code-row { grid-template-columns: minmax(0, 1fr) auto auto; } .code-row__info { grid-column: 1 / -1; grid-row: 2; } }
 .label { display: block; font-size: var(--fs-s); font-weight: 600; margin-bottom: 6px; }
 .hint { font-size: var(--fs-xs); color: var(--text-muted); margin-top: 6px; }
 .input, .textarea, .select {
