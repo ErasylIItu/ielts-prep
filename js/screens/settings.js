@@ -1,6 +1,6 @@
 // Settings: language, Gemini key & models, exam date, daily limits, theme, backup, storage.
 import { html, mount, ic, header, toast, confirmDialog, renderError } from '../ui/components.js';
-import { settings, setSetting, getApiKey, setApiKey, removeApiKey, getTheme, setTheme, DEFAULTS, aiConnection, getProxyUrl, setProxyUrl, getAccessCode, setAccessCode } from '../settings.js';
+import { settings, setSetting, getApiKey, getTheme, setTheme, DEFAULTS, aiConnection, getProxyUrl } from '../settings.js';
 import { exportAll, importAll, wipeAll } from '../db.js';
 import { testKey } from '../ai/gemini.js';
 import { syncTopics } from '../grammar/state.js';
@@ -8,7 +8,7 @@ import { t, getLang, setLang, LANGS, locale } from '../i18n.js';
 import { accountsEnabled, signInMethods, currentUser, signInWithGoogle, sendEmailLink, verifyEmailCode, signOut } from '../auth.js';
 import { syncNow, syncStatus, onSyncStatus, markAllChanged } from '../sync.js';
 import { OWNER_EMAIL_SHA256 } from '../config.js';
-import { serverNeedsCode, saveCode } from '../ui/access-code.js';
+import { drawAccess, drawCodes } from '../ui/codes-panel.js';
 
 async function isOwner(user) {
   const email = String(user?.email || '').trim().toLowerCase();
@@ -142,7 +142,7 @@ export async function render(host, params = {}, query = {}) {
     </div>
     <p class="hint">${t('AI explanations and translations are always in Russian and Kazakh.')}</p>
 
-    ${!owner && proxy ? html`<div data-code-box></div>` : ''}
+    ${proxy && accountsEnabled() ? html`<div data-access-box></div>` : ''}
 
     ${owner ? html`
     <!-- Owner-only block (open Settings with #/settings?owner=1). Regular users never see AI setup. -->
@@ -160,42 +160,6 @@ export async function render(host, params = {}, query = {}) {
       </div>
       <div data-key-status></div>
 
-      ${proxy ? html`<div class="field">
-        <label class="label" for="access-code">${t('Access code')} <span class="muted">${t('(only if the app owner gave you one)')}</span></label>
-        <div class="row gap-s">
-          <input id="access-code" class="input grow" autocomplete="off" autocapitalize="off" spellcheck="false" value="${getAccessCode()}">
-          <button class="btn btn--ghost btn--sm" data-act="save-code">${t('Save')}</button>
-        </div>
-      </div>` : ''}
-
-      <details class="settings-more" ${!proxy && !key ? 'open' : ''}>
-        <summary>${t('Own Gemini key (optional)')}</summary>
-        <div class="stack mt-m">
-          <div class="field">
-            <label class="label" for="api-key">${t('API key')}</label>
-            <div class="input-wrap">
-              <input id="api-key" class="input" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"
-                placeholder="${key ? t('Key saved — paste to replace') : t('Paste key from aistudio.google.com')}" style="padding-left:14px;padding-right:48px">
-              <button class="icon-btn" type="button" data-act="toggle-key" aria-label="${t('Show key')}">${ic('eye', 20)}</button>
-            </div>
-            <p class="hint">${t('Used only when the app has no AI server. Stored only on this device, never in backups.')} ${key ? html`<strong>${t('Key is saved.')}</strong>` : ''}</p>
-          </div>
-          <div class="row gap-s wrap">
-            <button class="btn btn--primary btn--sm" data-act="save-key">${ic('key', 18)} ${t('Save key')}</button>
-            ${key ? html`<button class="btn btn--ghost btn--sm" data-act="remove-key">${t('Remove')}</button>` : ''}
-          </div>
-        </div>
-      </details>
-
-      <details class="settings-more">
-        <summary>${t('AI server address (advanced)')}</summary>
-        <div class="stack-s mt-m">
-          <label class="sr-only" for="proxy-url">${t('AI server address (advanced)')}</label>
-          <input id="proxy-url" class="input" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" value="${getProxyUrl()}" placeholder="https://ielts-prep-ai.….workers.dev">
-          <p class="hint">${t('Leave it as it is unless you run your own server (see the server folder in the project).')}</p>
-          <div class="row gap-s"><button class="btn btn--ghost btn--sm" data-act="save-proxy">${t('Save')}</button></div>
-        </div>
-      </details>
     </div>
 
     <h2 class="section-title">${t('Models')}</h2>
@@ -267,34 +231,11 @@ export async function render(host, params = {}, query = {}) {
     <p class="xsmall faint mt-l">IELTS Prep · v1.3 · fonts: Inter & Source Serif 4 (SIL OFL)</p>
   `);
 
-  const keyInput = root.querySelector('#api-key');
   const status = root.querySelector('[data-key-status]');
 
-  // Access code for everyone: shown when the AI server asks for one (or a code is already saved here).
-  const codeBox = root.querySelector('[data-code-box]');
-  if (codeBox) {
-    const drawCodeBox = () => mount(codeBox, html`
-      <h2 class="section-title">${t('Access code')}</h2>
-      <form class="card stack-s" data-code-form>
-        <p class="small muted">${t('AI on this site works with an access code. Ask the site owner for it and enter it once on this device.')}</p>
-        <div class="row gap-s">
-          <input class="input grow" name="code" autocomplete="off" autocapitalize="off" spellcheck="false" value="${getAccessCode()}" placeholder="${t('Access code')}" aria-label="${t('Access code')}">
-          <button class="btn btn--primary btn--sm" type="submit">${t('Save')}</button>
-        </div>
-        ${getAccessCode() ? html`<p class="small row gap-s" style="color:var(--success)">${ic('check', 14)}<span>${t('A code is saved on this device.')}</span></p>` : ''}
-      </form>`);
-    (getAccessCode() ? Promise.resolve(true) : serverNeedsCode()).then((need) => {
-      if (!need || !codeBox.isConnected) return;
-      drawCodeBox();
-      codeBox.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const form = e.target.closest('[data-code-form]');
-        const btn = form.querySelector('[type="submit"]');
-        btn.disabled = true;
-        if (await saveCode(form.code.value)) drawCodeBox(); else btn.disabled = false;
-      });
-    });
-  }
+  // AI access: the owner manages personal codes, a student sees their access or activates a code.
+  const accessBox = root.querySelector('[data-access-box]');
+  if (accessBox) (owner ? drawCodes(accessBox) : drawAccess(accessBox));
 
   root.addEventListener('click', async (e) => {
     const btn = e.target.closest('[data-act], [data-theme], [data-lang], [data-rday], [data-wday]');
@@ -367,40 +308,6 @@ export async function render(host, params = {}, query = {}) {
         rerender();
         break;
       }
-      case 'toggle-key': {
-        const show = keyInput.type === 'password';
-        keyInput.type = show ? 'text' : 'password';
-        btn.innerHTML = ic(show ? 'eyeOff' : 'eye', 20).toString();
-        btn.setAttribute('aria-label', show ? t('Hide key') : t('Show key'));
-        break;
-      }
-      case 'save-key': {
-        const v = keyInput.value.trim();
-        if (!v) { toast(t('Paste the key first')); keyInput.focus(); return; }
-        // Accept both formats: "AIza…" and the newer "AQ.…" (may contain dots). Only reject obvious junk.
-        if (!/^[\w.\-]{20,}$/.test(v)) { toast(t('This does not look like a Gemini key'), { type: 'error' }); return; }
-        setApiKey(v);
-        toast(t('Key saved on this device'));
-        rerender();
-        break;
-      }
-      case 'save-code':
-        await saveCode(root.querySelector('#access-code').value);
-        break;
-      case 'save-proxy': {
-        const v = root.querySelector('#proxy-url').value.trim();
-        const okUrl = !v || /^https:\/\/[^\s/]+/.test(v) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?/.test(v);
-        if (!okUrl) { toast(t('The address must start with https://'), { type: 'error' }); return; }
-        setProxyUrl(v);
-        toast(t('AI server address saved'));
-        rerender();
-        break;
-      }
-      case 'remove-key':
-        if (await confirmDialog(t('The key will be removed from this device.'), { ok: t('Remove'), danger: true })) {
-          removeApiKey(); toast(t('Key removed')); rerender();
-        }
-        break;
       case 'test-key': {
         btn.disabled = true;
         mount(status, html`<p class="small muted">${t('Testing…')}</p>`);

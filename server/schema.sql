@@ -18,3 +18,23 @@ CREATE TABLE IF NOT EXISTS stats (
   n INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (day, kind)
 );
+-- Personal access codes: the owner creates them, each one works for one account only.
+CREATE TABLE IF NOT EXISTS codes (
+  code TEXT PRIMARY KEY,    -- e.g. K7QM2XPA (shown as K7QM-2XPA)
+  created INTEGER NOT NULL,
+  note TEXT,                -- the owner's note ("Aru, group 2")
+  daily_limit INTEGER NOT NULL DEFAULT 0, -- AI requests per day, 0 = no limit
+  days INTEGER NOT NULL DEFAULT 0,        -- valid this many days after activation, 0 = forever
+  user_id TEXT,             -- Supabase user id of the account that activated it
+  email TEXT,               -- that account's email (shown to the owner only)
+  redeemed INTEGER,
+  expires INTEGER,
+  disabled INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS codes_user ON codes(user_id);
+CREATE TABLE IF NOT EXISTS usage (
+  user_id TEXT NOT NULL,
+  day TEXT NOT NULL,        -- YYYY-MM-DD (Kazakhstan time)
+  n INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (user_id, day)
+);

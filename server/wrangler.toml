@@ -11,6 +11,11 @@ ALLOWED_MODELS = "gemini-"
 RATE_LIMIT_PER_MIN = "20"
 IP_LIMIT_PER_MIN = "300"
 MAX_BODY_BYTES = "12000000"
+# Personal access codes: AI only for the owner's account and accounts that activated a code.
+REQUIRE_CODE = "1"
+SUPABASE_URL = "https://gqvkuhgvzpudzwpsjxjv.supabase.co"
+SUPABASE_KEY = "sb_publishable_zAZQdmWcRekqvifVsNeNyw_Malst6kl"
+OWNER_EMAIL_SHA256 = "aeec68cb93c56f02891b7bb40c18484987240a010ac9c01adf091f2ae0878dc3"
 
 # Cloudflare's built-in rate limiter (shared across instances): 20 Gemini requests / 60 s per device.
 # The app sends a random device id ("x-device"); a whole classroom shares one IP.

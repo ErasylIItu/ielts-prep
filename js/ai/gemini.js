@@ -9,6 +9,7 @@ import { aiConnection, settings } from '../settings.js';
 import { validate } from './validate.js';
 import { wordBatch } from '../prompts.js';
 import { t } from '../i18n.js';
+import { accessToken } from '../auth.js';
 
 const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/';
 const TIMEOUT_MS = 90000;
@@ -24,8 +25,10 @@ export class AIError extends Error {
 
 const E = {
   noKey: () => new AIError('no-key', t('AI is not set up'), t('Add your own Gemini key in Settings, or ask the app owner to connect the AI server.')),
-  denied: (m) => (m && /access code/i.test(m)
-    ? new AIError('access-code', t('Access code needed'), t('AI on this site works with an access code. Enter the code from the site owner.'))
+  denied: (m) => (m && /sign in/i.test(m)
+    ? new AIError('access-code', t('Sign in to use AI'), t('AI works for accounts with a personal code from the site owner. Sign in with Google and enter your code once.'))
+    : m && /access code/i.test(m)
+    ? new AIError('access-code', t('Access code needed'), t('AI works with a personal code from the site owner. Enter it once: it stays with your account on all devices.'))
     : new AIError('server-denied', t('The AI server refused the request'), t('This website is not allowed on the AI server. Ask the app owner.'))),
   serverSetup: (m) => new AIError('server', t('AI server is not ready'), /api key/i.test(m || '') ? t('The API key on the server is invalid. The app owner needs to update it.') : t('The app owner has not finished setting up the AI server yet.')),
   badKey: () => new AIError('bad-key', t('API key was rejected'), t('Check the key in Settings — it may be wrong, expired or restricted.')),
@@ -33,6 +36,8 @@ const E = {
   rate: (daily) => new AIError('rate-limit', t('AI limit reached'), daily
     ? t('The daily free quota is used up. Try again tomorrow or switch the model in Settings.')
     : t('Too many requests right now. Wait a minute and press Retry.')),
+  userLimit: (m) => new AIError('rate-limit', t('Your daily AI limit is used up'),
+    t('Your code allows {n} AI requests a day. The limit resets at midnight. Saved lessons and words still work.', { n: (String(m).match(/\((\d+) per day\)/) || [])[1] || '?' })),
   model: (m) => new AIError('model', t('Model not available'), t('"{m}" was not found. Check the model name in Settings.', { m })),
   empty: () => new AIError('empty', t('Empty answer'), t('The AI returned nothing. Press Retry.')),
   blocked: () => new AIError('blocked', t('Answer was blocked'), t('The AI refused this request (safety filter). Try different input.')),
@@ -62,10 +67,11 @@ export function getDeviceId() {
   return deviceId;
 }
 
-/** Headers for every request to the app's AI server. */
-function serverHeaders(conn) {
+/** Headers for every request to the app's AI server: the device id and, when signed in, the account token. */
+async function serverHeaders() {
   const h = { 'Content-Type': 'application/json', 'x-device': getDeviceId() };
-  if (conn.code) h['x-access-code'] = conn.code;
+  const tok = await accessToken().catch(() => null);
+  if (tok) h['x-user-token'] = tok;
   return h;
 }
 
@@ -73,7 +79,7 @@ function serverHeaders(conn) {
 export async function lookupCards(words, conn = aiConnection()) {
   if (!conn || conn.mode !== 'server') return {};
   try {
-    const headers = serverHeaders(conn);
+    const headers = await serverHeaders();
     const res = await fetch(`${conn.url}/v1/cards/lookup`, { method: 'POST', headers, body: JSON.stringify({ words }) });
     if (!res.ok) return {};
     return (await res.json()).cards || {};
@@ -136,7 +142,7 @@ async function callOnce(model, task, conn, extraHeaders = {}, timeoutMs = TIMEOU
     const url = direct
       ? `${ENDPOINT}${encodeURIComponent(model)}:generateContent`
       : `${conn.url}/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-    const headers = direct ? { 'Content-Type': 'application/json', 'x-goog-api-key': conn.key } : { ...serverHeaders(conn), ...extraHeaders };
+    const headers = direct ? { 'Content-Type': 'application/json', 'x-goog-api-key': conn.key } : { ...(await serverHeaders()), ...extraHeaders };
     res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body), signal: ctrl.signal });
   } catch (err) {
     if (err.name === 'AbortError') throw E.timeout();
@@ -259,6 +265,7 @@ async function run({ section, task, force = false, onStatus, share = false, vari
       if (http === 401 || http === 403) throw conn.mode === 'server' ? E.denied(msg) : E.badKey();
       // The AI server itself is not set up (no key / invalid key on the server) → no point retrying
       if (conn.mode === 'server' && http === 503 && /configured|api key/i.test(msg)) throw E.serverSetup(msg);
+      if (http === 429 && /this account/i.test(msg)) throw E.userLimit(msg);
       if (http === 429) {
         const daily = /per ?day|PerDay|daily/i.test(msg);
         const fromServer = /this (device|network)/i.test(msg); // the app server's own limit: another model won't help
@@ -305,7 +312,7 @@ export async function testKey(model) {
     if (err.http === 401 || err.http === 403) throw conn.mode === 'server' ? E.denied(err.msg) : E.badKey();
     if (conn.mode === 'server' && err.http === 503) throw E.serverSetup(err.msg);
     if (err.http === 404) throw E.model(model);
-    if (err.http === 429) throw E.rate(false);
+    if (err.http === 429) throw /this account/i.test(err.msg) ? E.userLimit(err.msg) : E.rate(false);
     throw new AIError('request', t('Request failed'), err.msg || `HTTP ${err.http}`);
   }
 }
