@@ -129,7 +129,13 @@ function mergeLog(local, remote) {
   out.plannedFocus = remote.plannedFocus ?? local.plannedFocus ?? null;
   return out;
 }
-const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+/** Same value, whatever the key order (the server stores JSON with its own key order). */
+function equal(a, b) {
+  if (a === b) return true;
+  if (typeof a !== 'object' || typeof b !== 'object' || !a || !b || Array.isArray(a) !== Array.isArray(b)) return false;
+  const ka = Object.keys(a).filter((k) => a[k] !== undefined), kb = Object.keys(b).filter((k) => b[k] !== undefined);
+  return ka.length === kb.length && ka.every((k) => equal(a[k], b[k]));
+}
 
 let alias = readLS(ALIAS, {}); // word id that lost a duplicate merge → the id that stays
 
@@ -173,18 +179,19 @@ async function apply(rows, { initial = false, seen } = {}) {
     const pending = outbox[store + sep + row.key];
     if (pending && pending > row.changed_at) continue; // our newer change is on its way up
     const lk = localKey(store, row.key);
-    if (initial) {
-      const local = await get(store, lk);
-      if (local && recordTime(store, local) > row.changed_at) { mark(store, row.key, recordTime(store, local)); continue; }
-    }
-    if (row.deleted) { plain.push({ store, del: lk }); continue; }
+    const local = await get(store, lk);
+    if (initial && local && recordTime(store, local) > row.changed_at) { mark(store, row.key, recordTime(store, local)); continue; }
+    if (row.deleted) { if (local) plain.push({ store, del: lk }); continue; }
     const data = AUTO.has(store) ? { ...row.data, id: lk } : row.data;
     if ((store === 'reviews' || store === 'errors') && alias[data.wordId]) { data.wordId = alias[data.wordId]; mark(store, row.key); }
+    // Our own upload coming back (or nothing new): no write, no redraw. Otherwise a screen that saves
+    // something while drawing would redraw itself every few seconds.
+    if (local && equal(local, data)) continue;
     if (store === 'words') { await applyWord(row, data); changed++; continue; }
     if (store === 'daily_log') {
-      const local = await get('daily_log', lk);
       const merged = local ? mergeLog(local, data) : data;
-      if (!same(merged, data)) mark('daily_log', row.key);
+      if (!equal(merged, data)) mark('daily_log', row.key);
+      if (local && equal(merged, local)) continue;
       await quietTx('daily_log', 'readwrite', (s) => reqP(s.put(merged)));
       changed++;
       continue;
