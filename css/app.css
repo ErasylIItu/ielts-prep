@@ -34,7 +34,6 @@ img, svg { display: block; }
   flex: 1;
   overflow-y: auto;
   overscroll-behavior-y: contain;
-  -webkit-overflow-scrolling: touch;
   padding: calc(var(--safe-top) + var(--sp-4)) calc(var(--safe-right) + var(--sp-4))
            calc(var(--nav-h) + var(--safe-bottom) + var(--sp-6)) calc(var(--safe-left) + var(--sp-4));
 }
@@ -146,6 +145,7 @@ img, svg { display: block; }
 .field + .field { margin-top: var(--sp-4); }
 .codes-form { align-items: start; }
 .codes-form > .field { margin-top: 0; }
+@media (max-width: 480px) { .codes-form { grid-template-columns: 1fr; } }
 .code-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 4px 12px; align-items: center; padding: 8px 4px; border-bottom: 1px solid var(--border); }
 .code-row:last-child { border-bottom: 0; }
 .code-row.is-fresh { background: var(--primary-soft); border-radius: 8px; }

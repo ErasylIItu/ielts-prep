@@ -106,8 +106,8 @@ export function drawCodes(el) {
       </div>
       <div class="field">
         <p class="label">${t('Access period')}</p>
-        <div class="seg" role="group" aria-label="${t('Access period')}">
-          ${MONTHS.map((m) => html`<button type="button" data-months="${m}" aria-pressed="${m === months}">${m ? t('{n} mo', { n: m }) : t('No limit')}</button>`)}
+        <div class="chips wrap-chips" role="group" aria-label="${t('Access period')}">
+          ${MONTHS.map((m) => html`<button type="button" class="chip" data-months="${m}" aria-pressed="${m === months}">${m ? t('{n} mo', { n: m }) : t('No limit')}</button>`)}
         </div>
         <p class="hint">${t('Counted from the day the student enters the code.')}</p>
       </div>
@@ -128,8 +128,18 @@ export function drawCodes(el) {
       ${list.length > shown ? html`<button type="button" class="btn btn--ghost btn--sm btn--block" data-more>${t('Show more ({n})', { n: list.length - shown })}</button>` : ''}`;
   };
 
+  // iOS Safari sometimes leaves the part of the scroller below a changed block blank until the next scroll:
+  // a 1px scroll there and back makes it paint again.
+  const repaint = () => requestAnimationFrame(() => {
+    const v = el.closest('.view');
+    if (!v) return;
+    const y = v.scrollTop;
+    v.scrollTop = y + 1;
+    v.scrollTop = y;
+  });
+
   // The search field stays in place while typing; only the list under it is redrawn.
-  const drawList = () => { const box = el.querySelector('[data-list]'); if (box) mount(box, listBlock()); };
+  const drawList = () => { const box = el.querySelector('[data-list]'); if (box) { mount(box, listBlock()); repaint(); } };
   const draw = () => {
     mount(el, html`
       <h2 class="section-title">${t('Access codes')}</h2>
@@ -141,6 +151,7 @@ export function drawCodes(el) {
   };
   const drawForm = () => {
     mount(el.querySelector('[data-form]'), formBlock());
+    repaint();
     if (formOpen) el.querySelector('[data-create] [name="note"]')?.focus();
   };
 
@@ -152,6 +163,28 @@ export function drawCodes(el) {
 
   const copy = async (text, msg) => {
     try { await navigator.clipboard.writeText(text); toast(msg); } catch { toast(text, { timeout: 8000 }); }
+  };
+
+  /**
+   * New codes in a small sheet. Copying must happen right in a tap (iPhone refuses it after a server reply),
+   * so the sheet has its own Copy and Share buttons.
+   */
+  const showCreated = (list) => {
+    const text = list.map(showCode).join('\n');
+    const sheet = openSheet(html`<div class="stack">
+      <div class="row between"><p class="strong">${list.length === 1 ? t('Code created') : t('{n} codes created', { n: list.length })}</p>
+        <button type="button" class="icon-btn" data-close aria-label="${t('Close')}">${ic('x', 20)}</button></div>
+      <div class="card card--flat stack-s">${list.map((c) => html`<p class="strong" style="${mono};font-size:1.15em">${showCode(c)}</p>`)}</div>
+      <button type="button" class="btn btn--primary btn--block" data-act="copy">${ic('copy', 18)} ${t('Copy')}</button>
+      ${navigator.share ? html`<button type="button" class="btn btn--ghost btn--block" data-act="share">${t('Send…')}</button>` : ''}
+    </div>`, { label: t('Code created') });
+    sheet.el.addEventListener('click', async (e) => {
+      const b = e.target.closest('[data-close], [data-act]');
+      if (!b) return;
+      if (b.hasAttribute('data-close')) { sheet.close(); return; }
+      if (b.dataset.act === 'copy') { await copy(text, list.length === 1 ? t('Copied: {c}', { c: text }) : t('{n} codes copied', { n: list.length })); sheet.close(); return; }
+      try { await navigator.share({ text }); sheet.close(); } catch { /* the share sheet was closed */ }
+    });
   };
 
   /** Switch off / on or delete one code: a small sheet instead of buttons on every row. */
@@ -212,7 +245,7 @@ export function drawCodes(el) {
       if (search) search.value = '';
       formOpen = false;
       await load();
-      await copy(r.codes.map(showCode).join('\n'), r.codes.length === 1 ? t('Code created and copied') : t('{n} codes created and copied', { n: r.codes.length }));
+      showCreated(r.codes);
     } catch (err) { toast(err.message, { type: 'error' }); btn.disabled = false; }
   });
 

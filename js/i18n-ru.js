@@ -1041,4 +1041,7 @@ export default {
   "Nothing found.": "Ничего не найдено.",
   "Show more ({n})": "Показать ещё ({n})",
   "Find by email, note or code": "Найти по почте, заметке или коду",
+  "Code created": "Код создан",
+  "{n} codes created": "Создано кодов: {n}",
+  "Send…": "Отправить…",
 };
