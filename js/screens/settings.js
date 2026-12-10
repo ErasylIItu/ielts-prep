@@ -1,6 +1,6 @@
 // Settings: language, Gemini key & models, exam date, daily limits, theme, backup, storage.
 import { html, mount, ic, header, toast, confirmDialog, renderError } from '../ui/components.js';
-import { settings, setSetting, getApiKey, getTheme, setTheme, DEFAULTS, aiConnection, getProxyUrl } from '../settings.js';
+import { settings, setSetting, getApiKey, DEFAULTS, aiConnection, getProxyUrl } from '../settings.js';
 import { exportAll, importAll, wipeAll } from '../db.js';
 import { testKey } from '../ai/gemini.js';
 import { syncTopics } from '../grammar/state.js';
@@ -91,7 +91,6 @@ export async function render(host, params = {}, query = {}) {
   const proxy = getProxyUrl();
   let persisted = null, estimate = null;
   try { persisted = await navigator.storage?.persisted?.(); estimate = await navigator.storage?.estimate?.(); } catch { /* ignore */ }
-  const theme = getTheme();
   const lang = getLang();
   const lastBackup = s.lastBackup ? new Date(s.lastBackup).toLocaleString(locale(), { dateStyle: 'medium', timeStyle: 'short' }) : t('never');
   const user = accountsEnabled() ? currentUser() : null;
@@ -199,11 +198,6 @@ export async function render(host, params = {}, query = {}) {
         <input type="checkbox" data-speak-daily ${s.speakingDaily !== false ? 'checked' : ''}></label>
     </div>
 
-    <h2 class="section-title">${t('Appearance')}</h2>
-    <div class="seg" role="group" aria-label="${t('Theme')}">
-      ${[['system', 'System'], ['light', 'Light'], ['dark', 'Dark']].map(([v, l]) =>
-        html`<button data-theme="${v}" aria-pressed="${theme === v}">${t(l)}</button>`)}
-    </div>
 
     <h2 class="section-title">${t('Backup')}</h2>
     <div class="card stack">
@@ -238,7 +232,7 @@ export async function render(host, params = {}, query = {}) {
   if (accessBox) (owner ? drawCodes(accessBox) : drawAccess(accessBox));
 
   root.addEventListener('click', async (e) => {
-    const btn = e.target.closest('[data-act], [data-theme], [data-lang], [data-rday], [data-wday]');
+    const btn = e.target.closest('[data-act], [data-lang], [data-rday], [data-wday]');
     if (!btn) return;
     if (btn.dataset.rday || btn.dataset.wday) {
       const key = btn.dataset.rday ? 'readingDays' : 'writingDays';
@@ -253,11 +247,6 @@ export async function render(host, params = {}, query = {}) {
       if (btn.dataset.lang === getLang()) return;
       setLang(btn.dataset.lang);
       location.reload(); // simplest way to re-render every screen and the nav
-      return;
-    }
-    if (btn.dataset.theme) {
-      setTheme(btn.dataset.theme);
-      root.querySelectorAll('[data-theme]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       return;
     }
     switch (btn.dataset.act) {

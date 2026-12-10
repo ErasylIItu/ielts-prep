@@ -1,34 +1,49 @@
-/* Design tokens. Primary = indigo (focus/study), success = sage green,
-   danger = soft red, warn = honey. Light theme uses a warm paper background. */
+/* Design tokens. Glass theme: slate primary, frosted white cards, dark glass navigation. */
 :root {
   color-scheme: light;
-  --bg: #FAF7F2;
-  --bg-elev: #F3EEE6;
-  --surface: #FFFFFF;
-  --surface-2: #F7F4EE;
-  --border: #E6DFD3;
-  --border-strong: #D3CABB;
-  --text: #1E1B24;
-  --text-muted: #5C5866;
-  --text-faint: #6F6B79;
+  /* Glass theme: frosted cards on a cloudy blue-grey backdrop (see Figma "IELTS Prep — Glass redesign") */
+  --bg: #AEBBC2;                       /* solid fallback; the cloudy backdrop is painted on body */
+  --backdrop:
+    radial-gradient(45% 40% at 8% 4%, rgba(226, 232, 235, .9), transparent 70%),
+    radial-gradient(50% 42% at 72% 0%, rgba(203, 214, 220, .75), transparent 70%),
+    radial-gradient(55% 48% at 45% 78%, rgba(122, 145, 160, .55), transparent 70%),
+    radial-gradient(42% 42% at 98% 88%, rgba(216, 224, 228, .7), transparent 70%),
+    radial-gradient(38% 40% at 0% 98%, rgba(146, 166, 178, .6), transparent 70%),
+    linear-gradient(160deg, #BAC6CC 0%, #A2B2BA 55%, #8E9FA9 100%);
+  --bg-elev: rgba(255, 255, 255, .30);
+  --surface: rgba(255, 255, 255, .40);
+  --surface-2: rgba(255, 255, 255, .55);
+  --surface-solid: #E6ECEF;             /* sheets, popovers: must stay readable over content */
+  --border: rgba(255, 255, 255, .55);
+  --border-strong: rgba(255, 255, 255, .80);
+  --line: rgba(255, 255, 255, .45);     /* dividers inside cards */
+  --text: #1B262E;
+  --text-muted: #34414B;
+  --text-faint: #46535D;
 
-  --primary: #4146B5;
-  --primary-hover: #363BA0;
+  --primary: #475A69;
+  --primary-hover: #3A4B58;
   --on-primary: #FFFFFF;
-  --primary-soft: #ECEBFB;
-  --primary-soft-strong: #C9CBF3;
-  --primary-text: #3A3FA6;
+  --primary-soft: rgba(255, 255, 255, .42);
+  --primary-soft-strong: rgba(255, 255, 255, .72);
+  --primary-text: #26343E;
 
-  --success: #2F7A55;
-  --success-soft: #E4F2EA;
-  --danger: #B9453F;
-  --danger-soft: #FBE9E7;
-  --warn: #9A6510;
-  --warn-soft: #FBF0DC;
+  --panel: rgba(38, 54, 65, .62);       /* dark glass: sidebar and bottom bar */
+  --panel-border: rgba(255, 255, 255, .16);
+  --on-panel: #F1F4F6;
+  --on-panel-muted: rgba(241, 244, 246, .82);
+  --panel-active: rgba(255, 255, 255, .16);
 
-  --shadow-sm: 0 1px 2px rgba(40, 30, 20, .05), 0 1px 1px rgba(40, 30, 20, .03);
-  --shadow: 0 1px 2px rgba(40, 30, 20, .05), 0 8px 24px -8px rgba(40, 30, 20, .12);
-  --shadow-lg: 0 2px 6px rgba(40, 30, 20, .06), 0 24px 48px -16px rgba(40, 30, 20, .22);
+  --success: #256243;
+  --success-soft: rgba(63, 140, 98, .20);
+  --danger: #9C322C;
+  --danger-soft: rgba(200, 80, 70, .18);
+  --warn: #7A4E0C;
+  --warn-soft: rgba(214, 160, 60, .22);
+
+  --shadow-sm: 0 1px 0 rgba(255, 255, 255, .55) inset, 0 6px 20px -10px rgba(30, 46, 56, .22);
+  --shadow: 0 1px 0 rgba(255, 255, 255, .55) inset, 0 14px 36px -14px rgba(30, 46, 56, .30);
+  --shadow-lg: 0 2px 6px rgba(30, 46, 56, .10), 0 24px 48px -16px rgba(30, 46, 56, .35);
 
   --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-read: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
@@ -41,7 +56,7 @@
   --fs-xxl: 2.125rem;
 
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
-  --radius-s: 12px; --radius: 20px; --radius-l: 26px; --radius-pill: 999px;
+  --radius-s: 14px; --radius: 24px; --radius-l: 28px; --radius-pill: 999px;
 
   --ease: cubic-bezier(.2, .8, .2, 1);
   --dur-fast: 140ms; --dur: 240ms; --dur-slow: 600ms;
@@ -54,33 +69,3 @@
   --safe-right: env(safe-area-inset-right, 0px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #16151A; --bg-elev: #1B1A20; --surface: #201F26; --surface-2: #27262E;
-    --border: #34323C; --border-strong: #46434F;
-    --text: #EDEBF2; --text-muted: #A9A5B4; --text-faint: #9692A2;
-    --primary: #A3A8F5; --primary-hover: #B7BBF8; --on-primary: #15163A;
-    --primary-soft: #2A2B4A; --primary-soft-strong: #4A4D8A; --primary-text: #B4B8F7;
-    --success: #7FCBA2; --success-soft: #1E3328;
-    --danger: #F0928B; --danger-soft: #3A2221;
-    --warn: #E5B567; --warn-soft: #3A2F1C;
-    --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
-    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px -10px rgba(0,0,0,.6);
-    --shadow-lg: 0 2px 6px rgba(0,0,0,.4), 0 24px 48px -16px rgba(0,0,0,.7);
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #16151A; --bg-elev: #1B1A20; --surface: #201F26; --surface-2: #27262E;
-  --border: #34323C; --border-strong: #46434F;
-  --text: #EDEBF2; --text-muted: #A9A5B4; --text-faint: #9692A2;
-  --primary: #A3A8F5; --primary-hover: #B7BBF8; --on-primary: #15163A;
-  --primary-soft: #2A2B4A; --primary-soft-strong: #4A4D8A; --primary-text: #B4B8F7;
-  --success: #7FCBA2; --success-soft: #1E3328;
-  --danger: #F0928B; --danger-soft: #3A2221;
-  --warn: #E5B567; --warn-soft: #3A2F1C;
-  --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
-  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px -10px rgba(0,0,0,.6);
-  --shadow-lg: 0 2px 6px rgba(0,0,0,.4), 0 24px 48px -16px rgba(0,0,0,.7);
-}

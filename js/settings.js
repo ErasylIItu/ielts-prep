@@ -81,12 +81,11 @@ export const aiAvailable = () => !!aiConnection();
 
 // ----- Theme -----
 export const getTheme = () => { try { return localStorage.getItem(THEME_STORAGE) || 'system'; } catch { return 'system'; } };
-export function applyTheme(mode = getTheme()) {
-  const root = document.documentElement;
-  if (mode === 'system') root.removeAttribute('data-theme');
-  else root.setAttribute('data-theme', mode);
-  const dark = mode === 'dark' || (mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
-  document.querySelector('meta[name="theme-color"]:not([media])')?.setAttribute('content', dark ? '#16151A' : '#FAF7F2');
+export function applyTheme() {
+  // Only the light glass theme exists now; clear any old dark/system choice.
+  document.documentElement.removeAttribute('data-theme');
+  try { localStorage.removeItem(THEME_STORAGE); } catch {}
+  document.querySelector('meta[name="theme-color"]:not([media])')?.setAttribute('content', '#AEBBC2');
 }
 export function setTheme(mode) {
   localStorage.setItem(THEME_STORAGE, mode);

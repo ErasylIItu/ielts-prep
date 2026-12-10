@@ -653,3 +653,92 @@ button.chip--phrase:active { background: var(--primary-soft); }
 .compare { gap: var(--sp-2); }
 .compare .card { margin: 0; }
 @media (max-width: 640px) { .compare { grid-template-columns: 1fr; } }
+
+/* ===================================================================
+   Glass theme (Figma: "IELTS Prep — Glass redesign").
+   Frosted cards on a cloudy backdrop, dark glass sidebar / bottom bar.
+   Colours live in tokens.css; this block only changes what tokens can't.
+   Cards don't blur what's behind them: the backdrop is a soft gradient anyway,
+   and dozens of backdrop-filters would slow phones down. Only the navigation
+   and sheets, which sit over scrolling content, blur.
+   =================================================================== */
+body { background-image: var(--backdrop); background-size: cover; background-repeat: no-repeat; }
+
+h1, h2, h3, h4 { font-weight: 700; }
+.screen-title { font-weight: 750; letter-spacing: -.02em; }
+.section-title { color: var(--text-muted); font-weight: 700; }
+
+/* Cards and lists: frosted white with a bright rim */
+.card, .list, details.group, .stat, .phrase-panel, .flash__face {
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.card--hero { box-shadow: var(--shadow); }
+.card--tint { background: var(--surface-2); border-color: var(--border); }
+.list-row + .list-row, .task + .task, details.group .list-row, .attribution, .settings-more { border-color: var(--line); }
+
+/* Buttons: slate pill for primary, glass pill otherwise */
+.btn { background: var(--surface-2); border-color: var(--border-strong); }
+.btn--primary { background: var(--primary); color: var(--on-primary); border-color: rgba(255, 255, 255, .16); box-shadow: 0 10px 22px -12px rgba(20, 32, 40, .55); }
+.btn--primary:hover { background: var(--primary-hover); }
+.btn--ghost { background: transparent; }
+.btn--soft { background: var(--surface-2); color: var(--primary-text); border-color: var(--border); }
+.btn--danger, .btn--success { border-color: transparent; }
+.icon-btn:hover, .icon-btn:active { background: var(--surface-2); }
+
+/* Chips & segmented controls */
+.chip { background: var(--surface); border-color: var(--border-strong); color: var(--text-muted); }
+.chip[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); border-color: transparent; }
+.chip--topic[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
+.seg { background: var(--surface); border-color: var(--border); }
+.seg button[aria-pressed="true"] { background: rgba(255, 255, 255, .92); color: #1B262E; box-shadow: 0 2px 8px rgba(20, 32, 40, .12); }
+.badge { background: var(--surface-2); }
+.badge--cefr { background: var(--surface-2); color: var(--primary-text); }
+
+/* Icon tiles on Today and elsewhere */
+.task__icon, .empty__icon, .examiner__avatar { background: var(--primary-soft); color: var(--text); border: 1px solid var(--border); }
+.stat-pill .ico, .stat-pill--exam .ico, .focus-note .ico { color: var(--text); }
+
+/* Form fields */
+.input, .textarea, .select { background: var(--surface); border-color: var(--border-strong); }
+.input::placeholder, .textarea::placeholder { color: var(--text-faint); }
+.input:focus, .textarea:focus, .select:focus { background: var(--surface-2); border-color: var(--primary); box-shadow: 0 0 0 3px rgba(71, 90, 105, .22); }
+.switch input { background: rgba(27, 38, 46, .22); }
+
+/* Sheets stay readable over the page */
+.sheet__inner { background: color-mix(in srgb, var(--surface-solid) 94%, transparent); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid var(--border); border-bottom: 0; }
+
+/* Bottom bar (phones): dark glass */
+.nav {
+  background: var(--panel);
+  backdrop-filter: blur(28px) saturate(1.3); -webkit-backdrop-filter: blur(28px) saturate(1.3);
+  border-top: 1px solid var(--panel-border);
+}
+.nav__link { color: var(--on-panel-muted); }
+.nav__link[aria-current="page"] { color: var(--on-panel); }
+.nav__link[aria-current="page"] .nav__pill { background: var(--panel-active); }
+
+/* Laptop sidebar: dark glass */
+@media (min-width: 1024px) {
+  .sidebar {
+    background: var(--panel);
+    backdrop-filter: blur(40px) saturate(1.2); -webkit-backdrop-filter: blur(40px) saturate(1.2);
+    border-right: 1px solid var(--panel-border);
+    box-shadow: 8px 0 32px -16px rgba(20, 30, 40, .35);
+  }
+  .sidebar__brand { color: var(--on-panel); }
+  .sidebar__brand img { border-radius: 10px; box-shadow: 0 0 0 1px var(--panel-border); }
+  .sidebar__link { color: var(--on-panel-muted); }
+  .sidebar__link:hover { background: var(--panel-active); color: var(--on-panel); }
+  .sidebar__link[aria-current="page"] { background: var(--panel-active); color: var(--on-panel); box-shadow: inset 0 0 0 1px var(--panel-border); }
+  .sidebar__sep { background: var(--panel-border); }
+  .screen-title { font-size: 2.5rem; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .list-row:hover, a.task:hover { background: rgba(255, 255, 255, .18); }
+  .chip:hover { border-color: var(--primary); color: var(--text); }
+  .chip[aria-pressed="true"]:hover { color: var(--on-primary); }
+  .option:hover { background: var(--surface-2); }
+}

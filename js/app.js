@@ -1,6 +1,6 @@
 // App entry: boot (DB, settings, theme, storage), hash router, bottom nav, SW updates.
 import { openDB } from './db.js';
-import { loadSettings, applyTheme, getTheme } from './settings.js';
+import { loadSettings, applyTheme } from './settings.js';
 import { html, mount, ic, toast, renderError } from './ui/components.js';
 import { syncTopics } from './grammar/state.js';
 import { t, getLang } from './i18n.js';
@@ -145,8 +145,7 @@ function registerSW() {
 
 async function boot() {
   document.documentElement.lang = getLang();
-  applyTheme(getTheme());
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme());
+  applyTheme();
   try {
     await openDB();
     await loadSettings();
