@@ -85,7 +85,7 @@ export function applyTheme() {
   // Only the light glass theme exists now; clear any old dark/system choice.
   document.documentElement.removeAttribute('data-theme');
   try { localStorage.removeItem(THEME_STORAGE); } catch {}
-  document.querySelector('meta[name="theme-color"]:not([media])')?.setAttribute('content', '#AEBBC2');
+  document.querySelector('meta[name="theme-color"]:not([media])')?.setAttribute('content', '#E4EAED');
 }
 export function setTheme(mode) {
   localStorage.setItem(THEME_STORAGE, mode);
