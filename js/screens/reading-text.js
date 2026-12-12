@@ -1,7 +1,7 @@
 // Reading passage + IELTS-style questions. Tap any word → meaning in context + "Add to Vocab".
 // After "Check answers": score, explanation (RU / KZ) and "Show in text" for every question.
 import { html, mount, ic, header, emptyState, esc, raw, openSheet, toast, confetti, confirmDialog, skeleton, renderError } from '../ui/components.js';
-import { getText, saveAttempt, isRight, deleteText } from '../reading/state.js';
+import { getText, refreshOptions, saveAttempt, isRight, deleteText } from '../reading/state.js';
 import { layout } from '../reading/layout.js';
 import { tappable, wordSheet } from '../ui/word-lookup.js';
 import { inFlow, flowNext, flowLabel } from '../flow.js';
@@ -36,7 +36,8 @@ export async function render(host, { id }, query) {
   host.classList.add('view__inner--wide');
   const flow = inFlow(query);
   const back = flow ? '#/today' : '#/reading';
-  const text = await getText(id);
+  const saved = await getText(id);
+  const text = saved && await refreshOptions(saved); // rewritten options reach texts saved before the change
   if (!text) {
     mount(root, html`${header(t('Reading'), { back })}${emptyState({ iconName: 'search', title: t('Text not found'), action: html`<a class="btn btn--primary" href="#/reading">${t('Back to Reading')}</a>` })}`);
     return;

@@ -36,6 +36,36 @@ async function fromBank({ level, topic, site, exclude }) {
   } catch { return null; } // no bank yet / offline: make the text live
 }
 
+/**
+ * Number of the last change of options in the bank. Raise it (together with VERSION in sw.js) when answer
+ * options of existing texts were rewritten: texts the students already have are then updated once, when opened.
+ */
+const BANK_REV = 2;
+
+/**
+ * A saved bank text gets the current options of its questions. Only the options and explanations change:
+ * a question is matched by its text and right answer, so saved scores stay correct.
+ * Offline or too slow → the text opens as it is and the update is tried again next time.
+ */
+export async function refreshOptions(text) {
+  if (text.site === 'news' || (text.bankRev || 0) >= BANK_REV) return text;
+  try {
+    const url = `data/reading/${text.level.toLowerCase()}-${encodeURIComponent(text.topic)}.json`;
+    const load = fetch(url, { cache: 'no-cache' }).then((r) => { if (r.ok) return r.json(); if (r.status === 404) return []; throw new Error(r.status); });
+    const list = await Promise.race([load, new Promise((_, no) => { setTimeout(no, 4000, new Error('slow')); })]);
+    const ready = list.find((x) => x.site === text.site && x.source?.title === text.source.title);
+    const key = (q) => `${q.type}|${q.question}|${q.paragraph}|${q.answer}`;
+    const now = new Map((ready?.questions || []).map((q) => [key(q), q]));
+    const questions = text.questions.map((q) => {
+      const n = now.get(key(q));
+      return n ? { ...q, options: n.options, explanationRu: n.explanationRu, explanationKz: n.explanationKz } : q;
+    });
+    const next = { ...text, questions, bankRev: BANK_REV };
+    await saveText(next);
+    return next;
+  } catch { return text; }
+}
+
 /** Take a ready text from the bank, or fetch an article and adapt it with AI. Saves it. onStatus(step, detail). */
 export async function createText({ level, topic, site: chosen, onStatus }) {
   const site = chosen === 'auto' ? autoSite(level) : chosen;
@@ -72,6 +102,7 @@ export async function createText({ level, topic, site: chosen, onStatus }) {
     paragraphs: data.paragraphs,
     questions: data.questions,
     attempts: 0, lastScore: null, lastAnswers: null,
+    bankRev: BANK_REV,
   };
   await saveText(rec);
   return rec;

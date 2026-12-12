@@ -17,3 +17,4 @@ audio/examiner-sample/
 video/audio*/samples/
 tools/.reading-quality.json
 tools/.reading-rejected.json
+tools/.reading-options*.json
