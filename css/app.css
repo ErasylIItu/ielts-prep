@@ -89,8 +89,8 @@ img, svg { display: block; }
 .strong { font-weight: 650; }
 .serif { font-family: var(--font-read); }
 .section-title { font-size: var(--fs-s); font-weight: 650; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; margin: var(--sp-6) 0 var(--sp-3); }
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-3); }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); }
 
 /* ============ Cards ============ */
 .card {
@@ -104,7 +104,8 @@ img, svg { display: block; }
 .card--tint { background: var(--primary-soft); border-color: transparent; }
 .card--hero { padding: var(--sp-5); box-shadow: var(--shadow); border-radius: var(--radius-l); }
 .card__title { font-size: var(--fs-l); }
-.card-link { display: block; text-decoration: none; color: inherit; transition: transform var(--dur-fast), box-shadow var(--dur); }
+.card-link:where(:not(.row)) { display: block; }  /* .row cards stay flex: icon, text and arrow on one line */
+.card-link { text-decoration: none; color: inherit; transition: transform var(--dur-fast), box-shadow var(--dur); }
 .card-link:active { transform: scale(.985); }
 
 /* ============ Buttons ============ */
@@ -554,9 +555,10 @@ mark.quote { background: color-mix(in srgb, var(--warn) 28%, transparent); color
   .catalog details.group + details.group { margin-top: 0; }
 
   /* Word lists in two columns */
-  .lib-list, .words-list { display: grid; grid-template-columns: 1fr 1fr; }
-  .lib-list > .list-row, .words-list > .list-row { border-top: 0; border-bottom: 1px solid var(--border); }
-  .lib-list > .list-row:nth-child(odd), .words-list > .list-row:nth-child(odd) { border-right: 1px solid var(--border); }
+  /* minmax(0, …): long one-line translations must shorten with “…”, not push the second column out */
+  .lib-list, .words-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lib-list > .list-row, .words-list > .list-row { border-top: 0; border-bottom: 1px solid var(--line); }
+  .lib-list > .list-row:nth-child(odd), .words-list > .list-row:nth-child(odd) { border-right: 1px solid var(--line); }
 
   /* Writing feedback: four criteria in one row */
   .criteria { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -742,3 +744,6 @@ h1, h2, h3, h4 { font-weight: 700; }
   .chip[aria-pressed="true"]:hover { color: var(--on-primary); }
   .option:hover { background: var(--surface-2); }
 }
+
+/* Filters right under a segmented control need air (.chips resets the .stack margin) */
+.seg + .chips { margin-top: var(--sp-3); }
