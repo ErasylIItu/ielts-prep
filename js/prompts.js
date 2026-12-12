@@ -413,6 +413,19 @@ const normText = (s) => String(s || '').toLowerCase().replace(/[’']/g, "'").re
 // Shortest passage the bank accepts per level (only C1 so far: the model tends to over-shorten long passages).
 const MIN_BANK_WORDS = { C1: 650 };
 
+/**
+ * Multiple choice where the right option gives itself away by length: clearly the longest
+ * (3+ words longer than every wrong option and 1.6× their average). The bank had this in 8% of questions.
+ */
+export function mcLengthGiveaway(q) {
+  const words = (s) => String(s).trim().split(/\s+/).length;
+  const right = words(q.answer);
+  const wrong = q.options.filter((o) => o !== q.answer).map(words);
+  if (!wrong.length) return false;
+  const avg = wrong.reduce((x, y) => x + y, 0) / wrong.length;
+  return right - Math.max(...wrong) >= 3 && right >= 1.6 * avg;
+}
+
 export function readingBankProblem(d, level) {
   const words = d.paragraphs.join(' ').split(/\s+/).length;
   if (MIN_BANK_WORDS[level] && words < MIN_BANK_WORDS[level]) return `${level} passage too short (${words} words, need ${MIN_BANK_WORDS[level]}+)`;
@@ -426,6 +439,7 @@ export function readingBankProblem(d, level) {
   for (const [i, q] of qs.entries()) {
     if (!String(q.explanationRu || '').trim() || !/[а-яё]/i.test(q.explanationRu) || !String(q.explanationKz || '').trim()) return `question ${i + 1}: missing explanation`;
     if (q.type === 'mc' && q.options.length !== 4) return `question ${i + 1}: ${q.options.length} options`;
+    if (q.type === 'mc' && mcLengthGiveaway(q)) return `question ${i + 1}: the correct option is much longer than the others`;
     if (q.type === 'gap') {
       if (q.answer.trim().split(/\s+/).length > 2) return `question ${i + 1}: gap answer longer than two words`;
       if (!all.includes(normText(q.answer))) return `question ${i + 1}: gap answer "${q.answer}" is not in the passage`;
@@ -482,11 +496,17 @@ function readingTasks(level) {
    - C1 = the level of a real IELTS Academic passage: keep the academic vocabulary, complex sentences and hedging ("is thought to", "appears to"); do not simplify the ideas.
    - Length matters at C1: the passage MUST have 750–900 words (a real exam passage is this long). Keep almost all the facts, details and examples of the source; do not summarise it.` : ''}
 3. "questions": original IELTS-style questions about YOUR passage, in this order:
-   - 5 "tfng": statements. Include at least one TRUE, one FALSE and one NOT GIVEN. options = ["TRUE","FALSE","NOT GIVEN"], answer = one of them.
+   - 5 "tfng": statements in the order of the passage. Include at least one TRUE, one FALSE and one NOT GIVEN, in no fixed pattern
+     (NOT GIVEN may be any statement, also the first one). options = ["TRUE","FALSE","NOT GIVEN"], answer = one of them.
      NOT GIVEN means the passage does not say it (not the same as FALSE).
    - 3 "mc": question + 4 options, answer = exact text of the correct option.
+     All 4 options must look equally likely without reading the passage: the same length (within 2–3 words), the same grammar and the same
+     level of detail. The correct option must not stand out as the longest or the most precise one; give the wrong options details too
+     (names, numbers, reasons from the passage, but wrong). Do not copy the passage's words only into the correct option.
    - 3 "gap": a sentence that paraphrases the passage with one gap "___". answer = NO MORE THAN TWO WORDS copied exactly from the passage. options = []. accepted = other correct spellings (or []).
-   - one "heading" item for EVERY paragraph, in paragraph order. question = "Paragraph" + letter (A, B, C…). options = the same list for all heading items: one correct heading per paragraph plus 2 extra distractors, shuffled. answer = exact text of the correct heading.
+   - one "heading" item for EVERY paragraph, in paragraph order. question = "Paragraph" + letter (A, B, C…). options = the same list for all heading items: one correct heading per paragraph plus 2 extra distractors. answer = exact text of the correct heading.
+     All headings are short noun phrases of similar length (3–8 words) and style; the 2 distractors are about the topic of the passage
+     (a plausible but wrong main idea), not obviously off-topic. A heading sums up the main idea, it does not repeat the first sentence word for word.
    For every question:
    - "paragraph": 0-based index of the paragraph where the answer is.
    - "quote": the exact words (5–25 words) copied from that paragraph that prove the answer. For NOT GIVEN, quote the most related sentence.

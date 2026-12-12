@@ -2,6 +2,7 @@
 // After "Check answers": score, explanation (RU / KZ) and "Show in text" for every question.
 import { html, mount, ic, header, emptyState, esc, raw, openSheet, toast, confetti, confirmDialog, skeleton, renderError } from '../ui/components.js';
 import { getText, saveAttempt, isRight, deleteText } from '../reading/state.js';
+import { layout } from '../reading/layout.js';
 import { tappable, wordSheet } from '../ui/word-lookup.js';
 import { inFlow, flowNext, flowLabel } from '../flow.js';
 import { t } from '../i18n.js';
@@ -43,6 +44,7 @@ export async function render(host, { id }, query) {
   const words = text.paragraphs.join(' ').split(/\s+/).length;
   const answers = text.questions.map(() => null);
   let checked = false;
+  let lay = layout(text); // shuffled options + question order for this attempt (answers are checked by value)
 
   mount(root, html`
     ${header(text.title, {
@@ -85,7 +87,7 @@ export async function render(host, { id }, query) {
   const drawQuestions = () => {
     let num = 0;
     mount(qHost, GROUPS.map(([type, title, instr]) => {
-      const items = text.questions.map((q, i) => ({ q, i })).filter((x) => x.q.type === type);
+      const items = lay.order.map((i) => ({ q: text.questions[i], i })).filter((x) => x.q.type === type);
       if (!items.length) return '';
       const first = num + 1;
       num += items.length;
@@ -103,10 +105,10 @@ export async function render(host, { id }, query) {
           } else if (type === 'heading') {
             control = html`<select class="select" data-q="${i}" aria-label="${t('Heading for {p}', { p: q.question })}" ${checked ? 'disabled' : ''}>
               <option value="">${t('Choose a heading…')}</option>
-              ${q.options.map((o) => html`<option value="${o}" ${given === o ? 'selected' : ''}>${o}</option>`)}</select>`;
+              ${lay.options[i].map((o) => html`<option value="${o}" ${given === o ? 'selected' : ''}>${o}</option>`)}</select>`;
           } else {
             control = html`<div class="${type === 'tfng' ? 'tfng' : 'options'}" role="radiogroup" aria-label="${t('Question {n}', { n })}">
-              ${q.options.map((o) => html`<button class="${type === 'tfng' ? 'tfng__btn' : 'option'} ${checked && o === q.answer ? 'is-correct' : ''} ${checked && o === given && o !== q.answer ? 'is-wrong' : ''}"
+              ${lay.options[i].map((o) => html`<button class="${type === 'tfng' ? 'tfng__btn' : 'option'} ${checked && o === q.answer ? 'is-correct' : ''} ${checked && o === given && o !== q.answer ? 'is-wrong' : ''}"
                 role="radio" aria-checked="${given === o}" data-q="${i}" data-v="${o}" ${checked ? 'disabled' : ''}>${o}</button>`)}</div>`;
           }
           return html`<div class="q ${state}" id="q-${i}">
@@ -190,7 +192,7 @@ export async function render(host, { id }, query) {
       scoreHost.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     if (act === 'retry') {
-      answers.fill(null); checked = false; mount(scoreHost, ''); drawQuestions();
+      answers.fill(null); checked = false; lay = layout(text); mount(scoreHost, ''); drawQuestions();
       root.querySelectorAll('.passage__p.is-target').forEach((p) => p.classList.remove('is-target'));
     }
     if (act === 'next-step') flowNext();
