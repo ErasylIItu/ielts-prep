@@ -1,4 +1,4 @@
-// Word library: ~6000 items — words A1–C2, phrasal verbs, essay phrases and 12 IELTS topic sets.
+// Word library: ~9700 items — words A1–C2, phrasal verbs, essay phrases and 12 IELTS topic sets.
 // Mark "I know" or "Learn" right from the list, tap an item for translation and examples,
 // or open Sort mode to go through a set quickly.
 import { html, mount, ic, header, emptyState, toast } from '../ui/components.js';

@@ -2,7 +2,7 @@
 // (network-first with cache fallback, used in stage 3). Gemini requests are never cached here —
 // AI answers are cached in IndexedDB by the app itself.
 // Bump VERSION whenever any file changes so users get the update prompt.
-const VERSION = 'v1.19.4';
+const VERSION = 'v1.20.0';
 const SHELL = `shell-${VERSION}`;
 const TEXTS = 'texts-v1';
 // Recorded examiner clips: kept across app versions, downloaded when first played.
@@ -30,7 +30,7 @@ const ASSETS = [
   'js/screens/speaking.js', 'js/screens/speaking-session.js', 'js/screens/speaking-result.js',
   'js/speaking/state.js', 'js/speaking/recorder.js', 'js/speaking/voice.js', 'js/speaking/ui.js',
   'js/data/speaking-topics.js', 'js/data/speaking-phrases.js', 'js/data/examiner-lines.js', 'js/data/examiner-audio.js',
-  'js/screens/library.js', 'js/screens/sort.js', 'js/ui/library-sheet.js', 'js/vocab-library.js', 'js/data/wordlist.js', 'js/data/wordlist-extra.js', 'js/data/phrases.js',
+  'js/screens/library.js', 'js/screens/sort.js', 'js/ui/library-sheet.js', 'js/vocab-library.js', 'js/data/wordlist.js', 'js/data/wordlist-extra.js', 'js/data/wordlist-more.js', 'js/data/phrases.js',
 ];
 
 self.addEventListener('install', (event) => {
